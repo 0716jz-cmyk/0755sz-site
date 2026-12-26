@@ -21,17 +21,20 @@
 <meta property="og:image" content="https://www.0755sz.loc.cc/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="0755sz // 赛博生活切片">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="0755sz // 赛博生活切片">
 <meta name="twitter:description" content="一言、天气、热榜、羊毛。把信息降噪，把日子过顺。">
 <meta name="twitter:image" content="https://www.0755sz.loc.cc/og-image.png">
+<meta name="twitter:image:alt" content="0755sz // 赛博生活切片">
+<script>try{var t=localStorage.getItem("0755sz-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"0755sz // 赛博生活切片","url":"https://www.0755sz.loc.cc/","inLanguage":"zh-CN","description":"一言、天气、热榜、羊毛。把信息降噪，把日子过顺。每日一言、当地天气与生活指数、三大热榜与生活羊毛线报，每小时更新的轻量个人网站。"}
 </script>
 <style>
 :root{
   --bg:#f4f6f8; --panel:#ffffff; --panel2:#eef3f7; --ink:#0d1b2a; --muted:#5b6b7c;
-  --line:#d9e2ea; --accent:#0284c7; --accent-ink:#ffffff; --accent-soft:#e0f2fe;
+  --line:#d9e2ea; --accent:#0277b6; --accent-ink:#ffffff; --accent-soft:#e0f2fe;
   --warm:#b45309; --warm-soft:#fef3c7; --good:#047857; --good-soft:#d1fae5;
   --bad:#b91c1c; --bad-soft:#fee2e2; --shadow:0 10px 30px rgba(13,27,42,.08);
   --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
@@ -44,7 +47,7 @@
   --warm:#fbbf24;--warm-soft:#33270a;--good:#34d399;--good-soft:#0a2e24;
   --bad:#f87171;--bad-soft:#331414;--shadow:0 10px 30px rgba(0,0,0,.35);}
 }
-:root[data-theme="light"]{--bg:#f4f6f8;--panel:#fff;--panel2:#eef3f7;--ink:#0d1b2a;--muted:#5b6b7c;--line:#d9e2ea;--accent:#0284c7;--accent-ink:#fff;--accent-soft:#e0f2fe;--warm:#b45309;--warm-soft:#fef3c7;--good:#047857;--good-soft:#d1fae5;--bad:#b91c1c;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(13,27,42,.08);}
+:root[data-theme="light"]{--bg:#f4f6f8;--panel:#fff;--panel2:#eef3f7;--ink:#0d1b2a;--muted:#5b6b7c;--line:#d9e2ea;--accent:#0277b6;--accent-ink:#fff;--accent-soft:#e0f2fe;--warm:#b45309;--warm-soft:#fef3c7;--good:#047857;--good-soft:#d1fae5;--bad:#b91c1c;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(13,27,42,.08);}
 :root[data-theme="dark"]{--bg:#050a12;--panel:#0b1420;--panel2:#0f1c2c;--ink:#e8f0f7;--muted:#93a7ba;--line:#1d2f44;--accent:#38bdf8;--accent-ink:#04121f;--accent-soft:#0c2a3f;--warm:#fbbf24;--warm-soft:#33270a;--good:#34d399;--good-soft:#0a2e24;--bad:#f87171;--bad-soft:#331414;--shadow:0 10px 30px rgba(0,0,0,.35);}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -55,6 +58,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input{font:inherit;color:inherit}
 button{min-height:38px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
 /* ---------- top bar ---------- */
@@ -164,15 +168,6 @@ section.block{padding:52px 0 8px;scroll-margin-top:76px}
 .life-tool-btn[disabled]{opacity:.55;cursor:wait}
 .life-privacy{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
 
-/* news list */
-.news-list{list-style:none;margin:6px 0 0;padding:0;counter-reset:news}
-.news-list li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line);counter-increment:news}
-.news-list li::before{content:counter(news,decimal-leading-zero);font-family:var(--mono);font-size:21px;font-weight:700;color:var(--accent);line-height:1.4}
-.news-list h3{margin:0 0 4px;font-size:17.5px;line-height:1.5}
-.news-list p{margin:0;color:var(--muted);font-size:14.5px}
-.news-list .where{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--warm)}
-@media(max-width:560px){.news-list li{grid-template-columns:38px 1fr;gap:10px}}
-
 /* deals */
 .deal-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
 .deal-tools .chips{margin:0}
@@ -187,8 +182,6 @@ section.block{padding:52px 0 8px;scroll-margin-top:76px}
 .deal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .deal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .deadline{font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;background:var(--warm-soft);color:var(--warm)}
-.deadline.ok{background:var(--good-soft);color:var(--good)}
-.deadline.over{background:var(--bad-soft);color:var(--bad)}
 .star{border:none;background:none;font-size:20px;line-height:1;padding:6px;color:var(--muted);min-width:38px}
 .star[aria-pressed="true"]{color:var(--warm)}
 .deal h3{margin:0;font-size:17px;line-height:1.5}
@@ -286,8 +279,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <a href="#deals">羊毛线报</a>
       <span class="contact-pop-wrap" id="contactWrap">
         <button class="nav-link" type="button" id="contactBtn" aria-expanded="false" aria-haspopup="true">联系我</button>
-        <span class="contact-pop" id="contactPop" role="dialog" aria-label="联系二维码">
-          <img id="wxQr" src="wechat-qr.png" alt="联系二维码" width="1074" height="1431" hidden>
+        <span class="contact-pop" id="contactPop" role="dialog" aria-label="联系二维码" aria-hidden="true">
+          <img id="wxQr" alt="联系二维码" width="1074" height="1431" decoding="async" hidden>
         </span>
       </span>
     </nav>
@@ -469,6 +462,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     }else{fallback();}
   }
 
+  /* 外部数据里的链接只允许 http/https，挡住 javascript:/data: 等协议 */
+  function safeUrl(u){
+    if(!u)return "";
+    try{var p=new URL(String(u),location.href);
+      return (p.protocol==="http:"||p.protocol==="https:")?p.href:"";
+    }catch(e){return "";}
+  }
   function hourKey(){var d=new Date();
     return d.getFullYear()+""+(d.getMonth()+1)+""+d.getDate()+"-"+d.getHours();}
   /* 数据文件缓存参数用 5 分钟桶：与 _headers 的 max-age=300 对齐。
@@ -484,7 +484,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   }
   function syncThemeBtn(){themeBtn.textContent=currentTheme()==="dark"?"切换浅色":"切换深色";}
   themeBtn.addEventListener("click",function(){
-    root.dataset.theme=currentTheme()==="dark"?"light":"dark";syncThemeBtn();});
+    root.dataset.theme=currentTheme()==="dark"?"light":"dark";syncThemeBtn();
+    try{localStorage.setItem("0755sz-theme",root.dataset.theme);}catch(e){}});
   syncThemeBtn();
 
   /* today */
@@ -512,9 +513,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   $("#nextQuote").addEventListener("click",function(){qi=(qi+1)%quotes.length;showQuote();});
   $("#copyQuote").addEventListener("click",function(){
     copyText(quotes[qi].text+" "+(quotes[qi].from||""),this,"已复制 ✓","复制这句");});
-  fetch("quotes.json?v="+freshKey(),{cache:"no-cache"}).then(function(r){
-    if(!r.ok) throw new Error(r.status); return r.json();
-  }).then(initQuote).catch(function(){/* 兜底语录已显示，不打扰访客 */});
+  fetchJsonTimeout("quotes.json?v="+freshKey(),8000)
+    .then(initQuote).catch(function(){/* 兜底语录已显示，不打扰访客 */});
 
   function fmtTime(iso){
     if(!iso) return "";
@@ -535,6 +535,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   }
   function setStamp(id,text){var n=$(id);if(n&&text)n.textContent=text;}
 
+  /* 防断更：data.json 的 source_status 标记每源是否暂未更新；
+     全部正常时不显示任何警告，某源 stale 时在对应板块时间戳旁标注 */
+  var sourceStatus=null;
+  function staleNote(sid){
+    var st=sourceStatus&&sourceStatus[sid];
+    if(!st||st.state!=="stale")return "";
+    var t=fmtTime(st.last_success_at);
+    return " · 数据暂未更新"+(t?" · 上次成功 "+t:"");
+  }
+
   /* 今日生活：默认深圳即时渲染，随后按访问者位置刷新当地天气 */
   function renderLife(life,meta){
     /* 天气时间戳只标这份天气自己的时间：直连/缓存由 meta.stamp 传入，
@@ -542,7 +552,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     if(meta&&meta.stamp)setStamp("#lifeStamp",meta.stamp);
     else if(life&&life.updated_at)
       setStamp("#lifeStamp","天气更新于 "+fmtTime(life.updated_at)+" · "
-        +(life.city||"深圳")+"站点数据");
+        +(life.city||"深圳")+"站点数据"
+        +(staleNote("life")||staleNote("air")));
     var panel=$("#lifePanel");panel.innerHTML="";
     if(!life||!life.current){
       panel.appendChild(el("p","loading","今日生活数据暂时加载不到，稍后再来。"));return;}
@@ -585,13 +596,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var hourly=el("div","hourly");
     var hours=(life.hourly||[]).slice(0,8);
     if(hours.length){
-      var temps=hours.map(function(h){return h.temp;});
+      var temps=hours.map(function(h){return h.temp;})
+        .filter(function(v){return v!=null&&isFinite(v);});
       var lo=Math.min.apply(null,temps),hi=Math.max.apply(null,temps);
       hours.forEach(function(h){
         var col=el("div","hour");
-        col.appendChild(el("span","ht",Math.round(h.temp)+"°"));
+        col.appendChild(el("span","ht",h.temp==null?"—":Math.round(h.temp)+"°"));
         var bar=el("div","bar");
-        bar.style.height=(18+(hi>lo?(h.temp-lo)/(hi-lo):0.5)*62)+"px";
+        bar.style.height=(18+(h.temp!=null&&hi>lo?(h.temp-lo)/(hi-lo):0.5)*62)+"px";
         bar.title=(h.condition||"")+" · 降雨概率 "+(h.rain_prob==null?"—":h.rain_prob)+"%";
         col.appendChild(bar);
         col.appendChild(el("span","hh",h.label||""));
@@ -933,14 +945,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     if(!withItems.length){$("#newsLoading").textContent="热榜暂时加载不到，稍后再来。";return;}
     function show(p){
       setStamp("#newsStamp","热榜更新于 "
-        +(fmtTime(p.updated_at)||fmtTime(repoUpdatedAt)||"—")+" · "+p.name);
+        +(fmtTime(p.updated_at)||fmtTime(repoUpdatedAt)||"—")+" · "+p.name
+        +staleNote(p.id));
       list.innerHTML="";
       (p.items||[]).slice(0,15).forEach(function(item){
         var li=el("li");
         li.appendChild(el("span","hot-rank",String(item.rank||"")));
         var div=el("div","hot-title");
         var a=el("a",null,item.title);
-        a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
+        var href=safeUrl(item.url);
+        if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer";}
         div.appendChild(a);
         if(item.summary) div.appendChild(el("p","hot-sum",item.summary));
         li.appendChild(div);
@@ -994,7 +1008,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         item.urgent?label+" · 临期":label);
       top.appendChild(badge);
       var star=el("button","star","☆");star.type="button";
-      star.setAttribute("aria-pressed","false");star.setAttribute("aria-label","收藏这条线报");
+      star.setAttribute("aria-pressed","false");
+      star.setAttribute("aria-label","收藏线报："+(item.title||""));
       star.addEventListener("click",function(){
         var on=star.getAttribute("aria-pressed")==="true";
         star.setAttribute("aria-pressed",on?"false":"true");
@@ -1009,9 +1024,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       var foot=el("div","deal-foot");
       foot.appendChild(el("span","checked",
         item.checked_at?("核实 "+item.checked_at):""));
-      if(item.url){
+      var dealHref=safeUrl(item.url);
+      if(dealHref){
         var a=el("a",null,"查看线报 →");
-        a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";foot.appendChild(a);
+        a.href=dealHref;a.target="_blank";a.rel="noopener noreferrer";foot.appendChild(a);
       }
       card.appendChild(foot);grid.appendChild(card);
     });
@@ -1103,11 +1119,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       return {t:new Date(r.date+"T00:00:00+08:00").getTime(),d:r.date,p92:+r.p92,p95:+r.p95};
     }).filter(function(x){return !isNaN(x.t)&&x.p92>0&&x.p95>0;})
       .sort(function(a,b){return a.t-b.t;});
+    if(!oilData.length){$("#oilStamp").textContent="油价数据暂缺";return;}
     var last=oilData[oilData.length-1],prev=oilData[oilData.length-2]||last;
     /* 油价是日期口径：调价日与数据截至日分开标，不与小时级时间戳混淆 */
     $("#oilStamp").textContent="油价调价日 "+last.d.slice(5)
       +" · 数据截至 "+String(oil.updated_at||last.d).slice(5)
-      +" · "+(oil.scope||"全国平均")+"（每轮调价后更新）";
+      +" · "+(oil.scope||"全国平均")+"（每轮调价后更新）"+staleNote("oil");
     function delta(a,b){
       var d=a-b;
       return (d<0?"↓ ":d>0?"↑ ":"— ")+Math.abs(d).toFixed(2)+" 元/升（"+fmtD(last.d)+"调价）";
@@ -1130,7 +1147,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var note=$("#oilNote");note.textContent=oil.note||"";
     (oil.source_links||[]).forEach(function(s,i){
       note.appendChild(document.createTextNode(i===0?" 来源 · ":"、"));
-      var a=el("a",null,s.label);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";
+      var srcHref=safeUrl(s.url);
+      if(!srcHref)return;
+      var a=el("a",null,s.label);a.href=srcHref;a.target="_blank";a.rel="noopener noreferrer";
       note.appendChild(a);
     });
     var table=$("#oilTable");
@@ -1162,17 +1181,28 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       if(lifePreciseDone&&s.id==="lifeStamp")return; /* 已直连的天气时间不覆盖 */
       s.textContent="加载失败";});
   }
-  fetch("data.json?v="+freshKey(),{cache:"no-cache"}).then(function(r){
-    if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
-  }).then(function(data){
+  /* 8 秒超时，失败自动重试一次，避免弱网下永久停在加载中 */
+  function loadData(retry){
+    return fetchJsonTimeout("data.json?v="+freshKey(),8000).catch(function(e){
+      if(retry)return loadData(false);
+      throw e;
+    });
+  }
+  loadData(true).then(function(data){
     /* 顶层与线报标仓库数据时间；热榜在 renderNews 里按平台标；
        天气在 renderLife 里按天气来源标，互不覆盖 */
     repoUpdatedAt=data.updated_at||null;
+    sourceStatus=data.source_status||null;
     $("#updatedAt").textContent=fmtTime(data.updated_at)||"—";
+    /* 自动化停摆时给出可见信号：仓库数据超过 3 小时未更新 */
+    var updMs=data.updated_at?new Date(data.updated_at).getTime():NaN;
+    if(isFinite(updMs)&&Date.now()-updMs>3*3600*1000){
+      $("#updatedAt").textContent+="（数据可能过期）";
+    }
     var checked=(data.deals||[]).map(function(x){return x.checked_at||"";})
       .sort().pop();
     setStamp("#dealsStamp","线报更新于 "+(fmtTime(data.updated_at)||"—")
-      +(checked?" · 核实 "+checked.slice(5):""));
+      +(checked?" · 核实 "+checked.slice(5):"")+staleNote("deals"));
     if(lifePreciseDone){defaultLife=data.life||{};}
     else{renderLife(data.life||{});initLifeLocation(data.life||{});}
     renderNews(data.news||{});
@@ -1187,27 +1217,30 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   (function(){
     var img=$("#wxQr");
     if(img){
-      var probe=new Image();
-      probe.onload=function(){img.hidden=false;};
-      probe.onerror=function(){img.hidden=true;};
-      probe.src="wechat-qr.png?v="+hourKey();
+      img.onload=function(){img.hidden=false;};
+      img.onerror=function(){img.hidden=true;};
+      img.src="wechat-qr.png?v="+hourKey();
     }
-    var wrap=$("#contactWrap"),btn=$("#contactBtn");
+    var wrap=$("#contactWrap"),btn=$("#contactBtn"),pop=$("#contactPop");
     if(wrap&&btn){
+      function setOpen(open){
+        wrap.classList.toggle("open",open);
+        btn.setAttribute("aria-expanded",open?"true":"false");
+        if(pop)pop.setAttribute("aria-hidden",open?"false":"true");
+      }
       btn.addEventListener("click",function(e){
         e.stopPropagation();
-        var open=wrap.classList.toggle("open");
-        btn.setAttribute("aria-expanded",open?"true":"false");
+        setOpen(!wrap.classList.contains("open"));
       });
+      wrap.addEventListener("mouseenter",function(){if(pop)pop.setAttribute("aria-hidden","false");});
+      wrap.addEventListener("mouseleave",function(){
+        if(!wrap.classList.contains("open")&&pop)pop.setAttribute("aria-hidden","true");});
       document.addEventListener("click",function(e){
-        if(!wrap.contains(e.target)){
-          wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded","false");
-        }
+        if(!wrap.contains(e.target))setOpen(false);
       });
       document.addEventListener("keydown",function(e){
-        if(e.key==="Escape"){wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded","false");}
+        if(e.key==="Escape"&&wrap.classList.contains("open")){
+          setOpen(false);btn.focus();}
       });
     }
   })();

@@ -434,8 +434,12 @@ def fetch_douyin():
         title = (x.get("word") or "").strip()
         if not title:
             continue
+        # 存原始出处链接：抖音搜索页。手机端免登录可直接打开（用户实测），
+        # 只有桌面端有登录墙；前端渲染时按设备分流——移动端保持此链接，
+        # 桌面端改写为头条搜索免登录查看。标题/热度不变。
         items.append({"rank": len(items) + 1, "title": title[:120],
-                      "url": "https://www.douyin.com/search/" + urllib.parse.quote(title),
+                      "url": "https://www.douyin.com/search/"
+                             + urllib.parse.quote(title),
                       "hot": safe_int(x.get("hot_value")),
                       "hot_label": hot_label(x.get("hot_value")), "label": ""})
     return items

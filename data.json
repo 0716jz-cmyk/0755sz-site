@@ -1,8 +1,32 @@
 {
-  "updated_at": "2026-12-26T13:11:13+08:00",
+  "updated_at": "2026-12-26T13:51:50+08:00",
   "timezone": "Asia/Shanghai",
   "note": "初始种子数据为 2026-12-26 快照；运行 scripts/update.py 后科技与新闻将由 RSS 更新，油价与线报按 README 手动维护。",
   "tech": [
+    {
+      "title": "苹果美国开放圣诞退货通道：无需送礼人出面，收礼人可退货换礼品卡",
+      "summary": "IT之家 12 月 26 日消息，科技媒体 MacRumors 今天（12 月 26 日）发布博文，报道称苹果公司在美国开放礼品退货通道，用户如果在圣诞节期间收到不需要的苹果产品（ 购买渠道来自苹果官网 ）， 不需要通过送礼人代为退货，可以直接退回苹果换取礼品卡。 本次活动限于…",
+      "url": "https://www.ithome.com/1/047/867.htm",
+      "source": "IT之家",
+      "published_at": "2026-12-26T13:28:13+08:00",
+      "category": "科技"
+    },
+    {
+      "title": "首款预装《扫雷》的微软系统：尘封 34 年，Win3.1 源代码遭泄露",
+      "summary": "IT之家 12 月 26 日消息，科技媒体 BornCity 今天（12 月 26 日）发布博文，Windows 3.1 源代码疑似流出， 相关文件已于 12 月 25 日现身互联网档案馆（Internet Archive）。 该页面标题显示，其内容与 IBM OS/2 2.x…",
+      "url": "https://www.ithome.com/1/047/866.htm",
+      "source": "IT之家",
+      "published_at": "2026-12-26T13:15:08+08:00",
+      "category": "科技"
+    },
+    {
+      "title": "前纳德拉顾问韦洛索：原生框架 WinUI 执念正拖累微软 Win11 生态",
+      "summary": "IT之家 12 月 26 日消息，科技媒体 Windows Latest 今天（12 月 26 日）发布博文，报道称曾担任微软 CEO 萨蒂亚 · 纳德拉技术顾问 4 年的马特 · 韦洛索（Mat Velloso）公开表示， 微软不应再把 WinUI 作为构建 Windows 应…",
+      "url": "https://www.ithome.com/1/047/865.htm",
+      "source": "IT之家",
+      "published_at": "2026-12-26T12:54:37+08:00",
+      "category": "科技"
+    },
     {
       "title": "国内核电零碳电力交易迎来首单，中广核浙江三澳核电首笔电力批发交易落地",
       "summary": "IT之家 12 月 26 日消息，据中国广核集团公众号，12 月 25 日，国内首个民营资本参股核电项目 —— 中广核浙江三澳核电首笔电力批发交易在杭州签约，中广核将实现首批零碳电力证书划转，标志着国内核电企业向核电零碳电力交易 迈出了关键一步 。 中广核浙江三澳核电是全国首个引…",
@@ -36,30 +60,6 @@
       "category": "科技"
     },
     {
-      "title": "Epic 喜加一：第一人称心理恐怖游戏《The Seven Enchantments》免费领",
-      "summary": "IT之家 12 月 26 日消息，Epic 游戏商城现已开启第一人称心理恐怖游戏《The Seven Enchantments》限时免费领取“喜加一”活动， 玩家可以在北京时间 2026 年 12 月 30 日凌晨 4:02 前免费领取 ，IT之家附游戏商品页（ https://…",
-      "url": "https://www.ithome.com/1/047/822.htm",
-      "source": "IT之家",
-      "published_at": "2026-12-26T11:45:10+08:00",
-      "category": "科技"
-    },
-    {
-      "title": "7 款 Linux 文件系统比武：XFS 领跑，Rust 重写的 Bcachefs 1.40 垫底",
-      "summary": "IT之家 12 月 26 日消息，科技媒体 Phoronix 今天（12 月 26 日）发布博文，横评对比 7 款 Linux 文件系统。结果显示， 在默认配置下，XFS 的综合性能最强，而用 Rust 重写的 Bcachefs 1.40 排名最后。 测试平台是搭载 AMD 锐龙…",
-      "url": "https://www.ithome.com/1/047/820.htm",
-      "source": "IT之家",
-      "published_at": "2026-12-26T11:31:45+08:00",
-      "category": "科技"
-    },
-    {
-      "title": "享界 S9、S9T 首批入选北京智能网联汽车保险试点",
-      "summary": "IT之家 12 月 26 日消息，今天（26 日）上午，享界汽车宣布，享界 S9、S9T 首批入选北京智能网联汽车保险试点。 根据介绍，智能网联汽车保险具备的优势如下： 覆盖场景更多元：将高速领航、城市领航、自动泊车等辅助驾驶场景纳入保障范围，并将车上人员责任保险调整为使用人员责…",
-      "url": "https://www.ithome.com/1/047/819.htm",
-      "source": "IT之家",
-      "published_at": "2026-12-26T11:31:03+08:00",
-      "category": "科技"
-    },
-    {
       "title": "好奇号漫游车创造火星表面运行时长记录",
       "summary": "本周三，NASA 好奇号火星漫游车创造了火星表面运行时长的新记录：好奇号在火星上运行了 5112 个火星日，比机遇号漫游车多了一天。为迎接这一里程碑，好奇号使用 Mars Hand Lens Imager 相机完成了一次自拍。好奇号于 2011 年 11 月 26 日发射，201…",
       "url": "https://www.solidot.org/story?sid=86259",
@@ -86,43 +86,59 @@
   ],
   "news": [
     {
+      "title": "胡塞武装旗下媒体称也门两港口遭沙特空袭",
+      "summary": "中新社北京12月26日电 据胡塞武装控制的马西拉电视台报道，当地时间26日凌晨，也门西部荷台达省拉斯伊萨港和萨利夫港遭沙特阿拉伯空袭。此前一天，一艘试图在拉斯伊萨港卸载燃料的船只遇袭致2人死亡。",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-26/10755196.shtml",
+      "source": "中新网要闻",
+      "published_at": "2026-12-26T13:22:44+08:00",
+      "category": "国内"
+    },
+    {
+      "title": "從叫聲獨特的企鵝，到「像泰勒絲」的昆蟲：認識2026年前不為人知的物種",
+      "summary": "每年，全球各地的科學家都會發現新的物種。這些動物都是新演化出來的生命形式嗎？科學家又是透過什麼程序，來確認這些動物界新成員的身分呢？",
+      "url": "https://www.bbc.com/zhongwen/articles/c6x22nzpljyno/trad?at_medium=RSS&at_campaign=rss",
+      "source": "BBC中文",
+      "published_at": "2026-12-26T13:21:50+08:00",
+      "category": "国际"
+    },
+    {
+      "title": "第一阶段节日停火结束，俄称对乌实施集群打击",
+      "summary": "",
+      "url": "https://www.jiemian.com/article/15491482.html",
+      "source": "界面新闻",
+      "published_at": "2026-12-26T13:15:29+08:00",
+      "category": "财经"
+    },
+    {
+      "title": "跑腿“乌龙”“坑老”到付，顺丰怎么了？",
+      "summary": "价值驱动的愿景很好，最终要看服务与风控是否落到实处。",
+      "url": "https://www.jiemian.com/article/15491418.html",
+      "source": "界面新闻",
+      "published_at": "2026-12-26T13:14:54+08:00",
+      "category": "财经"
+    },
+    {
+      "title": "普京说确保经济稳定是俄政府今年最主要成绩",
+      "summary": "俄罗斯总统普京12月25日在会见俄联邦政府各部门负责人时表示，今年以来，俄联邦和地方政府经受住了诸多挑战和考验，取得的最主要成绩是确保了俄经济稳定。未来俄经济增长的根基是发展国内市场、扩大国内需求。（央视新闻）",
+      "url": "https://www.jiemian.com/article/15491481.html",
+      "source": "界面新闻",
+      "published_at": "2026-12-26T13:09:37+08:00",
+      "category": "财经"
+    },
+    {
+      "title": "樊路远创业首秀牵手李政宰，中韩合拍这轮牌局怎么打？",
+      "summary": "假如第一部作品播完，有海外片商看中了这个故事，想买回去再拍一遍，那通跨洋询价的电话，究竟会直接打给谁？又由谁来拍板定价？",
+      "url": "https://www.jiemian.com/article/15490932.html",
+      "source": "界面新闻",
+      "published_at": "2026-12-26T13:03:11+08:00",
+      "category": "财经"
+    },
+    {
       "title": "遵义-吉安天然气管道开工建设，年输气能力达90亿立方米",
       "summary": "今天（12月26日），国家“十五五”油气管道重点项目，遵义—吉安天然气管道在湖南开工建设。这条横跨黔、湘、赣三省的主干输气通道建成后，将进一步提升“全国一张网”的资源调配和应急保供能力。遵义—吉安天然气管道起自贵州遵义联络压气站，止于江西吉安，途经黔、湘、赣三省8市29个县（市、…",
       "url": "https://www.jiemian.com/article/15491459.html",
       "source": "界面新闻",
       "published_at": "2026-12-26T12:40:35+08:00",
-      "category": "财经"
-    },
-    {
-      "title": "冬季风暴致美国上万航班取消或延误",
-      "summary": "",
-      "url": "https://www.jiemian.com/article/15491452.html",
-      "source": "界面新闻",
-      "published_at": "2026-12-26T12:38:56+08:00",
-      "category": "财经"
-    },
-    {
-      "title": "蒋健任天津市委常委",
-      "summary": "",
-      "url": "https://www.jiemian.com/article/15491445.html",
-      "source": "界面新闻",
-      "published_at": "2026-12-26T12:30:43+08:00",
-      "category": "财经"
-    },
-    {
-      "title": "南非厄尔尼诺冲击可可产量，巧克力制造商承压",
-      "summary": "",
-      "url": "https://www.jiemian.com/article/15491437.html",
-      "source": "界面新闻",
-      "published_at": "2026-12-26T12:29:50+08:00",
-      "category": "财经"
-    },
-    {
-      "title": "全力保持工业经济平稳增长！工信部确定明年工作重点",
-      "summary": "会议提到，要建立保持制造业合理比重投入机制，推动工业领域大规模设备更新。",
-      "url": "https://www.jiemian.com/article/15491431.html",
-      "source": "界面新闻",
-      "published_at": "2026-12-26T12:11:16+08:00",
       "category": "财经"
     },
     {
@@ -158,27 +174,11 @@
       "category": "国内"
     },
     {
-      "title": "一条运河改写向海版图 广西从“一片海”走向“全域兴”",
-      "summary": "中新网南宁12月26日电 (记者 黄艳梅)2026年的广西，向海图强的叙事发生了根本性转折。",
-      "url": "https://www.chinanews.com.cn/cj/2026/12-26/10755125.shtml",
-      "source": "中新网要闻",
-      "published_at": "2026-12-26T10:28:03+08:00",
-      "category": "国内"
-    },
-    {
       "title": "中國遊客微信談「海參崴是中國領土」遭俄羅斯罰款：一座城市的歷史與現實",
       "summary": "中國遊客因在微信談論海參崴歷史領土歸屬，遭俄羅斯法院以「煽動仇恨」為由罰款，引發對中俄歷史爭議的關注。",
       "url": "https://www.bbc.com/zhongwen/articles/cqkggrg4z4mzo/trad?at_medium=RSS&at_campaign=rss",
       "source": "BBC中文",
       "published_at": "2026-12-25T18:08:52+08:00",
-      "category": "国际"
-    },
-    {
-      "title": "平安夜變長津湖勝利日？中國加碼收緊聖誕節慶活動",
-      "summary": "學者對BBC中文表示，在中美競爭加劇下，地方官員為了「避免出事」，可能進一步加碼了限制措施。",
-      "url": "https://www.bbc.com/zhongwen/articles/crx224dz7lx6o/trad?at_medium=RSS&at_campaign=rss",
-      "source": "BBC中文",
-      "published_at": "2026-12-25T15:43:37+08:00",
       "category": "国际"
     }
   ],

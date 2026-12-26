@@ -165,8 +165,21 @@ section.block{padding:52px 0 8px;scroll-margin-top:76px}
 .life-loc-status{color:var(--muted);font-size:13.5px;margin-right:auto}
 .life-tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:13.5px;cursor:pointer}
 .life-tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.life-tool-btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.life-tool-btn-primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
 .life-tool-btn[disabled]{opacity:.55;cursor:wait}
+.life-geo-hint{color:var(--warm);font-size:12.5px;margin:8px 2px 0}
 .life-privacy{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+.life-city-search{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.life-city-row{display:flex;gap:10px;flex-wrap:wrap}
+.life-city-input{flex:1 1 200px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);padding:8px 16px;font-size:15px}
+.life-city-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.life-city-hint{color:var(--muted);font-size:13px;margin:10px 2px 0}
+.life-city-results{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.life-city-results:empty{margin-top:0}
+.life-city-item{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:11px 14px;font-size:14.5px;cursor:pointer;min-height:44px}
+.life-city-item:hover{border-color:var(--accent);color:var(--accent)}
+.life-city-item small{color:var(--muted);margin-left:8px}
 
 /* deals */
 .deal-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
@@ -332,11 +345,22 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     </div>
     <div class="life-tools">
       <span class="life-loc-status" id="lifeLocStatus" role="status">默认深圳 · 正在按你的网络位置定位…</span>
-      <button class="life-tool-btn" type="button" id="lifePreciseBtn">精确定位</button>
+      <button class="life-tool-btn" type="button" id="lifeCityBtn" aria-expanded="false" aria-controls="lifeCitySearch">选择城市</button>
+      <button class="life-tool-btn life-tool-btn-primary" type="button" id="lifePreciseBtn" title="调用本机定位，显示你真实所在城市">精确定位</button>
+      <button class="life-tool-btn" type="button" id="lifeAutoBtn" hidden>恢复自动定位</button>
       <button class="life-tool-btn" type="button" id="lifeDefaultBtn" hidden>回到深圳</button>
     </div>
+    <p class="life-geo-hint" id="lifeGeoHint" role="status" hidden></p>
+    <div class="life-city-search" id="lifeCitySearch" hidden>
+      <div class="life-city-row">
+        <input class="life-city-input" id="lifeCityInput" type="search" placeholder="输入城市名，如：荆州" aria-label="搜索城市" autocomplete="off">
+        <button class="life-tool-btn" type="button" id="lifeCityGoBtn">搜索</button>
+      </div>
+      <p class="life-city-hint" id="lifeCityHint" role="status">选好后会记住，下次打开直接显示该城市天气。</p>
+      <div class="life-city-results" id="lifeCityResults"></div>
+    </div>
     <div class="life-panel" id="lifePanel"><p class="loading">正在加载今日生活…</p></div>
-    <p class="life-privacy">定位仅在你的浏览器本地用于显示当地天气，不保存、不回传本站；IP 定位为城市级，可能因运营商出口偏到邻市，不准时点「精确定位」。</p>
+    <p class="life-privacy">定位仅在你的浏览器本地用于显示当地天气，不回传本站；已允许定位时打开页面会自动用本机定位，未允许时不会自动弹框，点「精确定位」授权即可。IP 定位为城市级，可能因运营商出口偏到邻市，不准时也可点「选择城市」手动选（会记住）。</p>
   </section>
 
   <!-- 重点新闻 -->
@@ -639,13 +663,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 
 
   /* ---- 今日生活按访问者位置刷新 ----
-     先渲染 data.json 的深圳（默认/回退），再在浏览器本地：
-     IP 定位（ipwho.is 主、geojs 备，城市级免授权）或用户点击「精确定位」
-     （navigator.geolocation，需授权）拿到经纬度后，直连 Open-Meteo
-     拉当地天气+空气质量，BigDataCloud 逆地理给中文城市名。
-     定位结果不回传本站（静态站无后端）、不写日志；localStorage 缓存
-     城市级坐标（保留 2 位小数）与天气数据 30 分钟，含 fetched_at 抓取
-     时刻，命中时时间戳标缓存时刻；精确定位结果优先且总是重新抓取。 */
+     先渲染 data.json 的深圳（默认/回退），再在浏览器本地定位：
+     打开页面先用 navigator.permissions 查定位授权状态——已授权
+     （granted）自动调用本机定位（navigator.geolocation）显示真实
+     城市；未授权（prompt）不自动弹框，走 IP 定位（ipwho.is 主、
+     geojs 备，城市级免授权），等用户点「精确定位」再授权；已拒绝
+     （denied）不反复请求，点击按钮只给开启权限指引。拿到经纬度后
+     直连 Open-Meteo 拉当地天气+空气质量，BigDataCloud 逆地理给
+     中文城市名。定位结果不回传本站（静态站无后端）、不写日志；
+     localStorage 缓存城市级坐标（保留 2 位小数）与天气数据 30 分钟，
+     含 fetched_at 抓取时刻，命中时时间戳标缓存时刻。 */
   var WEATHER_CODES={0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",
     51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",56:"冻毛毛雨",57:"冻毛毛雨",
     61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",
@@ -654,7 +681,111 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     95:"雷阵雨",96:"雷阵雨伴冰雹",99:"雷阵雨伴冰雹"};
   var WIND_DIRS=["北风","东北风","东风","东南风","南风","西南风","西风","西北风"];
   var LIFE_CACHE_KEY="0755sz-life-loc-v1",LIFE_CACHE_TTL=30*60*1000;
+  /* 手动选择城市：长期保存（无过期），优先级最高——
+     手动选择 > 精确定位（已授权自动 / 当次点击）> IP 定位 > 默认深圳。
+     手动选择是用户主动纠正的结果，已授权的本机定位也不自动覆盖它，
+     但点「精确定位」当次可覆盖显示（不清除手动选择）。
+     IP 定位是城市级的，运营商出口在邻市时就会偏（如人在荆州
+     显示武汉），手动选一次即可长期纠正。 */
+  var LIFE_CITY_KEY="0755sz-life-city-v1";
+  function readManualCity(){
+    try{
+      var c=JSON.parse(localStorage.getItem(LIFE_CITY_KEY)||"null");
+      if(c&&c.name&&validCoords(Number(c.lat),Number(c.lon)))
+        return {name:String(c.name),lat:Number(c.lat),lon:Number(c.lon)};
+    }catch(e){}
+    return null;
+  }
+  function writeManualCity(city){
+    try{localStorage.setItem(LIFE_CITY_KEY,JSON.stringify(city));}catch(e){}
+  }
+  function clearManualCity(){
+    try{localStorage.removeItem(LIFE_CITY_KEY);}catch(e){}
+  }
+  function syncLifeButtons(){
+    var manual=!!readManualCity();
+    var ab=$("#lifeAutoBtn");if(ab)ab.hidden=!manual;
+    var db=$("#lifeDefaultBtn");if(db&&manual)db.hidden=false;
+  }
   var defaultLife=null,lifeSeq=0,lifeBound=false,lifePreciseDone=false;
+  /* 本机定位授权状态：granted/prompt/denied/unknown（浏览器不支持
+     permissions 查询时）。geoLocating 防自动与点击重复请求。 */
+  var geoPermState="unknown",geoLocating=false;
+  function isWeChatBrowser(ua){
+    return /MicroMessenger/i.test(String(ua||""));
+  }
+  var IS_WECHAT=isWeChatBrowser(navigator.userAgent);
+  /* 定位权限被拒时的开启指引，按环境区分，简洁可照做 */
+  function geoDeniedGuide(ua,touchPoints){
+    ua=String(ua||"");
+    if(isWeChatBrowser(ua))
+      return "定位权限已拒绝。微信内定位可能受限，建议点右上角「···」"
+        +"用浏览器打开后再点「精确定位」允许，或手动选择城市。";
+    if(/iPhone|iPad|iPod/i.test(ua)
+       ||(/Macintosh/i.test(ua)&&(touchPoints||0)>1))
+      return "定位权限已拒绝。请到「设置 → 隐私与安全性 → 定位服务 → "
+        +"Safari 网站」改为允许，再刷新页面；或手动选择城市。";
+    if(/Android/i.test(ua))
+      return "定位权限已拒绝。请点浏览器地址栏左侧图标 → 权限/网站设置"
+        +" → 位置 → 允许，再刷新页面；或手动选择城市。";
+    return "定位权限已拒绝。请点地址栏左侧图标 → 网站设置 → 位置 → "
+      +"允许，再刷新页面；或手动选择城市。";
+  }
+  /* 定位失败文案按错误码区分：1 拒绝 / 2 拿不到位置 / 3 超时 */
+  function geoErrorText(err,ua,touchPoints){
+    var code=err&&err.code;
+    if(code===1)return geoDeniedGuide(ua,touchPoints);
+    if(code===2)return "暂时拿不到本机位置（定位服务未开或信号弱），"
+      +"已保留当前城市，可稍后再试或手动选择城市。";
+    if(code===3)return "本机定位超时，已保留当前城市，"
+      +"可再点「精确定位」重试或手动选择城市。";
+    return "本机定位失败，已保留当前城市，可稍后再试或手动选择城市。";
+  }
+  /* 按授权状态调整「精确定位」按钮显眼程度与微信提示行 */
+  function syncGeoButton(){
+    var b=$("#lifePreciseBtn");
+    if(b){
+      /* 未授权/未知时按钮最显眼（等用户点）；已授权会自动定位，
+         按钮恢复普通样式；已拒绝点击只给指引，标题先说明。 */
+      b.classList.toggle("life-tool-btn-primary",geoPermState!=="granted");
+      b.title=geoPermState==="denied"
+        ?"定位权限已拒绝，点击查看开启方法"
+        :"调用本机定位，显示你真实所在城市";
+    }
+    var hint=$("#lifeGeoHint");
+    if(hint&&IS_WECHAT){
+      hint.hidden=false;
+      hint.textContent="微信内定位可能受限，建议用浏览器打开，"
+        +"或点「选择城市」手动选择城市。";
+    }
+  }
+  /* 查定位授权状态：不支持/报错/超时都回 unknown，走原 IP 流程，
+     绝不因查询本身卡住页面。状态变化（用户在设置里改）时同步按钮；
+     变为已授权且无手动选择时自动定位一次。 */
+  function queryGeoPermission(){
+    if(!("geolocation" in navigator))return Promise.resolve("unknown");
+    if(!(navigator.permissions&&navigator.permissions.query))
+      return Promise.resolve("unknown");
+    var query;
+    try{query=navigator.permissions.query({name:"geolocation"});}
+    catch(e){return Promise.resolve("unknown");}
+    var timed=new Promise(function(resolve){
+      setTimeout(function(){resolve(null);},1500);});
+    return Promise.race([query,timed]).then(function(status){
+      if(!status||!status.state)return "unknown";
+      geoPermState=status.state;
+      try{
+        status.onchange=function(){
+          geoPermState=status.state;
+          syncGeoButton();
+          if(geoPermState==="granted"&&!readManualCity()
+             &&!lifePreciseDone&&!geoLocating)
+            preciseLocate({auto:true});
+        };
+      }catch(e){}
+      return geoPermState;
+    }).catch(function(){return "unknown";});
+  }
 
   function windDirName(deg){
     if(deg==null||isNaN(deg))return "";
@@ -841,10 +972,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     return Promise.all([
       fetchJsonTimeout(weatherUrl,6000),
       fetchJsonTimeout(airUrl,6000).catch(function(){return null;}),
-      reverseName(lat,lon,opts.district)
+      opts.fixedCity?Promise.resolve(""):reverseName(lat,lon,opts.district)
     ]).then(function(res){
       if(seq!==lifeSeq)return;
-      var city=res[2]||opts.fallbackCity||"当地";
+      var city=opts.fixedCity||res[2]||opts.fallbackCity||"当地";
       var life=buildLife(res[0],res[1],city);
       var fetchedAt=Date.now();
       var label=city+" · "+opts.sourceText;
@@ -856,6 +987,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         +"生活指数由天气数据推导，仅供参考。"});
       lifeStatus(label);
       var db=$("#lifeDefaultBtn");if(db)db.hidden=false;
+      syncLifeButtons();
       if(opts.cacheSource==="precise")lifePreciseDone=true;
       if(opts.cacheSource)writeLifeCache(city,lat,lon,opts.cacheSource,
         life,fetchedAt,life.timezone);
@@ -874,25 +1006,132 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var db=$("#lifeDefaultBtn");if(db)db.hidden=true;
     lifeBusy(false);
   }
+  /* 城市搜索：Open-Meteo Geocoding（免 key、CORS 放行、中文可用）。
+     注意「荆州」无结果、「荆州市」才有——无结果且未带市/县/区
+     后缀时自动补「市」重试一次。 */
+  function geocodeCity(q){
+    function ask(name){
+      return fetchJsonTimeout("https://geocoding-api.open-meteo.com/v1/search"
+        +"?name="+encodeURIComponent(name)+"&language=zh&count=5",6000)
+        .then(function(d){return (d&&d.results)||[];});
+    }
+    return ask(q).then(function(r){
+      if(r.length||/[市县区]$/.test(q))return r;
+      return ask(q+"市");
+    });
+  }
+  function cityHint(text){
+    var n=$("#lifeCityHint");if(n)n.textContent=text;
+  }
+  function closeCitySearch(){
+    var box=$("#lifeCitySearch"),btn=$("#lifeCityBtn");
+    if(box)box.hidden=true;
+    if(btn)btn.setAttribute("aria-expanded","false");
+  }
+  function searchCity(){
+    var input=$("#lifeCityInput"),box=$("#lifeCityResults");
+    var q=input?input.value.trim():"";
+    if(!q){cityHint("先输入城市名，如：荆州");return;}
+    cityHint("正在搜索「"+q+"」…");
+    if(box)box.innerHTML="";
+    geocodeCity(q).then(function(results){
+      var valid=results.filter(function(r){
+        return r&&r.name&&validCoords(Number(r.latitude),Number(r.longitude));
+      });
+      if(!valid.length){
+        cityHint("没找到「"+q+"」，换个写法试试（如带上「市」），当前天气不受影响。");
+        return;
+      }
+      cityHint("点选你的城市：");
+      valid.forEach(function(r){
+        var b=document.createElement("button");
+        b.type="button";b.className="life-city-item";
+        var main=document.createElement("span");main.textContent=r.name;
+        var sub=document.createElement("small");
+        var parts=[r.admin1,r.admin2,r.country].filter(function(x,i,a){
+          return x&&x!==r.name&&a.indexOf(x)===i;});
+        sub.textContent=parts.join(" · ");
+        b.appendChild(main);b.appendChild(sub);
+        b.addEventListener("click",function(){
+          var city={name:r.name,lat:Number(r.latitude),lon:Number(r.longitude)};
+          writeManualCity(city);
+          closeCitySearch();
+          lifeStatus(city.name+" · 手动选择，正在刷新天气…");
+          loadWeatherAt(city.lat,city.lon,{
+            fixedCity:city.name,fallbackCity:city.name,
+            sourceText:"手动选择",district:false,cacheSource:"manual"
+          }).catch(function(){
+            lifeStatus(city.name+" · 手动选择已记住，但天气加载失败，已保留当前城市");
+          });
+        });
+        if(box)box.appendChild(b);
+      });
+    }).catch(function(){
+      cityHint("搜索失败（网络问题），当前天气不受影响，稍后再试。");
+    });
+  }
   function bindLifeButtons(){
     if(lifeBound)return;
     lifeBound=true;
-    var pb=$("#lifePreciseBtn"),db=$("#lifeDefaultBtn");
-    if(pb)pb.addEventListener("click",preciseLocate);
-    if(db)db.addEventListener("click",function(){
-      clearLifeCache();lifePreciseDone=false;
-      showDefaultLife("默认深圳 · 已切换回默认城市");
+    var pb=$("#lifePreciseBtn"),db=$("#lifeDefaultBtn"),
+        cb=$("#lifeCityBtn"),ab=$("#lifeAutoBtn"),
+        box=$("#lifeCitySearch"),input=$("#lifeCityInput"),
+        go=$("#lifeCityGoBtn");
+    if(pb)pb.addEventListener("click",function(){
+      preciseLocate({auto:false});
     });
+    if(db)db.addEventListener("click",function(){
+      /* 回到深圳 = 回到默认：同时清除手动选择与定位缓存 */
+      clearLifeCache();clearManualCity();lifePreciseDone=false;
+      showDefaultLife("默认深圳 · 已切换回默认城市");
+      syncLifeButtons();
+    });
+    if(ab)ab.addEventListener("click",function(){
+      /* 恢复自动定位：清手动选择后，已授权走本机定位，
+         未授权/已拒绝走 IP 定位（不自动弹授权框） */
+      clearManualCity();clearLifeCache();lifePreciseDone=false;
+      syncLifeButtons();
+      queryGeoPermission().then(function(state){
+        syncGeoButton();
+        if(state==="granted"){
+          preciseLocate({auto:true,onFail:autoLocateFallback});
+        }else{
+          autoLocateFallback();
+        }
+      });
+    });
+    if(cb&&box)cb.addEventListener("click",function(){
+      var open=box.hidden;
+      box.hidden=!open;
+      cb.setAttribute("aria-expanded",open?"true":"false");
+      if(open&&input)input.focus();
+    });
+    if(go)go.addEventListener("click",searchCity);
+    if(input)input.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){e.preventDefault();searchCity();}
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&box&&!box.hidden){
+        closeCitySearch();if(cb)cb.focus();
+      }
+    });
+    document.addEventListener("click",function(e){
+      if(box&&!box.hidden&&!box.contains(e.target)
+         &&e.target!==cb&&!(cb&&cb.contains(e.target)))closeCitySearch();
+    });
+    syncLifeButtons();
+    syncGeoButton();
   }
   bindLifeButtons();
-  function initLifeLocation(life){
-    defaultLife=(life&&life.current)?life:null;
-    bindLifeButtons();
+  /* 无手动选择、且未走已授权本机定位时的自动流程：
+     30 分钟缓存命中直接显示，否则 IP 定位，失败保留深圳 */
+  function autoLocateFallback(){
     var cached=readLifeCache();
     if(cached){
       /* 缓存命中：显示缓存的天气，时间戳标缓存的抓取时刻，不冒充实时 */
       var cLabel=cached.city+" · "
-        +(cached.source==="precise"?"上次精确定位":"根据你的网络位置");
+        +(cached.source==="precise"?"上次精确定位"
+          :"根据你的网络位置 · 不准可手动选择");
       renderLife(cached.life,{label:cLabel,
         stamp:"天气更新于 "+fmtEpochTz(cached.fetched_at,cached.timezone)
           +" · "+cached.city+"当地时间（缓存）",
@@ -903,36 +1142,102 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       if(cached.source==="precise")lifePreciseDone=true;
       return;
     }
+    lifeStatus("默认深圳 · 正在按你的网络位置定位…");
     ipLocate().then(function(loc){
       return loadWeatherAt(loc.lat,loc.lon,{
-        fallbackCity:loc.city,sourceText:"根据你的网络位置",
+        fallbackCity:loc.city,sourceText:"根据你的网络位置 · 不准可手动选择",
         district:false,cacheSource:"ip"});
     }).catch(function(){
       /* 定位或当地天气失败：静默保留深圳，只在状态行说明 */
       showDefaultLife("默认深圳 · 未能按位置定位，已显示默认城市");
     });
   }
-  function preciseLocate(){
-    if(!("geolocation" in navigator)){
-      lifeStatus("当前浏览器不支持定位，已保留当前城市");
+  function initLifeLocation(life){
+    defaultLife=(life&&life.current)?life:null;
+    bindLifeButtons();
+    var manual=readManualCity();
+    if(manual){
+      /* 手动选择是用户主动纠正的结果：已授权本机定位也不自动覆盖，
+         只查授权状态同步按钮样式；点「精确定位」当次仍可覆盖。
+         天气缓存仍按 30 分钟规则（命中标缓存时刻），过期则实时抓取。 */
+      queryGeoPermission().then(syncGeoButton);
+      var mc=readLifeCache();
+      if(mc&&mc.source==="manual"&&mc.city===manual.name){
+        var mLabel=manual.name+" · 手动选择";
+        renderLife(mc.life,{label:mLabel,
+          stamp:"天气更新于 "+fmtEpochTz(mc.fetched_at,mc.timezone)
+            +" · "+manual.name+"当地时间（缓存）",
+          note:"当地天气与空气质量来自 Open-Meteo（缓存，30 分钟内有效），"
+            +"生活指数由天气数据推导，仅供参考。"});
+        lifeStatus(mLabel);
+        var mdb=$("#lifeDefaultBtn");if(mdb)mdb.hidden=false;
+        syncLifeButtons();
+        return;
+      }
+      lifeStatus(manual.name+" · 手动选择，正在刷新天气…");
+      loadWeatherAt(manual.lat,manual.lon,{
+        fixedCity:manual.name,fallbackCity:manual.name,
+        sourceText:"手动选择",district:false,cacheSource:"manual"
+      }).catch(function(){
+        showDefaultLife("默认深圳 · 手动城市天气加载失败，已显示默认城市");
+        syncLifeButtons();
+      });
       return;
     }
+    /* 无手动选择：先查本机定位授权——已授权自动定位显示真实城市
+       （失败回退缓存/IP/深圳，不空白）；未授权不自动弹框、已拒绝
+       不反复请求，都走缓存/IP 流程，按钮保持显眼等用户点。 */
+    queryGeoPermission().then(function(state){
+      syncGeoButton();
+      if(state==="granted"&&!readManualCity()){
+        preciseLocate({auto:true,onFail:autoLocateFallback});
+      }else{
+        autoLocateFallback();
+      }
+    });
+  }
+  /* 本机定位：opts.auto=已授权时打开页面自动调用（不弹框）；
+     手动点击时若已知权限被拒，不再重复请求，直接给开启指引。
+     失败保留当前城市不空白；opts.onFail 供自动流程回退缓存/IP。 */
+  function preciseLocate(opts){
+    opts=opts||{};
+    if(geoLocating)return;
+    if(opts.auto&&readManualCity())return; /* 手动选择优先，不自动覆盖 */
+    if(!("geolocation" in navigator)){
+      lifeStatus("当前浏览器不支持定位，已保留当前城市"
+        +(IS_WECHAT?"；微信内定位可能受限，建议用浏览器打开或手动选择城市":""));
+      if(opts.onFail)opts.onFail();
+      return;
+    }
+    if(!opts.auto&&geoPermState==="denied"){
+      lifeStatus(geoDeniedGuide(navigator.userAgent,navigator.maxTouchPoints));
+      return;
+    }
+    geoLocating=true;
     lifeBusy(true);
-    lifeStatus("正在请求浏览器定位授权…");
+    lifeStatus(opts.auto?"正在用本机定位显示你所在城市…"
+      :"正在请求浏览器定位授权…");
     navigator.geolocation.getCurrentPosition(function(pos){
+      geoLocating=false;
+      geoPermState="granted";syncGeoButton();
+      /* 自动定位途中用户已手动选城市：手动优先，不覆盖显示 */
+      if(opts.auto&&readManualCity()){lifeBusy(false);return;}
       var lat=pos.coords.latitude,lon=pos.coords.longitude;
       loadWeatherAt(lat,lon,{
         fallbackCity:"",sourceText:"精确定位",
         district:true,cacheSource:"precise"
       }).catch(function(){
         lifeBusy(false);
+        if(opts.onFail){opts.onFail();return;}
         lifeStatus("定位成功但当地天气加载失败，已保留当前城市");
       });
     },function(err){
+      geoLocating=false;
       lifeBusy(false);
-      lifeStatus(err&&err.code===1
-        ?"你拒绝了定位授权，已保留当前城市；想用时点「精确定位」再允许即可"
-        :"定位失败或超时，已保留当前城市，可稍后再试");
+      if(err&&err.code===1){geoPermState="denied";syncGeoButton();}
+      if(opts.onFail){opts.onFail();return;}
+      lifeStatus(geoErrorText(err,navigator.userAgent,
+        navigator.maxTouchPoints));
     },{timeout:10000,maximumAge:0,enableHighAccuracy:false});
   }
 

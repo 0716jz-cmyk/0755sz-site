@@ -310,7 +310,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <div class="hero-meta">
         <span><b id="todayStr">—</b>今日日期</span>
         <span><b>4</b>个固定板块</span>
-        <span><b id="updatedAt">—</b>内容更新于</span>
+        <span><b id="updatedAt">—</b>热榜线报更新于</span>
       </div>
     </div>
 
@@ -334,7 +334,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <div class="sec-head">
       <span class="sec-no">01</span><h2>今日生活</h2>
       <p>按你的位置显示当地天气与生活指数，出门前看一眼</p>
-      <span class="stamp" data-stamp>加载中…</span>
+      <span class="stamp" id="lifeStamp" data-stamp>天气时间加载中…</span>
     </div>
     <div class="life-tools">
       <span class="life-loc-status" id="lifeLocStatus" role="status">默认深圳 · 正在按你的网络位置定位…</span>
@@ -350,7 +350,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <div class="sec-head">
       <span class="sec-no">02</span><h2>重点新闻 · 三大热榜</h2>
       <p>今日头条、抖音、百度正在热什么，一眼看清</p>
-      <span class="stamp" data-stamp>加载中…</span>
+      <span class="stamp" id="newsStamp" data-stamp>热榜时间加载中…</span>
     </div>
     <div class="chips" role="group" aria-label="热榜平台切换" id="newsChips"></div>
     <ol class="hot-list" id="newsList"></ol>
@@ -362,7 +362,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <div class="sec-head">
       <span class="sec-no">03</span><h2>羊毛线报库</h2>
       <p>以生活为主：银行立减金、加油优惠、消费补贴，只收能核实到来源的，过期就下架</p>
-      <span class="stamp" data-stamp>加载中…</span>
+      <span class="stamp" id="dealsStamp" data-stamp>线报时间加载中…</span>
     </div>
 
     <!-- 国内油价曲线 -->
@@ -444,10 +444,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <footer>
   <div class="wrap">
     <div class="foot-in">
-      <span>© <span id="year"></span> <a href="https://www.0755sz.loc.cc">0755sz.loc.cc</a></span>
+      <span>© <span class="year"></span> <a href="https://www.0755sz.loc.cc">0755sz.loc.cc</a></span>
       <span>Hosted on Cloudflare Pages</span>
     </div>
-    <p class="snapshot" id="footNote">相聚有时，后会无期。</p>
+    <p class="snapshot" id="footNote">各板块时间戳按各自数据来源分别标注：今日生活默认深圳、打开页面后按访问者位置刷新当地天气（30 分钟内可能显示缓存并标注抓取时刻），三大热榜与线报为仓库数据、每小时自动更新；油价自动校验追加；生活线报手动维护，领取规则以官方页面当日显示为准。天气与生活指数为参考，出行请以官方预报为准。</p>
   </div>
 </footer>
 
@@ -471,6 +471,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 
   function hourKey(){var d=new Date();
     return d.getFullYear()+""+(d.getMonth()+1)+""+d.getDate()+"-"+d.getHours();}
+  /* 数据文件缓存参数用 5 分钟桶：与 _headers 的 max-age=300 对齐。
+     整点桶会让整点刚提交的新数据被旧 URL 缓存卡住近一小时；
+     5 分钟桶最坏约 5 分钟看到新数据，又不至于每分钟打穿边缘缓存。
+     配合 cache:"no-cache" 每次向边缘校验，命中新桶即取新响应。 */
+  function freshKey(){return Math.floor(Date.now()/300000);}
   /* theme */
   var root=document.documentElement, themeBtn=$("#themeBtn");
   function currentTheme(){
@@ -487,7 +492,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   var weekdays=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
   $("#todayStr").textContent=(now.getMonth()+1)+"月"+now.getDate()+"日";
   $("#quoteDate").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 "+weekdays[now.getDay()];
-  $("#year").textContent=now.getFullYear();
+  $$(".year").forEach(function(n){n.textContent=now.getFullYear();});
 
   /* 每日一言：quotes.json 按日期轮换，加载失败用内置兜底一句 */
   var quotes=[{text:"不积跬步，无以至千里；不积小流，无以成江海。",from:"——《荀子·劝学》"}];
@@ -507,7 +512,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   $("#nextQuote").addEventListener("click",function(){qi=(qi+1)%quotes.length;showQuote();});
   $("#copyQuote").addEventListener("click",function(){
     copyText(quotes[qi].text+" "+(quotes[qi].from||""),this,"已复制 ✓","复制这句");});
-  fetch("quotes.json?v="+hourKey(),{cache:"no-cache"}).then(function(r){
+  fetch("quotes.json?v="+freshKey(),{cache:"no-cache"}).then(function(r){
     if(!r.ok) throw new Error(r.status); return r.json();
   }).then(initQuote).catch(function(){/* 兜底语录已显示，不打扰访客 */});
 
@@ -517,9 +522,27 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     function p(n){return (n<10?"0":"")+n;}
     return p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
+  /* 抓取时刻按数据所在时区格式化（定位天气用当地时区） */
+  function fmtEpochTz(ms,tz){
+    var d=new Date(ms);if(isNaN(d)) return "";
+    try{
+      var parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz||undefined,
+        month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",
+        hour12:false}).formatToParts(d),m={};
+      parts.forEach(function(x){m[x.type]=x.value;});
+      return m.month+"-"+m.day+" "+m.hour+":"+m.minute;
+    }catch(e){return fmtTime(d.toISOString());}
+  }
+  function setStamp(id,text){var n=$(id);if(n&&text)n.textContent=text;}
 
   /* 今日生活：默认深圳即时渲染，随后按访问者位置刷新当地天气 */
   function renderLife(life,meta){
+    /* 天气时间戳只标这份天气自己的时间：直连/缓存由 meta.stamp 传入，
+       默认深圳读 data.json 里 life.updated_at */
+    if(meta&&meta.stamp)setStamp("#lifeStamp",meta.stamp);
+    else if(life&&life.updated_at)
+      setStamp("#lifeStamp","天气更新于 "+fmtTime(life.updated_at)+" · "
+        +(life.city||"深圳")+"站点数据");
     var panel=$("#lifePanel");panel.innerHTML="";
     if(!life||!life.current){
       panel.appendChild(el("p","loading","今日生活数据暂时加载不到，稍后再来。"));return;}
@@ -606,8 +629,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
      IP 定位（ipwho.is 主、geojs 备，城市级免授权）或用户点击「精确定位」
      （navigator.geolocation，需授权）拿到经纬度后，直连 Open-Meteo
      拉当地天气+空气质量，BigDataCloud 逆地理给中文城市名。
-     定位结果不回传本站（静态站无后端）、不写日志；localStorage 只缓存
-     城市级坐标（保留 2 位小数）30 分钟，精确定位结果优先。 */
+     定位结果不回传本站（静态站无后端）、不写日志；localStorage 缓存
+     城市级坐标（保留 2 位小数）与天气数据 30 分钟，含 fetched_at 抓取
+     时刻，命中时时间戳标缓存时刻；精确定位结果优先且总是重新抓取。 */
   var WEATHER_CODES={0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",
     51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",56:"冻毛毛雨",57:"冻毛毛雨",
     61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",
@@ -691,16 +715,18 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   function readLifeCache(){
     try{
       var c=JSON.parse(localStorage.getItem(LIFE_CACHE_KEY)||"null");
-      if(c&&validCoords(c.lat,c.lon)&&c.city
-         &&Date.now()-c.ts<LIFE_CACHE_TTL)return c;
+      /* 旧缓存只有坐标/ts、没有 fetched_at 与天气数据：视为过期，重新定位抓取 */
+      if(c&&validCoords(c.lat,c.lon)&&c.city&&c.life&&c.life.current
+         &&c.fetched_at&&Date.now()-c.fetched_at<LIFE_CACHE_TTL)return c;
     }catch(e){}
     return null;
   }
-  function writeLifeCache(city,lat,lon,source){
+  function writeLifeCache(city,lat,lon,source,life,fetchedAt,tz){
     try{
       localStorage.setItem(LIFE_CACHE_KEY,JSON.stringify({
         city:city,lat:Math.round(lat*100)/100,lon:Math.round(lon*100)/100,
-        source:source,ts:Date.now()}));
+        source:source,life:life,fetched_at:fetchedAt,timezone:tz||null,
+        ts:fetchedAt}));
     }catch(e){}
   }
   function clearLifeCache(){
@@ -752,24 +778,36 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       sunrise:hhmm(dv("sunrise")),sunset:hhmm(dv("sunset")),
       wind_max:dv("wind_speed_10m_max"),
       condition:WEATHER_CODES[dv("weather_code")]||""};
-    var times=hourly.time||[],hourKeyStr=String(cur.time||"").slice(0,13),start=0;
-    for(var i=0;i<times.length;i++){
-      if(times[i].slice(0,13)>=hourKeyStr){start=i;break;}
-      start=i;
-    }
+    /* 未来 8 小时起点：cur.time 与 hourly.time 同为 Open-Meteo 按
+       timezone=auto 返回的定位城市当地时间字符串，直接按
+       "YYYY-MM-DDTHH" 字符串比较即可，不经浏览器本地时区/UTC 换算，
+       跨天也天然有序。取第一个 >= 当前小时的下标（含当前小时）；
+       找不到（当前小时已在数组末尾之后，数据过期）则不展示，
+       避免把过去的小时冒充未来；cur.time 缺失时退回数组开头。 */
+    var times=hourly.time||[],hourKeyStr=String(cur.time||"").slice(0,13),start=-1;
+    if(hourKeyStr){
+      for(var i=0;i<times.length;i++){
+        if(String(times[i]||"").slice(0,13)>=hourKeyStr){start=i;break;}
+      }
+    }else if(times.length){start=0;}
     var hours=[];
-    for(var j=start;j<Math.min(start+8,times.length);j++){
-      var hcode=(hourly.weather_code||[])[j];
-      hours.push({time:times[j],label:times[j].slice(11,13)+"时",
-        temp:(hourly.temperature_2m||[])[j],
-        rain_prob:(hourly.precipitation_probability||[])[j],
-        condition:WEATHER_CODES[hcode]||""});
+    if(start>=0){
+      for(var j=start;j<Math.min(start+8,times.length);j++){
+        var hcode=(hourly.weather_code||[])[j];
+        var tstr=String(times[j]||"");
+        hours.push({time:times[j],
+          label:(dateStr&&tstr.slice(0,10)!==dateStr?"明":"")+tstr.slice(11,13)+"时",
+          temp:(hourly.temperature_2m||[])[j]==null?null:(hourly.temperature_2m||[])[j],
+          rain_prob:(hourly.precipitation_probability||[])[j]==null?null:(hourly.precipitation_probability||[])[j],
+          condition:WEATHER_CODES[hcode]||""});
+      }
     }
     var acur=(airData&&airData.current)||{};
     var air={aqi:acur.us_aqi==null?null:acur.us_aqi,
       pm25:acur.pm2_5==null?null:acur.pm2_5,
       pm10:acur.pm10==null?null:acur.pm10,label:aqiLabel(acur.us_aqi)};
-    return {city:city,source:"Open-Meteo",current:current,today:today,
+    return {city:city,source:"Open-Meteo",timezone:data.timezone||null,
+      current:current,today:today,
       air:air,hourly:hours,indices:lifeIndices(current,today,air)};
   }
   /* 按坐标拉当地天气并刷新面板；opts: fallbackCity/sourceText/district/cacheSource */
@@ -794,14 +832,19 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       if(seq!==lifeSeq)return;
       var city=res[2]||opts.fallbackCity||"当地";
       var life=buildLife(res[0],res[1],city);
+      var fetchedAt=Date.now();
       var label=city+" · "+opts.sourceText;
-      renderLife(life,{label:label,note:
+      renderLife(life,{label:label,
+        stamp:"天气更新于 "+fmtEpochTz(fetchedAt,life.timezone)
+          +" · "+city+"当地时间",
+        note:
         "当地天气与空气质量来自 Open-Meteo（"+opts.sourceText+"），"
         +"生活指数由天气数据推导，仅供参考。"});
       lifeStatus(label);
       var db=$("#lifeDefaultBtn");if(db)db.hidden=false;
       if(opts.cacheSource==="precise")lifePreciseDone=true;
-      if(opts.cacheSource)writeLifeCache(city,lat,lon,opts.cacheSource);
+      if(opts.cacheSource)writeLifeCache(city,lat,lon,opts.cacheSource,
+        life,fetchedAt,life.timezone);
       lifeBusy(false);
     }).catch(function(){
       if(seq!==lifeSeq)return;
@@ -811,6 +854,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   }
   function showDefaultLife(statusText){
     lifeSeq++;
+    /* 回到深圳：renderLife 无 meta.stamp 时自动恢复 life.updated_at 标注 */
     if(defaultLife&&defaultLife.current)renderLife(defaultLife);
     lifeStatus(statusText||"默认深圳");
     var db=$("#lifeDefaultBtn");if(db)db.hidden=true;
@@ -832,13 +876,17 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     bindLifeButtons();
     var cached=readLifeCache();
     if(cached){
-      loadWeatherAt(cached.lat,cached.lon,{
-        fallbackCity:cached.city,
-        sourceText:cached.source==="precise"?"上次精确定位":"根据你的网络位置",
-        district:false,cacheSource:null
-      }).catch(function(){
-        showDefaultLife("默认深圳 · 当地天气加载失败，已显示默认城市");
-      });
+      /* 缓存命中：显示缓存的天气，时间戳标缓存的抓取时刻，不冒充实时 */
+      var cLabel=cached.city+" · "
+        +(cached.source==="precise"?"上次精确定位":"根据你的网络位置");
+      renderLife(cached.life,{label:cLabel,
+        stamp:"天气更新于 "+fmtEpochTz(cached.fetched_at,cached.timezone)
+          +" · "+cached.city+"当地时间（缓存）",
+        note:"当地天气与空气质量来自 Open-Meteo（缓存，30 分钟内有效），"
+          +"生活指数由天气数据推导，仅供参考。"});
+      lifeStatus(cLabel);
+      var cdb=$("#lifeDefaultBtn");if(cdb)cdb.hidden=false;
+      if(cached.source==="precise")lifePreciseDone=true;
       return;
     }
     ipLocate().then(function(loc){
@@ -874,6 +922,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     },{timeout:10000,maximumAge:0,enableHighAccuracy:false});
   }
 
+  var repoUpdatedAt=null; /* data.json 的 updated_at：热榜/线报等仓库数据时间 */
   /* 三大热榜：头条 / 抖音 / 百度，按平台切换 */
   function renderNews(news){
     var platforms=(news&&news.platforms)||[];
@@ -883,6 +932,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     $("#newsLoading").hidden=withItems.length>0;
     if(!withItems.length){$("#newsLoading").textContent="热榜暂时加载不到，稍后再来。";return;}
     function show(p){
+      setStamp("#newsStamp","热榜更新于 "
+        +(fmtTime(p.updated_at)||fmtTime(repoUpdatedAt)||"—")+" · "+p.name);
       list.innerHTML="";
       (p.items||[]).slice(0,15).forEach(function(item){
         var li=el("li");
@@ -960,7 +1011,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         item.checked_at?("核实 "+item.checked_at):""));
       if(item.url){
         var a=el("a",null,"查看线报 →");
-        a.href=item.url;a.target="_blank";a.rel="noopener";foot.appendChild(a);
+        a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";foot.appendChild(a);
       }
       card.appendChild(foot);grid.appendChild(card);
     });
@@ -1053,7 +1104,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     }).filter(function(x){return !isNaN(x.t)&&x.p92>0&&x.p95>0;})
       .sort(function(a,b){return a.t-b.t;});
     var last=oilData[oilData.length-1],prev=oilData[oilData.length-2]||last;
-    $("#oilStamp").textContent="数据截至 "+(oil.updated_at||last.d)+" · "+(oil.scope||"全国平均");
+    /* 油价是日期口径：调价日与数据截至日分开标，不与小时级时间戳混淆 */
+    $("#oilStamp").textContent="油价调价日 "+last.d.slice(5)
+      +" · 数据截至 "+String(oil.updated_at||last.d).slice(5)
+      +" · "+(oil.scope||"全国平均")+"（每轮调价后更新）";
     function delta(a,b){
       var d=a-b;
       return (d<0?"↓ ":d>0?"↑ ":"— ")+Math.abs(d).toFixed(2)+" 元/升（"+fmtD(last.d)+"调价）";
@@ -1076,7 +1130,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var note=$("#oilNote");note.textContent=oil.note||"";
     (oil.source_links||[]).forEach(function(s,i){
       note.appendChild(document.createTextNode(i===0?" 来源 · ":"、"));
-      var a=el("a",null,s.label);a.href=s.url;a.target="_blank";a.rel="noopener";
+      var a=el("a",null,s.label);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";
       note.appendChild(a);
     });
     var table=$("#oilTable");
@@ -1104,14 +1158,21 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     if(!lifePreciseDone)$("#lifePanel").innerHTML="";
     $("#dealGrid").innerHTML="";
     $("#newsLoading").textContent="";
-    $$("[data-stamp]").forEach(function(s){s.textContent="加载失败";});
+    $$("[data-stamp]").forEach(function(s){
+      if(lifePreciseDone&&s.id==="lifeStamp")return; /* 已直连的天气时间不覆盖 */
+      s.textContent="加载失败";});
   }
-  fetch("data.json?v="+hourKey(),{cache:"no-cache"}).then(function(r){
+  fetch("data.json?v="+freshKey(),{cache:"no-cache"}).then(function(r){
     if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
   }).then(function(data){
-    var stamp="更新于 "+fmtTime(data.updated_at);
+    /* 顶层与线报标仓库数据时间；热榜在 renderNews 里按平台标；
+       天气在 renderLife 里按天气来源标，互不覆盖 */
+    repoUpdatedAt=data.updated_at||null;
     $("#updatedAt").textContent=fmtTime(data.updated_at)||"—";
-    $$("[data-stamp]").forEach(function(s){s.textContent=stamp;});
+    var checked=(data.deals||[]).map(function(x){return x.checked_at||"";})
+      .sort().pop();
+    setStamp("#dealsStamp","线报更新于 "+(fmtTime(data.updated_at)||"—")
+      +(checked?" · 核实 "+checked.slice(5):""));
     if(lifePreciseDone){defaultLife=data.life||{};}
     else{renderLife(data.life||{});initLifeLocation(data.life||{});}
     renderNews(data.news||{});

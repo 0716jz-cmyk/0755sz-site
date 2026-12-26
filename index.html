@@ -106,7 +106,8 @@ h1 .sep{color:var(--muted);font-weight:400;margin:0 .12em}
 .btn:hover{text-decoration:none;border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:13.5px}
-.hero-meta b{color:var(--ink);font-family:var(--mono);font-size:17px;display:block;line-height:1.3}
+.hero-meta b{color:var(--ink);font-family:var(--mono);font-size:17px;display:block;line-height:1.3;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.hero-meta{gap:14px 18px}.hero-meta b{font-size:16px}}
 
 /* quote card */
 .quote-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);align-self:start}
@@ -317,6 +318,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <div class="hero-meta">
         <span><b id="todayStr">—</b>今日日期</span>
         <span><b id="updatedAt">—</b>热榜线报更新于</span>
+        <span><b id="bjClock">--:--:--</b>北京时间</span>
       </div>
     </div>
 
@@ -513,12 +515,67 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     try{localStorage.setItem("0755sz-theme",root.dataset.theme);}catch(e){}});
   syncThemeBtn();
 
-  /* today */
+  /* today + 北京时间实时时钟（v3.7.6）
+     时区固定 Asia/Shanghai，用 Intl 格式化，不依赖访客系统时区，
+     境外访客看到的也是北京时间。今日日期同样按北京时间显示并
+     随时钟跨天自动更新，与时钟口径一致。
+     不做服务器时间校准：静态站无服务器时间接口，借 data.json
+     响应 Date 头估算偏移会受 CDN 缓存与网络延迟影响（Date 只有
+     秒级精度、缓存响应还可能带旧 Date），校准误差可能比访客
+     设备自带 NTP 同步还大，简单可靠优先，直接用设备时钟换算时区。 */
   var now=new Date();
   var weekdays=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
-  $("#todayStr").textContent=(now.getMonth()+1)+"月"+now.getDate()+"日";
   $("#quoteDate").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 "+weekdays[now.getDay()];
   $$(".year").forEach(function(n){n.textContent=now.getFullYear();});
+  var bjFmt=null,bjDateFmt=null;
+  try{
+    bjFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Shanghai",
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    bjDateFmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",
+      year:"numeric",month:"numeric",day:"numeric"});
+  }catch(e){/* 老浏览器不支持时区格式化时退回设备本地时间 */}
+  function bjParts(d){
+    if(bjFmt&&bjDateFmt){
+      var t={},dt={};
+      bjFmt.formatToParts(d).forEach(function(x){t[x.type]=x.value;});
+      bjDateFmt.formatToParts(d).forEach(function(x){dt[x.type]=x.value;});
+      /* en-GB 午夜可能给出 24:xx，归一为 00:xx */
+      var hh=t.hour==="24"?"00":t.hour;
+      return {clock:hh+":"+t.minute+":"+t.second,
+        date:parseInt(dt.month,10)+"月"+parseInt(dt.day,10)+"日",year:dt.year};
+    }
+    function p(n){return (n<10?"0":"")+n;}
+    return {clock:p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds()),
+      date:(d.getMonth()+1)+"月"+d.getDate()+"日",year:String(d.getFullYear())};
+  }
+  var bjTimer=null,bjLastDate="";
+  function tickBjClock(){
+    var parts=bjParts(new Date());
+    $("#bjClock").textContent=parts.clock;
+    if(parts.date!==bjLastDate){ /* 跨天（或首次）才更新日期与年份 */
+      bjLastDate=parts.date;
+      $("#todayStr").textContent=parts.date;
+      $$(".year").forEach(function(n){n.textContent=parts.year;});
+    }
+  }
+  function startBjClock(){
+    stopBjClock();
+    tickBjClock();
+    /* 先对齐到下一整秒再每秒跳，避免显示与真实秒边界错位 */
+    var delay=1000-(Date.now()%1000);
+    bjTimer=setTimeout(function(){
+      tickBjClock();
+      bjTimer=setInterval(tickBjClock,1000);
+    },delay);
+  }
+  function stopBjClock(){
+    if(bjTimer!==null){clearTimeout(bjTimer);clearInterval(bjTimer);bjTimer=null;}
+  }
+  /* 页面隐藏时暂停（省电、防后台定时器漂移），可见时立即刷新并重新对齐 */
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)stopBjClock();else startBjClock();
+  });
+  startBjClock();
 
   /* 每日一言：quotes.json 按日期轮换，加载失败用内置兜底一句 */
   var quotes=[{text:"不积跬步，无以至千里；不积小流，无以成江海。",from:"——《荀子·劝学》"}];

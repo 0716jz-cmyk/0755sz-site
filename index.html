@@ -264,6 +264,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 .hot-title a:hover{color:var(--accent)}
 .hot-sum{color:var(--muted);font-size:13.5px;margin:2px 0 0}
 .hot-val{font-family:var(--mono);font-size:12.5px;color:var(--warm);white-space:nowrap}
+.hot-note{color:var(--muted);font-size:13px;margin:10px 0 0}
 @media(max-width:560px){.hot-list li{grid-template-columns:34px 1fr}.hot-val{grid-column:2}}
 </style>
 </head>
@@ -346,6 +347,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <span class="stamp" id="newsStamp" data-stamp>热榜时间加载中…</span>
     </div>
     <div class="chips" role="group" aria-label="热榜平台切换" id="newsChips"></div>
+    <p class="hot-note" id="newsNote" hidden></p>
     <ol class="hot-list" id="newsList"></ol>
     <p class="loading" id="newsLoading">正在加载三大热榜…</p>
   </section>
@@ -935,6 +937,29 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   }
 
   var repoUpdatedAt=null; /* data.json 的 updated_at：热榜/线报等仓库数据时间 */
+  /* 抖音链接按设备分流：手机端抖音搜索页免登录可看（用户实测），
+     只有桌面端有登录墙，桌面端改链头条搜索免登录查看相关报道。
+     判定以 UA 为主（Android/iPhone/iPad/Mobile 等），辅以
+     userAgentData.mobile 与 iPadOS 桌面 UA（Macintosh + 多点触控）；
+     不用窄屏/触屏单独判定，避免桌面小窗口或触屏笔记本误判。 */
+  function isMobileDevice(ua,touchPoints,uaDataMobile){
+    if(uaDataMobile===true)return true;
+    ua=String(ua||"");
+    if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua))return true;
+    if(/Macintosh/i.test(ua)&&(touchPoints||0)>1)return true; /* iPadOS 桌面 UA */
+    return false;
+  }
+  function douyinHref(item,mobile){
+    var title=(item&&item.title||"").trim();
+    if(!title)return safeUrl(item&&item.url);
+    /* 用标题现拼，兼容旧 data.json 的两种链接（抖音搜索/头条搜索）：
+       移动端一律抖音搜索，桌面端一律头条搜索。 */
+    return mobile
+      ?"https://www.douyin.com/search/"+encodeURIComponent(title)
+      :"https://so.toutiao.com/search?keyword="+encodeURIComponent(title);
+  }
+  var IS_MOBILE=isMobileDevice(navigator.userAgent,navigator.maxTouchPoints,
+    navigator.userAgentData?navigator.userAgentData.mobile:undefined);
   /* 三大热榜：头条 / 抖音 / 百度，按平台切换 */
   function renderNews(news){
     var platforms=(news&&news.platforms)||[];
@@ -944,6 +969,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     $("#newsLoading").hidden=withItems.length>0;
     if(!withItems.length){$("#newsLoading").textContent="热榜暂时加载不到，稍后再来。";return;}
     function show(p){
+      var note=$("#newsNote");
+      if(p.id==="douyin"){note.hidden=false;
+        note.textContent=IS_MOBILE
+          ?"抖音话题 · 点击在抖音查看"
+          :"抖音话题 · 点击查看相关报道（头条搜索，免登录）";}
+      else{note.hidden=true;note.textContent="";}
       setStamp("#newsStamp","热榜更新于 "
         +(fmtTime(p.updated_at)||fmtTime(repoUpdatedAt)||"—")+" · "+p.name
         +staleNote(p.id));
@@ -954,6 +985,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         var div=el("div","hot-title");
         var a=el("a",null,item.title);
         var href=safeUrl(item.url);
+        /* 抖音按设备分流（兼容旧 data.json 两种链接，见 douyinHref）。 */
+        if(p.id==="douyin")href=douyinHref(item,IS_MOBILE);
         if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer";}
         div.appendChild(a);
         if(item.summary) div.appendChild(el("p","hot-sum",item.summary));

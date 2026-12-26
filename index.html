@@ -626,6 +626,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var t=fmtTime(st.last_success_at);
     return " · 数据暂未更新"+(t?" · 上次成功 "+t:"");
   }
+  /* 热榜主源失败、备源顶上时标注「备用源」，主源正常不显示 */
+  function fallbackNote(sid){
+    var st=sourceStatus&&sourceStatus[sid];
+    return (st&&st.state==="ok"&&st.source==="fallback")?" · 备用源":"";
+  }
 
   /* 今日生活：默认深圳即时渲染，随后按访问者位置刷新当地天气 */
   function renderLife(life,meta){
@@ -1416,7 +1421,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       else{note.hidden=true;note.textContent="";}
       setStamp("#newsStamp","热榜更新于 "
         +(fmtTime(p.updated_at)||fmtTime(repoUpdatedAt)||"—")+" · "+p.name
-        +staleNote(p.id));
+        +staleNote(p.id)+fallbackNote(p.id));
       list.innerHTML="";
       (p.items||[]).slice(0,15).forEach(function(item){
         var li=el("li");
@@ -1495,7 +1500,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       if(item.note) card.appendChild(el("p","warn",item.note));
       var foot=el("div","deal-foot");
       foot.appendChild(el("span","checked",
-        item.checked_at?("核实 "+item.checked_at):""));
+        item.source_label||(item.checked_at?("核实 "+item.checked_at):"")));
       var dealHref=safeUrl(item.url);
       if(dealHref){
         var a=el("a",null,"查看线报 →");
@@ -1674,7 +1679,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var checked=(data.deals||[]).map(function(x){return x.checked_at||"";})
       .sort().pop();
     setStamp("#dealsStamp","线报更新于 "+(fmtTime(data.updated_at)||"—")
-      +(checked?" · 核实 "+checked.slice(5):"")+staleNote("deals"));
+      +(checked?" · 核实 "+checked.slice(5):"")
+      +(staleNote("deals")||staleNote("xianbao")));
     if(lifePreciseDone){defaultLife=data.life||{};}
     else{renderLife(data.life||{});initLifeLocation(data.life||{});}
     renderNews(data.news||{});

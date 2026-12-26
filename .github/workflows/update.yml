@@ -1,0 +1,41 @@
+name: 每小时更新网站内容
+
+on:
+  schedule:
+    # 每小时第 7 分钟运行（避开整点拥堵；GitHub 的 cron 用 UTC，
+    # 每小时跑一次时区不影响，脚本内部按 Asia/Shanghai 处理时间）
+    - cron: "7 * * * *"
+  workflow_dispatch: # 也可以在 Actions 页面手动点 Run workflow 立即更新
+
+permissions:
+  contents: write # 允许把更新后的 data.json 提交回仓库
+
+concurrency:
+  group: update-site-content
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 运行更新脚本（今日生活、三大热榜、油价校验、整理线报）
+        env:
+          # 可选：聚合数据油价 API 的 key（仓库 Settings > Secrets 配置）。
+          # 不配置也能跑，油价自动走汽油价格网省级价格表。
+          JUHE_OIL_KEY: ${{ secrets.JUHE_OIL_KEY }}
+        run: python3 scripts/update.py
+
+      - name: 有变化才提交并推送
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "data.json 无变化，本次不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "chore: 每小时内容更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git push

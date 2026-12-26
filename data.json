@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T15:01:16+08:00",
+  "updated_at": "2026-12-26T15:13:44+08:00",
   "timezone": "Asia/Shanghai",
   "note": "今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；油价自动校验追加；生活线报手动维护、过期自动下架。",
   "life": {
     "city": "深圳",
     "source": "Open-Meteo",
-    "updated_at": "2026-12-26T15:01:16+08:00",
+    "updated_at": "2026-12-26T15:13:44+08:00",
     "current": {
       "temp": 12.8,
       "feels": 8.4,
@@ -129,166 +129,166 @@
       {
         "id": "toutiao",
         "name": "今日头条热榜",
-        "updated_at": "2026-12-26T15:01:16+08:00",
+        "updated_at": "2026-12-26T15:13:44+08:00",
         "items": [
           {
             "rank": 1,
-            "title": "全国最能生娃省份排名来了",
-            "url": "https://www.toutiao.com/trending/7722626065601544713/",
-            "hot": 11032685,
-            "hot_label": "1103.3万热度",
-            "label": ""
+            "title": "中国AI公司拒绝向Anthropic授权",
+            "url": "https://www.toutiao.com/trending/7723045829933727782/",
+            "hot": 11201936,
+            "hot_label": "1120.2万热度",
+            "label": "new"
           },
           {
             "rank": 2,
             "title": "毛主席孙媳诵读“我失杨花君失柳”",
             "url": "https://www.toutiao.com/trending/7723414256725672458/",
-            "hot": 9982786,
-            "hot_label": "998.3万热度",
+            "hot": 10135931,
+            "hot_label": "1013.6万热度",
             "label": ""
           },
           {
             "rank": 3,
-            "title": "信心从“向上箭头”里读出来",
-            "url": "https://www.toutiao.com/article/7723005463935058432",
-            "hot": 9032798,
-            "hot_label": "903.3万热度",
-            "label": ""
+            "title": "2026这些突破振奋人心",
+            "url": "https://www.toutiao.com/trending/7723505175540846131/",
+            "hot": 9171369,
+            "hot_label": "917.1万热度",
+            "label": "new"
           },
           {
             "rank": 4,
-            "title": "中国AI公司拒绝向Anthropic授权",
-            "url": "https://www.toutiao.com/trending/7723045829933727782/",
-            "hot": 8173214,
-            "hot_label": "817.3万热度",
-            "label": "new"
+            "title": "零下25℃停暖普京质问官员钱去哪了",
+            "url": "https://www.toutiao.com/trending/7723102990684454938/",
+            "hot": 8298598,
+            "hot_label": "829.9万热度",
+            "label": ""
           },
           {
             "rank": 5,
-            "title": "零下25℃停暖普京质问官员钱去哪了",
-            "url": "https://www.toutiao.com/trending/7723102990684454938/",
-            "hot": 7395430,
-            "hot_label": "739.5万热度",
-            "label": ""
+            "title": "荷兰光刻机巨头为何急着自救",
+            "url": "https://www.toutiao.com/trending/7723074331572240922/",
+            "hot": 7508882,
+            "hot_label": "750.9万热度",
+            "label": "new"
           },
           {
             "rank": 6,
-            "title": "荷兰光刻机巨头为何急着自救",
-            "url": "https://www.toutiao.com/trending/7723074331572240922/",
-            "hot": 6691661,
-            "hot_label": "669.2万热度",
-            "label": "new"
-          },
-          {
-            "rank": 7,
-            "title": "金饰价逼近1100元",
-            "url": "https://www.toutiao.com/trending/7723441238750413362/",
-            "hot": 6054866,
-            "hot_label": "605.5万热度",
-            "label": "new"
-          },
-          {
-            "rank": 8,
             "title": "重温毛主席留下的传世名句",
             "url": "https://www.toutiao.com/trending/7723139517720805419/",
-            "hot": 5478669,
-            "hot_label": "547.9万热度",
+            "hot": 6794317,
+            "hot_label": "679.4万热度",
             "label": ""
           },
           {
-            "rank": 9,
+            "rank": 7,
             "title": "七旬夫妇4年投保889万元无力续缴",
             "url": "https://www.toutiao.com/trending/7723440122816892452/",
-            "hot": 4957305,
-            "hot_label": "495.7万热度",
+            "hot": 6147753,
+            "hot_label": "614.8万热度",
+            "label": ""
+          },
+          {
+            "rank": 8,
+            "title": "专家：近一亿老人的第三人生大有可为",
+            "url": "https://www.toutiao.com/trending/7723414489634619430/",
+            "hot": 5562716,
+            "hot_label": "556.3万热度",
+            "label": "new"
+          },
+          {
+            "rank": 9,
+            "title": "女子一周内累计变现4公斤黄金",
+            "url": "https://www.toutiao.com/trending/7722667583408783411/",
+            "hot": 5033354,
+            "hot_label": "503.3万热度",
             "label": ""
           },
           {
             "rank": 10,
-            "title": "轿车撞翻电动车 司机拒不承认",
-            "url": "https://www.toutiao.com/trending/7723185707729044018/",
-            "hot": 4485555,
-            "hot_label": "448.6万热度",
-            "label": ""
+            "title": "探访武汉东湖宾馆毛主席故居",
+            "url": "https://www.toutiao.com/trending/7723189487009792054/",
+            "hot": 4554367,
+            "hot_label": "455.4万热度",
+            "label": "hot"
           },
           {
             "rank": 11,
             "title": "这些降雪天气相关信息都是假的",
             "url": "https://www.toutiao.com/trending/7723180161902133267/",
-            "hot": 4058698,
-            "hot_label": "405.9万热度",
+            "hot": 4120962,
+            "hot_label": "412.1万热度",
             "label": "refuteRumors"
           },
           {
             "rank": 12,
             "title": "22岁乡镇女教师厕所烧炭身亡",
             "url": "https://www.toutiao.com/trending/7723449834128018963/",
-            "hot": 3672461,
-            "hot_label": "367.2万热度",
+            "hot": 3728800,
+            "hot_label": "372.9万热度",
             "label": ""
           },
           {
             "rank": 13,
-            "title": "探访武汉东湖宾馆毛主席故居",
-            "url": "https://www.toutiao.com/trending/7723189487009792054/",
-            "hot": 3322980,
-            "hot_label": "332.3万热度",
-            "label": "hot"
+            "title": "黄轩是如何逆袭的",
+            "url": "https://www.toutiao.com/trending/7723243425562985011/",
+            "hot": 3373958,
+            "hot_label": "337.4万热度",
+            "label": "new"
           },
           {
             "rank": 14,
-            "title": "李雪琴和刘浩存同框被网友形容一样瘦",
-            "url": "https://www.toutiao.com/trending/7723199711615713818/",
-            "hot": 3006757,
-            "hot_label": "300.7万热度",
+            "title": "马斯克：明年AI将全方面超越人类",
+            "url": "https://www.toutiao.com/trending/7722494768797794323/",
+            "hot": 3052883,
+            "hot_label": "305.3万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "山东重回全国高铁第一省",
-            "url": "https://www.toutiao.com/trending/7719792250460373530/",
-            "hot": 2720626,
-            "hot_label": "272.1万热度",
+            "title": "人民日报评上海打车新规",
+            "url": "https://www.toutiao.com/trending/7717133749548224034/",
+            "hot": 2762363,
+            "hot_label": "276.2万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "人民日报评上海打车新规",
-            "url": "https://www.toutiao.com/trending/7717133749548224034/",
-            "hot": 2461724,
-            "hot_label": "246.2万热度",
+            "title": "李雪琴和刘浩存同框被网友形容一样瘦",
+            "url": "https://www.toutiao.com/trending/7723199711615713818/",
+            "hot": 2499489,
+            "hot_label": "249.9万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "95后女生担心被哥嫂吃绝户立遗嘱",
-            "url": "https://www.toutiao.com/trending/7723057348142547494/",
-            "hot": 2227460,
-            "hot_label": "222.7万热度",
+            "title": "轿车撞翻电动车 司机拒不承认",
+            "url": "https://www.toutiao.com/trending/7723185707729044018/",
+            "hot": 2261631,
+            "hot_label": "226.2万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "年轻人不换手机有何影响",
-            "url": "https://www.toutiao.com/trending/7723439716034363914/",
-            "hot": 2015489,
-            "hot_label": "201.5万热度",
+            "title": "95后女生担心被哥嫂吃绝户立遗嘱",
+            "url": "https://www.toutiao.com/trending/7723057348142547494/",
+            "hot": 2046409,
+            "hot_label": "204.6万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "俞敏洪在冰雪大世界喊话雷军请吃饭",
-            "url": "https://www.toutiao.com/trending/7723432313765724699/",
-            "hot": 1823690,
-            "hot_label": "182.4万热度",
-            "label": ""
+            "title": "白鹿周六上班状态",
+            "url": "https://www.toutiao.com/trending/7722692823505535027/",
+            "hot": 1851667,
+            "hot_label": "185.2万热度",
+            "label": "new"
           },
           {
             "rank": 20,
-            "title": "专家：稳定资本市场要考虑多管齐下",
-            "url": "https://www.toutiao.com/trending/7723471650821246483/",
-            "hot": 1650143,
-            "hot_label": "165万热度",
+            "title": "年轻人不换手机有何影响",
+            "url": "https://www.toutiao.com/trending/7723439716034363914/",
+            "hot": 1675458,
+            "hot_label": "167.5万热度",
             "label": ""
           }
         ]
@@ -296,166 +296,166 @@
       {
         "id": "douyin",
         "name": "抖音热点榜",
-        "updated_at": "2026-12-26T15:01:16+08:00",
+        "updated_at": "2026-12-26T15:13:44+08:00",
         "items": [
           {
             "rank": 1,
             "title": "TES官宣369离队",
             "url": "https://www.douyin.com/search/TES%E5%AE%98%E5%AE%A3369%E7%A6%BB%E9%98%9F",
-            "hot": 11370226,
-            "hot_label": "1137万热度",
+            "hot": 11409532,
+            "hot_label": "1141万热度",
             "label": ""
           },
           {
             "rank": 2,
             "title": "NBA首次上演詹姆斯父子对决",
             "url": "https://www.douyin.com/search/NBA%E9%A6%96%E6%AC%A1%E4%B8%8A%E6%BC%94%E8%A9%B9%E5%A7%86%E6%96%AF%E7%88%B6%E5%AD%90%E5%AF%B9%E5%86%B3",
-            "hot": 11288837,
-            "hot_label": "1128.9万热度",
+            "hot": 11330184,
+            "hot_label": "1133万热度",
             "label": ""
           },
           {
             "rank": 3,
-            "title": "推动消费扩容提质",
-            "url": "https://www.douyin.com/search/%E6%8E%A8%E5%8A%A8%E6%B6%88%E8%B4%B9%E6%89%A9%E5%AE%B9%E6%8F%90%E8%B4%A8",
-            "hot": 11154724,
-            "hot_label": "1115.5万热度",
+            "title": "惠民生增后劲",
+            "url": "https://www.douyin.com/search/%E6%83%A0%E6%B0%91%E7%94%9F%E5%A2%9E%E5%90%8E%E5%8A%B2",
+            "hot": 11174296,
+            "hot_label": "1117.4万热度",
             "label": ""
           },
           {
             "rank": 4,
             "title": "76人大胜湖人",
             "url": "https://www.douyin.com/search/76%E4%BA%BA%E5%A4%A7%E8%83%9C%E6%B9%96%E4%BA%BA",
-            "hot": 11121987,
-            "hot_label": "1112.2万热度",
+            "hot": 11147322,
+            "hot_label": "1114.7万热度",
             "label": ""
           },
           {
             "rank": 5,
             "title": "王者荣耀S46新赛季优化汇总",
             "url": "https://www.douyin.com/search/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80S46%E6%96%B0%E8%B5%9B%E5%AD%A3%E4%BC%98%E5%8C%96%E6%B1%87%E6%80%BB",
-            "hot": 10545485,
-            "hot_label": "1054.5万热度",
+            "hot": 10545584,
+            "hot_label": "1054.6万热度",
             "label": ""
           },
           {
             "rank": 6,
             "title": "你失约的威海我替你去了",
             "url": "https://www.douyin.com/search/%E4%BD%A0%E5%A4%B1%E7%BA%A6%E7%9A%84%E5%A8%81%E6%B5%B7%E6%88%91%E6%9B%BF%E4%BD%A0%E5%8E%BB%E4%BA%86",
-            "hot": 10503390,
-            "hot_label": "1050.3万热度",
+            "hot": 10514216,
+            "hot_label": "1051.4万热度",
             "label": ""
           },
           {
             "rank": 7,
-            "title": "秋冬女生的年度风格穿搭",
-            "url": "https://www.douyin.com/search/%E7%A7%8B%E5%86%AC%E5%A5%B3%E7%94%9F%E7%9A%84%E5%B9%B4%E5%BA%A6%E9%A3%8E%E6%A0%BC%E7%A9%BF%E6%90%AD",
-            "hot": 9351275,
-            "hot_label": "935.1万热度",
+            "title": "Coke杯四强出炉复活投票开启",
+            "url": "https://www.douyin.com/search/Coke%E6%9D%AF%E5%9B%9B%E5%BC%BA%E5%87%BA%E7%82%89%E5%A4%8D%E6%B4%BB%E6%8A%95%E7%A5%A8%E5%BC%80%E5%90%AF",
+            "hot": 9399115,
+            "hot_label": "939.9万热度",
             "label": ""
           },
           {
             "rank": 8,
-            "title": "Coke杯四强出炉复活投票开启",
-            "url": "https://www.douyin.com/search/Coke%E6%9D%AF%E5%9B%9B%E5%BC%BA%E5%87%BA%E7%82%89%E5%A4%8D%E6%B4%BB%E6%8A%95%E7%A5%A8%E5%BC%80%E5%90%AF",
-            "hot": 9266810,
-            "hot_label": "926.7万热度",
+            "title": "普京签署总统令征兵28.6万人",
+            "url": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E7%AD%BE%E7%BD%B2%E6%80%BB%E7%BB%9F%E4%BB%A4%E5%BE%81%E5%85%B528.6%E4%B8%87%E4%BA%BA",
+            "hot": 9281996,
+            "hot_label": "928.2万热度",
             "label": ""
           },
           {
             "rank": 9,
-            "title": "普京签署总统令征兵28.6万人",
-            "url": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E7%AD%BE%E7%BD%B2%E6%80%BB%E7%BB%9F%E4%BB%A4%E5%BE%81%E5%85%B528.6%E4%B8%87%E4%BA%BA",
-            "hot": 9266492,
-            "hot_label": "926.6万热度",
+            "title": "掘金116:108战胜勇士",
+            "url": "https://www.douyin.com/search/%E6%8E%98%E9%87%91116%3A108%E6%88%98%E8%83%9C%E5%8B%87%E5%A3%AB",
+            "hot": 9249763,
+            "hot_label": "925万热度",
             "label": ""
           },
           {
             "rank": 10,
             "title": "你不必衣锦也可以还乡",
             "url": "https://www.douyin.com/search/%E4%BD%A0%E4%B8%8D%E5%BF%85%E8%A1%A3%E9%94%A6%E4%B9%9F%E5%8F%AF%E4%BB%A5%E8%BF%98%E4%B9%A1",
-            "hot": 9257361,
-            "hot_label": "925.7万热度",
+            "hot": 9245590,
+            "hot_label": "924.6万热度",
             "label": ""
           },
           {
             "rank": 11,
-            "title": "北京地铁22号线通车运营",
-            "url": "https://www.douyin.com/search/%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E9%80%9A%E8%BD%A6%E8%BF%90%E8%90%A5",
-            "hot": 9236942,
-            "hot_label": "923.7万热度",
+            "title": "庆祝2026的每一个时刻",
+            "url": "https://www.douyin.com/search/%E5%BA%86%E7%A5%9D2026%E7%9A%84%E6%AF%8F%E4%B8%80%E4%B8%AA%E6%97%B6%E5%88%BB",
+            "hot": 9238637,
+            "hot_label": "923.9万热度",
             "label": ""
           },
           {
             "rank": 12,
             "title": "查看你的抖音2026年度回忆",
             "url": "https://www.douyin.com/search/%E6%9F%A5%E7%9C%8B%E4%BD%A0%E7%9A%84%E6%8A%96%E9%9F%B32026%E5%B9%B4%E5%BA%A6%E5%9B%9E%E5%BF%86",
-            "hot": 9174373,
-            "hot_label": "917.4万热度",
+            "hot": 9202431,
+            "hot_label": "920.2万热度",
             "label": ""
           },
           {
             "rank": 13,
             "title": "2027年公历与2021年完全重合",
             "url": "https://www.douyin.com/search/2027%E5%B9%B4%E5%85%AC%E5%8E%86%E4%B8%8E2021%E5%B9%B4%E5%AE%8C%E5%85%A8%E9%87%8D%E5%90%88",
-            "hot": 9153944,
-            "hot_label": "915.4万热度",
+            "hot": 9153370,
+            "hot_label": "915.3万热度",
             "label": ""
           },
           {
             "rank": 14,
-            "title": "央行：完善资本市场稳市机制",
-            "url": "https://www.douyin.com/search/%E5%A4%AE%E8%A1%8C%EF%BC%9A%E5%AE%8C%E5%96%84%E8%B5%84%E6%9C%AC%E5%B8%82%E5%9C%BA%E7%A8%B3%E5%B8%82%E6%9C%BA%E5%88%B6",
-            "hot": 9037899,
-            "hot_label": "903.8万热度",
+            "title": "你的跨年NPC人脉来了",
+            "url": "https://www.douyin.com/search/%E4%BD%A0%E7%9A%84%E8%B7%A8%E5%B9%B4NPC%E4%BA%BA%E8%84%89%E6%9D%A5%E4%BA%86",
+            "hot": 9123085,
+            "hot_label": "912.3万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "你的跨年NPC人脉来了",
-            "url": "https://www.douyin.com/search/%E4%BD%A0%E7%9A%84%E8%B7%A8%E5%B9%B4NPC%E4%BA%BA%E8%84%89%E6%9D%A5%E4%BA%86",
-            "hot": 8935279,
-            "hot_label": "893.5万热度",
+            "title": "北京地铁22号线发车",
+            "url": "https://www.douyin.com/search/%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E5%8F%91%E8%BD%A6",
+            "hot": 9105591,
+            "hot_label": "910.6万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "北京地铁22号线发车",
-            "url": "https://www.douyin.com/search/%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E5%8F%91%E8%BD%A6",
-            "hot": 8865346,
-            "hot_label": "886.5万热度",
+            "title": "用一篇长文回顾我的2026",
+            "url": "https://www.douyin.com/search/%E7%94%A8%E4%B8%80%E7%AF%87%E9%95%BF%E6%96%87%E5%9B%9E%E9%A1%BE%E6%88%91%E7%9A%842026",
+            "hot": 9066252,
+            "hot_label": "906.6万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "这日子没法过了",
-            "url": "https://www.douyin.com/search/%E8%BF%99%E6%97%A5%E5%AD%90%E6%B2%A1%E6%B3%95%E8%BF%87%E4%BA%86",
-            "hot": 8810399,
-            "hot_label": "881万热度",
+            "title": "秋冬女生的年度风格穿搭",
+            "url": "https://www.douyin.com/search/%E7%A7%8B%E5%86%AC%E5%A5%B3%E7%94%9F%E7%9A%84%E5%B9%B4%E5%BA%A6%E9%A3%8E%E6%A0%BC%E7%A9%BF%E6%90%AD",
+            "hot": 8939941,
+            "hot_label": "894万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "奶呼呼零食大赏",
-            "url": "https://www.douyin.com/search/%E5%A5%B6%E5%91%BC%E5%91%BC%E9%9B%B6%E9%A3%9F%E5%A4%A7%E8%B5%8F",
-            "hot": 8788010,
-            "hot_label": "878.8万热度",
+            "title": "这日子没法过了",
+            "url": "https://www.douyin.com/search/%E8%BF%99%E6%97%A5%E5%AD%90%E6%B2%A1%E6%B3%95%E8%BF%87%E4%BA%86",
+            "hot": 8847446,
+            "hot_label": "884.7万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "冬天咕嘟一口热乎的",
-            "url": "https://www.douyin.com/search/%E5%86%AC%E5%A4%A9%E5%92%95%E5%98%9F%E4%B8%80%E5%8F%A3%E7%83%AD%E4%B9%8E%E7%9A%84",
-            "hot": 8673425,
-            "hot_label": "867.3万热度",
+            "title": "奶呼呼零食大赏",
+            "url": "https://www.douyin.com/search/%E5%A5%B6%E5%91%BC%E5%91%BC%E9%9B%B6%E9%A3%9F%E5%A4%A7%E8%B5%8F",
+            "hot": 8708998,
+            "hot_label": "870.9万热度",
             "label": ""
           },
           {
             "rank": 20,
             "title": "保洁大叔上海街头拍硬帅大片",
             "url": "https://www.douyin.com/search/%E4%BF%9D%E6%B4%81%E5%A4%A7%E5%8F%94%E4%B8%8A%E6%B5%B7%E8%A1%97%E5%A4%B4%E6%8B%8D%E7%A1%AC%E5%B8%85%E5%A4%A7%E7%89%87",
-            "hot": 8641543,
-            "hot_label": "864.2万热度",
+            "hot": 8686535,
+            "hot_label": "868.7万热度",
             "label": ""
           }
         ]
@@ -463,13 +463,13 @@
       {
         "id": "baidu",
         "name": "百度热搜榜",
-        "updated_at": "2026-12-26T15:01:16+08:00",
+        "updated_at": "2026-12-26T15:13:44+08:00",
         "items": [
           {
             "rank": 1,
             "title": "金主爱从雪坡滑下 金正恩笑容灿烂",
             "url": "https://www.baidu.com/s?wd=%E9%87%91%E4%B8%BB%E7%88%B1%E4%BB%8E%E9%9B%AA%E5%9D%A1%E6%BB%91%E4%B8%8B+%E9%87%91%E6%AD%A3%E6%81%A9%E7%AC%91%E5%AE%B9%E7%81%BF%E7%83%82",
-            "hot": 7809345,
+            "hot": 7809048,
             "hot_label": "780.9万热度",
             "label": "",
             "summary": "朝鲜三池渊市北胞胎山地区滑雪文娱休养地竣工典礼12月24日举行，朝鲜劳动党总书记、国务委员长金正恩携家人出席。朝中社发布的照片显示，金正恩当天参观了滑雪运动。女儿金主爱身穿长款大衣，从雪坡上飒爽滑下，金正恩笑容灿烂。"
@@ -478,8 +478,8 @@
             "rank": 2,
             "title": "花3万多相亲被介绍负债4千万男子",
             "url": "https://www.baidu.com/s?wd=%E8%8A%B13%E4%B8%87%E5%A4%9A%E7%9B%B8%E4%BA%B2%E8%A2%AB%E4%BB%8B%E7%BB%8D%E8%B4%9F%E5%80%BA4%E5%8D%83%E4%B8%87%E7%94%B7%E5%AD%90",
-            "hot": 7714011,
-            "hot_label": "771.4万热度",
+            "hot": 7714523,
+            "hot_label": "771.5万热度",
             "label": "",
             "summary": "浙江离异带娃女子年入50万，花3.6万相亲被介绍负债4000万男子，心态崩了！婚介公司回应：你想想看，什么样的资产他能贷出4000万，暗示男方有“实力”。"
           },
@@ -487,7 +487,7 @@
             "rank": 3,
             "title": "2026这些突破振奋人心",
             "url": "https://www.baidu.com/s?wd=2026%E8%BF%99%E4%BA%9B%E7%AA%81%E7%A0%B4%E6%8C%AF%E5%A5%8B%E4%BA%BA%E5%BF%83",
-            "hot": 7619394,
+            "hot": 7619381,
             "hot_label": "761.9万热度",
             "label": "",
             "summary": "2026年是“十五五”开局之年，这一年“世界第一”“历史新高”频现，一桩桩突破、一份份荣光汇聚成向前生长的磅礴力量，一组海报骄傲回顾我国2026年高光时刻。2027年新的征程即将开启，让我们向着新的目标，出发！"
@@ -496,53 +496,53 @@
             "rank": 4,
             "title": "舅舅出4万供上学 外甥毕业拒还钱",
             "url": "https://www.baidu.com/s?wd=%E8%88%85%E8%88%85%E5%87%BA4%E4%B8%87%E4%BE%9B%E4%B8%8A%E5%AD%A6+%E5%A4%96%E7%94%A5%E6%AF%95%E4%B8%9A%E6%8B%92%E8%BF%98%E9%92%B1",
-            "hot": 7520079,
-            "hot_label": "752万热度",
+            "hot": 7520515,
+            "hot_label": "752.1万热度",
             "label": "",
             "summary": "近日，一名刚毕业的年轻人在网上发帖求助。大学四年，其舅舅每年固定拿出1万元资助他读书，累计资助金额4万元。待年轻人工作稳定后，舅舅向他提出了一个小小的请求：希望他每月归还500元却遭到拒绝。"
           },
           {
             "rank": 5,
-            "title": "李乃文事件要名单还是要反思",
-            "url": "https://www.baidu.com/s?wd=%E6%9D%8E%E4%B9%83%E6%96%87%E4%BA%8B%E4%BB%B6%E8%A6%81%E5%90%8D%E5%8D%95%E8%BF%98%E6%98%AF%E8%A6%81%E5%8F%8D%E6%80%9D",
-            "hot": 7425361,
-            "hot_label": "742.5万热度",
+            "title": "妈妈被孩子当众说丑崩溃流泪",
+            "url": "https://www.baidu.com/s?wd=%E5%A6%88%E5%A6%88%E8%A2%AB%E5%AD%A9%E5%AD%90%E5%BD%93%E4%BC%97%E8%AF%B4%E4%B8%91%E5%B4%A9%E6%BA%83%E6%B5%81%E6%B3%AA",
+            "hot": 7425620,
+            "hot_label": "742.6万热度",
             "label": "",
-            "summary": "近日，演员李乃文在接受访谈时称部分演员“不对词、不走戏”，并说这些人的名字“不能说，也不敢说”，由此引发公众热烈讨论与粉丝围攻；媒体评论称，行业更需要反思，而不是索要名单。"
+            "summary": "12月25日，四川一妹妹当同学面说妈妈丑，致妈妈难过落泪。姐姐得知后心疼安慰妈妈，并哭着教育妹妹：“妈妈每天照顾我们才没时间打扮自己，你就这样报答妈妈吗？”随后妹妹意识到错误主动道歉，在姐姐陪伴下写下道歉信，并从自己小金库里拿出100元。"
           },
           {
             "rank": 6,
             "title": "章子怡芭莎封面被吐槽像网红",
             "url": "https://www.baidu.com/s?wd=%E7%AB%A0%E5%AD%90%E6%80%A1%E8%8A%AD%E8%8E%8E%E5%B0%81%E9%9D%A2%E8%A2%AB%E5%90%90%E6%A7%BD%E5%83%8F%E7%BD%91%E7%BA%A2",
-            "hot": 7333595,
-            "hot_label": "733.4万热度",
+            "hot": 7332883,
+            "hot_label": "733.3万热度",
             "label": "",
             "summary": "近日，《时尚芭莎》开年刊封面释出，章子怡造型遭吐槽。因紫色眼影、亮片眼妆、嘟嘟唇等网红元素堆砌及过度磨皮处理，成片被指掩盖面部真实纹理，失去高级质感，与国际影后气场格格不入，令网友难以接受。"
           },
           {
             "rank": 7,
-            "title": "妈妈被孩子当众说丑崩溃流泪",
-            "url": "https://www.baidu.com/s?wd=%E5%A6%88%E5%A6%88%E8%A2%AB%E5%AD%A9%E5%AD%90%E5%BD%93%E4%BC%97%E8%AF%B4%E4%B8%91%E5%B4%A9%E6%BA%83%E6%B5%81%E6%B3%AA",
-            "hot": 7231613,
-            "hot_label": "723.2万热度",
+            "title": "中纪委直接指导县级打掉一批小官大贪",
+            "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E7%BA%AA%E5%A7%94%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%89%93%E6%8E%89%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA",
+            "hot": 7234945,
+            "hot_label": "723.5万热度",
             "label": "",
-            "summary": "12月25日，四川一妹妹当同学面说妈妈丑，致妈妈难过落泪。姐姐得知后心疼安慰妈妈，并哭着教育妹妹：“妈妈每天照顾我们才没时间打扮自己，你就这样报答妈妈吗？”随后妹妹意识到错误主动道歉，在姐姐陪伴下写下道歉信，并从自己小金库里拿出100元。"
+            "summary": "最新一期《中国纪检监察》杂志刊文指出，中央纪委国家监委直接指导县级主战场办案，直办督办1.8万个典型案件。自2024年起开展集中整治以来，全国查处相关问题257万个、处分178.1万人、移送检察机关6.3万人，推动返还群众财物3132.1亿元。"
           },
           {
             "rank": 8,
-            "title": "中纪委直接指导县级打掉一批小官大贪",
-            "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E7%BA%AA%E5%A7%94%E7%9B%B4%E6%8E%A5%E6%8C%87%E5%AF%BC%E5%8E%BF%E7%BA%A7%E6%89%93%E6%8E%89%E4%B8%80%E6%89%B9%E5%B0%8F%E5%AE%98%E5%A4%A7%E8%B4%AA",
-            "hot": 7141595,
-            "hot_label": "714.2万热度",
+            "title": "李乃文事件要名单还是要反思",
+            "url": "https://www.baidu.com/s?wd=%E6%9D%8E%E4%B9%83%E6%96%87%E4%BA%8B%E4%BB%B6%E8%A6%81%E5%90%8D%E5%8D%95%E8%BF%98%E6%98%AF%E8%A6%81%E5%8F%8D%E6%80%9D",
+            "hot": 7139214,
+            "hot_label": "713.9万热度",
             "label": "",
-            "summary": "最新一期《中国纪检监察》杂志刊文指出，中央纪委国家监委直接指导县级主战场办案，直办督办1.8万个典型案件。自2024年起开展集中整治以来，全国查处相关问题257万个、处分178.1万人、移送检察机关6.3万人，推动返还群众财物3132.1亿元。"
+            "summary": "近日，演员李乃文在接受访谈时称部分演员“不对词、不走戏”，并说这些人的名字“不能说，也不敢说”，由此引发公众热烈讨论与粉丝围攻；媒体评论称，行业更需要反思，而不是索要名单。"
           },
           {
             "rank": 9,
             "title": "总在凌晨2-4点醒可能是身体在求救",
             "url": "https://www.baidu.com/s?wd=%E6%80%BB%E5%9C%A8%E5%87%8C%E6%99%A82-4%E7%82%B9%E9%86%92%E5%8F%AF%E8%83%BD%E6%98%AF%E8%BA%AB%E4%BD%93%E5%9C%A8%E6%B1%82%E6%95%91",
-            "hot": 7048791,
-            "hot_label": "704.9万热度",
+            "hot": 7045125,
+            "hot_label": "704.5万热度",
             "label": "",
             "summary": "2024年8月《细胞代谢》研究发现，碎片化睡眠会引起全身炎症。专家指出，凌晨2~4点早醒是抑郁发作的典型生物学特征；此外，腿抽筋、晨起头晕等4种睡眠表现可能提示血液黏稠度高。"
           },
@@ -550,8 +550,8 @@
             "rank": 10,
             "title": "西安白鹿原网红孤独树被连根拔走",
             "url": "https://www.baidu.com/s?wd=%E8%A5%BF%E5%AE%89%E7%99%BD%E9%B9%BF%E5%8E%9F%E7%BD%91%E7%BA%A2%E5%AD%A4%E7%8B%AC%E6%A0%91%E8%A2%AB%E8%BF%9E%E6%A0%B9%E6%8B%94%E8%B5%B0",
-            "hot": 6945412,
-            "hot_label": "694.5万热度",
+            "hot": 6949054,
+            "hot_label": "694.9万热度",
             "label": "",
             "summary": "12月25日，西安长安魏寨街道白庙村村民回应称，白鹿原网红“孤独树”近日被连根拔走，原因不明。麦田主人反映，目前仍有人开车进地里转圈。此前，该树因可同框拍摄秦岭走红，游客常踩踏麦田致麦子受损曾引发热议。"
           },
@@ -559,8 +559,8 @@
             "rank": 11,
             "title": "2027是无春年不宜婚嫁？专家辟谣",
             "url": "https://www.baidu.com/s?wd=2027%E6%98%AF%E6%97%A0%E6%98%A5%E5%B9%B4%E4%B8%8D%E5%AE%9C%E5%A9%9A%E5%AB%81%EF%BC%9F%E4%B8%93%E5%AE%B6%E8%BE%9F%E8%B0%A3",
-            "hot": 6857837,
-            "hot_label": "685.8万热度",
+            "hot": 6856911,
+            "hot_label": "685.7万热度",
             "label": "",
             "summary": "近期专家辟谣“2027羊年无春年不宜婚嫁”的说法，指出无春年只是没有立春日，与吉凶福祸婚丧嫁娶无关。此前，民间一直流传无春年不宜婚嫁的说法。2027年元旦将近，广州、深圳、佛山、珠海等地当天结婚登记全时段号源均已约满。"
           },
@@ -568,8 +568,8 @@
             "rank": 12,
             "title": "演员周连生去世",
             "url": "https://www.baidu.com/s?wd=%E6%BC%94%E5%91%98%E5%91%A8%E8%BF%9E%E7%94%9F%E5%8E%BB%E4%B8%96",
-            "hot": 6761405,
-            "hot_label": "676.1万热度",
+            "hot": 6760337,
+            "hot_label": "676万热度",
             "label": "",
             "summary": "据中国评剧院消息，中国评剧院演员，评剧小生名家周连生同志，于2026年12月24日在京逝世，终年80岁。此前，他14岁投身评剧事业专工小生，代表作有《刘伶醉酒》等，曾多次荣获省市级汇演一等奖。退休后他仍坚守教学岗位，为评剧传承倾注心血。"
           },
@@ -577,8 +577,8 @@
             "rank": 13,
             "title": "黄多多在妈妈的镜头下更漂亮了",
             "url": "https://www.baidu.com/s?wd=%E9%BB%84%E5%A4%9A%E5%A4%9A%E5%9C%A8%E5%A6%88%E5%A6%88%E7%9A%84%E9%95%9C%E5%A4%B4%E4%B8%8B%E6%9B%B4%E6%BC%82%E4%BA%AE%E4%BA%86",
-            "hot": 6657415,
-            "hot_label": "665.7万热度",
+            "hot": 6659383,
+            "hot_label": "665.9万热度",
             "label": "",
             "summary": "12月26日，孙莉和黄磊更新了一家人vlog，20岁女儿黄多多出镜，氛围看着很温馨。黄多多在妈妈镜头下尽显灵动少女感，显得更漂亮了。"
           },
@@ -586,8 +586,8 @@
             "rank": 14,
             "title": "22岁乡镇女教师厕所烧炭中毒身亡",
             "url": "https://www.baidu.com/s?wd=22%E5%B2%81%E4%B9%A1%E9%95%87%E5%A5%B3%E6%95%99%E5%B8%88%E5%8E%95%E6%89%80%E7%83%A7%E7%82%AD%E4%B8%AD%E6%AF%92%E8%BA%AB%E4%BA%A1",
-            "hot": 6559960,
-            "hot_label": "656万热度",
+            "hot": 6567425,
+            "hot_label": "656.7万热度",
             "label": "",
             "summary": "12月26日报道，湖南娄底22岁乡镇女教师在任职小学厕所烧炭中毒身亡；家属希望查清是否因职场排挤或失恋所致，校长称不存在排挤和加重工作压力的情况。"
           },
@@ -595,8 +595,8 @@
             "rank": 15,
             "title": "黄晓明自曝曾因“闹太套”差点轻生",
             "url": "https://www.baidu.com/s?wd=%E9%BB%84%E6%99%93%E6%98%8E%E8%87%AA%E6%9B%9D%E6%9B%BE%E5%9B%A0%E2%80%9C%E9%97%B9%E5%A4%AA%E5%A5%97%E2%80%9D%E5%B7%AE%E7%82%B9%E8%BD%BB%E7%94%9F",
-            "hot": 6475505,
-            "hot_label": "647.6万热度",
+            "hot": 6477418,
+            "hot_label": "647.7万热度",
             "label": "",
             "summary": "近日，黄晓明自曝，曾因“闹太套”差点轻生，后靠《中国合伙人》走出低谷并实现和解。据悉，黄晓明曾在演唱奥运会歌曲《One World One Dream》时，英文歌词“not at all”因发音问题被网友调侃为“闹太套”，此梗在全网持续发酵数年。"
           },
@@ -604,26 +604,26 @@
             "rank": 16,
             "title": "女生担心被哥嫂吃绝户提前立遗嘱",
             "url": "https://www.baidu.com/s?wd=%E5%A5%B3%E7%94%9F%E6%8B%85%E5%BF%83%E8%A2%AB%E5%93%A5%E5%AB%82%E5%90%83%E7%BB%9D%E6%88%B7%E6%8F%90%E5%89%8D%E7%AB%8B%E9%81%97%E5%98%B1",
-            "hot": 6377929,
-            "hot_label": "637.8万热度",
+            "hot": 6379928,
+            "hot_label": "638万热度",
             "label": "",
             "summary": "近日，上海一95后女生立遗嘱将大部分财产赠予好友，仅预留部分现金给父母养老。此前，该女生重病住院时听到哥嫂讨论其财产归属，担心被“吃绝户”。"
           },
           {
             "rank": 17,
-            "title": "乒超空座率近九成",
-            "url": "https://www.baidu.com/s?wd=%E4%B9%92%E8%B6%85%E7%A9%BA%E5%BA%A7%E7%8E%87%E8%BF%91%E4%B9%9D%E6%88%90",
-            "hot": 6279837,
-            "hot_label": "628万热度",
+            "title": "乘客凌晨2点起床赶地铁22号线首发",
+            "url": "https://www.baidu.com/s?wd=%E4%B9%98%E5%AE%A2%E5%87%8C%E6%99%A82%E7%82%B9%E8%B5%B7%E5%BA%8A%E8%B5%B6%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E9%A6%96%E5%8F%91",
+            "hot": 6279139,
+            "hot_label": "627.9万热度",
             "label": "",
-            "summary": "乒超总决赛首个比赛日现场空座率接近九成，一方面因当日为周五工作日，另一方面因孙颖莎、王曼昱缺席致人气下降。不过第二个比赛日王楚钦等人将出战，且后续半决赛及决赛均在周末，上座率预计有所提升。"
+            "summary": "12月26日，北京地铁22号线首发。有乘客为赶上首发列车，凌晨2点起床换衣服，3点多出门打车前往。该乘客表示，坐公交根本来不及，跨省地铁比较便民。"
           },
           {
             "rank": 18,
             "title": "车船税即将调整 你家车受影响吗",
             "url": "https://www.baidu.com/s?wd=%E8%BD%A6%E8%88%B9%E7%A8%8E%E5%8D%B3%E5%B0%86%E8%B0%83%E6%95%B4+%E4%BD%A0%E5%AE%B6%E8%BD%A6%E5%8F%97%E5%BD%B1%E5%93%8D%E5%90%97",
-            "hot": 6177949,
-            "hot_label": "617.8万热度",
+            "hot": 6183845,
+            "hot_label": "618.4万热度",
             "label": "",
             "summary": "2027年1月1日起，1.6升以下节能燃油车不再减半征车船税，插混、增程式改为按发动机排量分档计税，纯电商用车取消免征；纯电私家车和普通燃油车不受影响。"
           },
@@ -631,19 +631,19 @@
             "rank": 19,
             "title": "TES官宣369离队",
             "url": "https://www.baidu.com/s?wd=TES%E5%AE%98%E5%AE%A3369%E7%A6%BB%E9%98%9F",
-            "hot": 6088216,
-            "hot_label": "608.8万热度",
+            "hot": 6090972,
+            "hot_label": "609.1万热度",
             "label": "",
             "summary": "12月26日，滔搏电子竞技俱乐部（TES）宣布上单选手369（白家浩）离队。此前，369于2018年冬加入TES，离开两年后于2023年冬天回归。今年世界赛前他曾在暂别后归队随队出征。TES感谢其两度携手、六载并肩的付出，并送上祝福期待后会有期。"
           },
           {
             "rank": 20,
-            "title": "乘客凌晨2点起床赶地铁22号线首发",
-            "url": "https://www.baidu.com/s?wd=%E4%B9%98%E5%AE%A2%E5%87%8C%E6%99%A82%E7%82%B9%E8%B5%B7%E5%BA%8A%E8%B5%B6%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E9%A6%96%E5%8F%91",
-            "hot": 5983880,
-            "hot_label": "598.4万热度",
+            "title": "被仅退款商家：平台问题最大",
+            "url": "https://www.baidu.com/s?wd=%E8%A2%AB%E4%BB%85%E9%80%80%E6%AC%BE%E5%95%86%E5%AE%B6%EF%BC%9A%E5%B9%B3%E5%8F%B0%E9%97%AE%E9%A2%98%E6%9C%80%E5%A4%A7",
+            "hot": 5999847,
+            "hot_label": "600万热度",
             "label": "",
-            "summary": "12月26日，北京地铁22号线首发。有乘客为赶上首发列车，凌晨2点起床换衣服，3点多出门打车前往。该乘客表示，坐公交根本来不及，跨省地铁比较便民。"
+            "summary": "今年4月，河南濮阳的商家程先生因一单190元榴莲肉“仅退款”纠纷，驱车千里赴山东维权，引发关注。12月25日，记者对其进行回访。程先生认为平台问题最大：“提供各种证明，非得说是我产品问题，用户说什么就是什么，我都想去‘仅退款’了。”"
           }
         ]
       }

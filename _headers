@@ -1,26 +1,33 @@
+# 安全头：全站生效。注意 Cloudflare Pages 会合并所有匹配规则的头，
+# 同名头用逗号拼接（不会后者覆盖前者），所以 /* 只放安全头、
+# 不放 Cache-Control，缓存只在下面各具体路径块里写，避免拼接冲突。
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)
 
+# 首页与数据：只缓存 60 秒且必须校验，避免改完页面/数据后
+# 访客几分钟到十几分钟内还看到旧缓存（「看似没更新」）。
 /
-  Cache-Control: public, max-age=300, stale-while-revalidate=600
+  Cache-Control: public, max-age=60, must-revalidate
 
 /index.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=600
+  Cache-Control: public, max-age=60, must-revalidate
 
 /data.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=600
+  Cache-Control: public, max-age=60, must-revalidate
 
 /quotes.json
-  Cache-Control: public, max-age=300, stale-while-revalidate=600
+  Cache-Control: public, max-age=60, must-revalidate
 
+# 分享图与图标很少变，保持一周长缓存。
 /og-image.png
   Cache-Control: public, max-age=604800, immutable
 
 /favicon.svg
   Cache-Control: public, max-age=604800, immutable
 
+# 二维码换图后一小时内刷新（前端图片地址另带小时级参数）。
 /wechat-qr.png
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600

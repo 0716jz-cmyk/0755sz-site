@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 临时文件
+*.tmp
+.DS_Store
+
+# 本地预览/编辑器
+.vscode/
+.idea/

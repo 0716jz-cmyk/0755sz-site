@@ -1,138 +1,890 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0755sz · 个人数字空间</title>
-  <meta name="description" content="0755sz.loc.cc 个人主页与项目导航，托管于 Cloudflare Pages。" />
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --card: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.18);
-    }
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --card: rgba(255, 255, 255, 0.85);
-      --border: rgba(15, 23, 42, 0.1);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-glow: rgba(2, 132, 199, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
-      background: radial-gradient(circle at 15% 10%, var(--accent-glow), transparent 45%), var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-      transition: background 0.3s, color 0.3s;
-    }
-    .container { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    nav {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 3.5rem;
-    }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
-    .brand span { color: var(--accent); }
-    .theme-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; font-size: 0.875rem;
-    }
-    .hero { margin-bottom: 3rem; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.25rem 0.75rem; border-radius: 999px;
-      background: var(--accent-glow); color: var(--accent);
-      font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
-    .subtitle { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin-bottom: 1.75rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn {
-      display: inline-block; padding: 0.65rem 1.25rem; border-radius: 10px;
-      text-decoration: none; font-weight: 600; font-size: 0.95rem;
-      border: 1px solid var(--border); color: var(--text); background: var(--card);
-    }
-    .btn-primary {
-      background: var(--accent); color: #fff; border-color: transparent;
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem; margin-top: 2rem;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.25rem;
-      backdrop-filter: blur(10px);
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    footer {
-      margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between;
-      flex-wrap: wrap; gap: 0.5rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>0755sz · 每日一言 / 科技 / 重点新闻 / 生活羊毛线报</title>
+<meta name="description" content="0755sz 个人网站参考版：每日一言、科技、重点新闻实事、生活羊毛线报库（银行立减金、加油优惠、国内油价曲线），轻量静态站。">
+<style>
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --panel2:#eef3f7; --ink:#0d1b2a; --muted:#5b6b7c;
+  --line:#d9e2ea; --accent:#0284c7; --accent-ink:#ffffff; --accent-soft:#e0f2fe;
+  --warm:#b45309; --warm-soft:#fef3c7; --good:#047857; --good-soft:#d1fae5;
+  --bad:#b91c1c; --bad-soft:#fee2e2; --shadow:0 10px 30px rgba(13,27,42,.08);
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#050a12;--panel:#0b1420;--panel2:#0f1c2c;--ink:#e8f0f7;--muted:#93a7ba;
+  --line:#1d2f44;--accent:#38bdf8;--accent-ink:#04121f;--accent-soft:#0c2a3f;
+  --warm:#fbbf24;--warm-soft:#33270a;--good:#34d399;--good-soft:#0a2e24;
+  --bad:#f87171;--bad-soft:#331414;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+:root[data-theme="light"]{--bg:#f4f6f8;--panel:#fff;--panel2:#eef3f7;--ink:#0d1b2a;--muted:#5b6b7c;--line:#d9e2ea;--accent:#0284c7;--accent-ink:#fff;--accent-soft:#e0f2fe;--warm:#b45309;--warm-soft:#fef3c7;--good:#047857;--good-soft:#d1fae5;--bad:#b91c1c;--bad-soft:#fee2e2;--shadow:0 10px 30px rgba(13,27,42,.08);}
+:root[data-theme="dark"]{--bg:#050a12;--panel:#0b1420;--panel2:#0f1c2c;--ink:#e8f0f7;--muted:#93a7ba;--line:#1d2f44;--accent:#38bdf8;--accent-ink:#04121f;--accent-soft:#0c2a3f;--warm:#fbbf24;--warm-soft:#33270a;--good:#34d399;--good-soft:#0a2e24;--bad:#f87171;--bad-soft:#331414;--shadow:0 10px 30px rgba(0,0,0,.35);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button{min-height:38px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;min-height:58px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--accent)}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--muted);font-size:14.5px;padding:8px 11px;border-radius:8px;min-height:38px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--ink);text-decoration:none;background:var(--panel2)}
+nav.main a.active{color:var(--accent);font-weight:700}
+.theme-btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13.5px;white-space:nowrap}
+@media(max-width:760px){
+  .topbar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:6px 10px}
+  nav.main{order:3;width:100%;margin-left:0;overflow:visible}
+  nav.main a{padding:8px 9px;font-size:14px}
+  .theme-btn{margin-left:auto}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:92px;opacity:.13;pointer-events:none;color:var(--accent)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:36px;padding-top:52px;padding-bottom:64px}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:52px;gap:26px}}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);
+  font-size:13px;font-weight:600;border-radius:999px;padding:5px 13px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.18;margin:18px 0 12px;letter-spacing:.5px}
+h1 .hl{color:var(--accent)}
+.lede{color:var(--muted);font-size:16.5px;max-width:34em;margin:0 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:13.5px}
+.hero-meta b{color:var(--ink);font-family:var(--mono);font-size:17px;display:block;line-height:1.3}
+
+/* quote card */
+.quote-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);align-self:start}
+.quote-card .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.q-head h2{font-size:15px;margin:0;letter-spacing:2px}
+.q-date{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+blockquote{margin:20px 0 8px;font-family:var(--serif);font-size:23px;line-height:1.75;font-weight:600}
+.q-from{color:var(--muted);font-size:14px;margin:0 0 18px}
+.q-actions{display:flex;gap:10px;flex-wrap:wrap}
+.q-actions button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 16px;font-size:14px}
+.q-actions button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- sections ---------- */
+section.block{padding:52px 0 8px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.sec-no{font-family:var(--mono);color:var(--accent);font-weight:700;font-size:15px}
+.sec-head h2{font-size:27px;margin:0;letter-spacing:1px}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+.sec-head .stamp{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* tech list */
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:820px){.tech-grid{grid-template-columns:1fr}}
+.tech-item{padding:20px 2px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 9px;margin-bottom:8px}
+.tech-item h3{margin:0 0 6px;font-size:18.5px;line-height:1.45}
+.tech-item p{margin:0;color:var(--muted);font-size:14.5px}
+.src{font-size:12.5px;color:var(--muted);margin-top:9px;font-family:var(--mono)}
+.src a{font-family:var(--sans)}
+
+/* news list */
+.news-list{list-style:none;margin:6px 0 0;padding:0;counter-reset:news}
+.news-list li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line);counter-increment:news}
+.news-list li::before{content:counter(news,decimal-leading-zero);font-family:var(--mono);font-size:21px;font-weight:700;color:var(--accent);line-height:1.4}
+.news-list h3{margin:0 0 4px;font-size:17.5px;line-height:1.5}
+.news-list p{margin:0;color:var(--muted);font-size:14.5px}
+.news-list .where{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--warm)}
+@media(max-width:560px){.news-list li{grid-template-columns:38px 1fr;gap:10px}}
+
+/* deals */
+.deal-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
+.deal-tools .chips{margin:0}
+.search{margin-left:auto;position:relative}
+.search input{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
+  padding:8px 16px 8px 36px;font-size:14.5px;width:230px;max-width:100%}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+@media(max-width:640px){.search{margin-left:0;width:100%}.search input{width:100%}}
+.deal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:980px){.deal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.deal-grid{grid-template-columns:1fr}}
+.deal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.deal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.deadline{font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;background:var(--warm-soft);color:var(--warm)}
+.deadline.ok{background:var(--good-soft);color:var(--good)}
+.deadline.over{background:var(--bad-soft);color:var(--bad)}
+.star{border:none;background:none;font-size:20px;line-height:1;padding:6px;color:var(--muted);min-width:38px}
+.star[aria-pressed="true"]{color:var(--warm)}
+.deal h3{margin:0;font-size:17px;line-height:1.5}
+.deal .value{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:15px}
+.deal p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.deal .warn{font-size:12.5px;color:var(--warm)}
+.deal-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:11px;font-size:13px}
+.deal-foot .checked{color:var(--muted);font-family:var(--mono);font-size:12px}
+.empty{display:none;color:var(--muted);padding:28px 0;text-align:center}
+.fav-note{color:var(--muted);font-size:13.5px;margin:14px 0 0}
+.fav-note b{color:var(--warm)}
+
+
+/* oil chart */
+.oil-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 14px;margin-top:18px}
+.oil-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.oil-head h3{margin:0;font-size:19px}
+.oil-head .stamp{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.oil-now{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.oil-now .cell{background:var(--panel2);border-radius:12px;padding:10px 16px;min-width:150px;flex:1}
+.oil-now .k{font-size:12.5px;color:var(--muted);letter-spacing:1px}
+.oil-now .v{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.35}
+.oil-now .v small{font-size:13px;color:var(--muted);font-weight:400}
+.oil-now .d{font-size:13px;font-weight:700}
+.down{color:var(--good)} .up{color:var(--bad)}
+.oil-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 2px}
+.oil-legend{display:flex;gap:16px;font-size:13.5px;color:var(--muted);margin-left:auto;flex-wrap:wrap}
+.oil-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.oil-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:9px;
+  padding:7px 11px;font-size:12.5px;line-height:1.55;font-family:var(--mono);white-space:nowrap;
+  transform:translate(-50%,-115%);opacity:0;transition:opacity .12s;z-index:3}
+.oil-tip.on{opacity:1}
+.oil-note{color:var(--muted);font-size:13px;margin:8px 0 4px}
+.oil-panel details{margin:6px 0 8px;font-size:14px}
+.oil-panel summary{cursor:pointer;color:var(--accent);min-height:38px;display:flex;align-items:center}
+.oil-table{border-collapse:collapse;width:100%;max-width:520px;font-family:var(--mono);font-size:13.5px}
+.oil-table th,.oil-table td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.oil-table th{color:var(--muted);font-family:var(--sans);font-weight:600}
+
+/* contact */
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.wx-badge{width:64px;height:64px;border-radius:16px;background:var(--good-soft);color:var(--good);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.contact-main{flex:1;min-width:230px}
+.contact-main h3{margin:0 0 4px;font-size:19px}
+.contact-main p{margin:0;color:var(--muted);font-size:14.5px}
+.wx-id{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:.5px}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+.contact-actions button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 18px;font-size:14.5px;font-weight:600}
+.contact-actions button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .when{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.step h3{margin:6px 0 10px;font-size:18px}
+.step ul{margin:0;padding-left:19px;color:var(--muted);font-size:14.5px;display:grid;gap:7px}
+.step code{font-family:var(--mono);font-size:13px;background:var(--panel2);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+@media(max-width:820px){.principles{grid-template-columns:1fr}}
+.principle{padding:16px 2px;border-bottom:1px solid var(--line)}
+.principle h3{margin:0 0 4px;font-size:16.5px}
+.principle h3 span{color:var(--accent);font-family:var(--mono);margin-right:8px}
+.principle p{margin:0;color:var(--muted);font-size:14.5px}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.snapshot{margin-top:14px;font-size:13px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <div class="brand">0755sz<span>.loc.cc</span></div>
-      <button class="theme-btn" id="themeToggle" type="button">切换浅色</button>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top">0755sz<b>.loc.cc</b></a>
+    <nav class="main" aria-label="板块导航">
+      <a href="#quote">每日一言</a>
+      <a href="#tech">科技</a>
+      <a href="#news">重点新闻</a>
+      <a href="#deals">羊毛线报</a>
+      <a href="#build">建站建议</a>
+      <a href="#contact">联系我</a>
     </nav>
-
-    <section class="hero">
-      <div class="badge"><span class="dot"></span> 站点运行中 · Cloudflare Pages</div>
-      <h1>你好，欢迎来到 0755sz</h1>
-      <p class="subtitle">
-        这是一个轻量级静态站点模板，零依赖、秒开加载。你可以随时在 Git 仓库中修改本文件，推送后 Cloudflare 会自动完成构建与全球分发。
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#services">查看导航</a>
-        <a class="btn" href="mailto:hello@0755sz.loc.cc">联系我</a>
-      </div>
-    </section>
-
-    <section id="services" class="grid">
-      <div class="card">
-        <h3>📝 博客与笔记</h3>
-        <p>用来记录技术折腾、生活随笔或工具清单，后续可替换为 Astro / Hexo。</p>
-      </div>
-      <div class="card">
-        <h3>🐳 家庭实验室</h3>
-        <p>后续通过 Cloudflare Tunnel 安全接入内网 Docker 服务与 NAS 面板。</p>
-      </div>
-      <div class="card">
-        <h3>⚡ 极速边缘分发</h3>
-        <p>由 Cloudflare 全球节点缓存与 HTTPS 保护，零服务器运维成本。</p>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 0755sz.loc.cc</span>
-      <span>Hosted on Cloudflare Pages</span>
-    </footer>
+    <button class="theme-btn" id="themeBtn" type="button">切换深色</button>
   </div>
+</header>
 
-  <script>
-    const btn = document.getElementById('themeToggle');
-    btn.addEventListener('click', () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      if (isLight) {
-        document.documentElement.removeAttribute('data-theme');
-        btn.textContent = '切换浅色';
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        btn.textContent = '切换深色';
-      }
+<div class="hero" id="top">
+  <svg class="skyline" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 150V108h42V72h30v36h36V50h24V34h8v16h22v58h40V84h32v24h38V40l15-24 15 24v68h36V68h32v40h42V92h28V57h26v51h38V77h34v31h40V46h26v62h38V86h32v22h36V62h28v46h42V94h30V52h24v56h38V80h34v28h40V42l13-20 13 20v66h38V70h32v38h42V90h28v18h44v42z"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <span class="status"><i></i>站点运行中 · Cloudflare Pages</span>
+      <h1>你好，欢迎来到 <span class="hl">0755sz</span></h1>
+      <p class="lede">0755 是深圳的区号。这里用一个轻量静态站，每天收拢四件事：一句值得记的话、科技圈的新动向、必须知道的重点新闻，和生活羊毛线报——银行立减金、加油优惠、油价走势，一眼看清。零依赖、秒开加载，改完文件推送到 Git，Cloudflare 自动分发到全球。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#news">看今日重点</a>
+        <a class="btn" href="#deals">逛羊毛线报库</a>
+      </div>
+      <div class="hero-meta">
+        <span><b id="todayStr">—</b>今日日期</span>
+        <span><b>4</b>个固定板块</span>
+        <span><b>0</b>服务器 · 零运维</span>
+      </div>
+    </div>
+
+    <aside class="quote-card" id="quote" aria-label="每日一言">
+      <div class="q-head"><h2>每日一言</h2><span class="q-date" id="quoteDate"></span></div>
+      <blockquote id="quoteText"></blockquote>
+      <p class="q-from" id="quoteFrom"></p>
+      <div class="q-actions">
+        <button type="button" id="nextQuote">换一句</button>
+        <button type="button" id="copyQuote">复制这句</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 科技 -->
+  <section class="block" id="tech">
+    <div class="sec-head">
+      <span class="sec-no">01</span><h2>科技</h2>
+      <p>AI、手机与芯片，只留和普通人有关的变化</p>
+      <span class="stamp">快照 · 2026-12-26</span>
+    </div>
+    <div class="chips" role="group" aria-label="科技分类筛选" data-filter-group="tech">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
+      <button class="chip" type="button" data-filter="phone" aria-pressed="false">手机</button>
+      <button class="chip" type="button" data-filter="chip" aria-pressed="false">芯片硬件</button>
+    </div>
+    <div class="tech-grid" id="techGrid">
+      <article class="tech-item" data-cat="ai">
+        <span class="tag">AI 云</span>
+        <h3>中国 AI 云市场半年涨 123%，阿里与火山引擎合占过半</h3>
+        <p>IDC 数据：2026 年上半年中国 AI 云规模达 609.7 亿元，Token 调用量同比增超 4 倍；预计 2030 年市场接近万亿元。智能体和 AI 编程正在变成云厂商的增量主力。</p>
+        <p class="src">来源 · <a href="https://kxsd.live/news/137057.html" target="_blank" rel="noopener">华尔街见闻早餐 12-26</a></p>
+      </article>
+      <article class="tech-item" data-cat="ai">
+        <span class="tag">大模型</span>
+        <h3>智谱 GLM-5.4 圣诞礼包：每账号 1 亿 Token</h3>
+        <p>754B 参数、1M 上下文的 Loop Transformer 旗舰模型，分两轮发放，第二轮 12 月 27 日 0 时开抢，须在 12 月 28 日 9 时前用于 Start Plan。</p>
+        <p class="src">来源 · <a href="https://www.xcstar.com.cn/index.php/archives/227/" target="_blank" rel="noopener">互联网数码快报 12-25</a></p>
+      </article>
+      <article class="tech-item" data-cat="phone">
+        <span class="tag">手机</span>
+        <h3>荣耀 X10 Note 开启预售：7.5 英寸大屏 + 9000mAh</h3>
+        <p>16:9 1080P 120Hz LCD、骁龙 4 Gen 4、45W 充电，1899 元起，部分地区国补后 1614.15 元起，12 月 30 日首销。大屏大电池的千元机路线还在卷。</p>
+        <p class="src">来源 · <a href="https://www.xcstar.com.cn/index.php/archives/227/" target="_blank" rel="noopener">互联网数码快报 12-25</a></p>
+      </article>
+      <article class="tech-item" data-cat="chip">
+        <span class="tag">芯片</span>
+        <h3>三星 Exynos 2700 已量产：第二代 2nm 工艺</h3>
+        <p>并排封装让热阻最高降 20%，CPU 性能 +19%、能效 +38%，NPU 能效 +50%。2nm 之战从发布会走向量产，明年旗舰机的能效值得期待。</p>
+        <p class="src">来源 · <a href="https://www.xcstar.com.cn/index.php/archives/227/" target="_blank" rel="noopener">互联网数码快报 12-25</a></p>
+      </article>
+      <article class="tech-item" data-cat="chip">
+        <span class="tag">半导体</span>
+        <h3>硅光芯片龙头羲禾科技登陆科创板，首日收涨 197%</h3>
+        <p>全球市场份额第二，营收三年暴增近百倍，今年前三季度营收 11.77 亿元、同比增 286%。AI 数据中心对光互连的需求，正在把硅光推到台前。</p>
+        <p class="src">来源 · <a href="https://kxsd.live/news/137057.html" target="_blank" rel="noopener">华尔街见闻早餐 12-26</a></p>
+      </article>
+      <article class="tech-item" data-cat="ai">
+        <span class="tag">AI 观点</span>
+        <h3>盖茨：20 年内人类不再需要工作</h3>
+        <p>比尔·盖茨接受《经济学人》专访称，未来两年白领、四年后蓝领就业都将受 AI 巨大冲击，并提到中国 AI 科学家数量遥遥领先。观点激进，听听就好，别当预言。</p>
+        <p class="src">来源 · <a href="https://kxsd.live/news/137057.html" target="_blank" rel="noopener">华尔街见闻早餐 12-26</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 重点新闻 -->
+  <section class="block" id="news">
+    <div class="sec-head">
+      <span class="sec-no">02</span><h2>重点新闻实事</h2>
+      <p>一天只看几条，但每条都说清「和我有什么关系」</p>
+      <span class="stamp">快照 · 2026-12-26</span>
+    </div>
+    <div class="chips" role="group" aria-label="新闻分类筛选" data-filter-group="news">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-filter="cn" aria-pressed="false">国内</button>
+      <button class="chip" type="button" data-filter="world" aria-pressed="false">国际</button>
+      <button class="chip" type="button" data-filter="market" aria-pressed="false">市场</button>
+    </div>
+    <ol class="news-list" id="newsList">
+      <li data-cat="cn"><div>
+        <span class="where">国内 · 经贸</span>
+        <h3>商务部、外交部同日表态：美出口管制立法如实施，中方必将坚决反制</h3>
+        <p>中方敦促美方停止将经贸和科技问题政治化、武器化，不得推动芯片法案落地。芯片与供应链，仍是中美博弈的主战场。</p>
+      </div></li>
+      <li data-cat="cn"><div>
+        <span class="where">国内 · 货币</span>
+        <h3>央行四季度例会：继续适度宽松，点名存款准备金率</h3>
+        <p>综合运用政策利率、降准、公开市场操作保持流动性充裕；首次在例会通稿中写入资本市场稳市机制，并提醒关注债市「非理性交易」。对贷款、理财利率都是风向标。</p>
+      </div></li>
+      <li data-cat="cn"><div>
+        <span class="where">国内 · 财政</span>
+        <h3>全国财政工作会议：2027 年财政「更加积极有效」</h3>
+        <p>大力提振居民消费和民间投资，合理分配新增地方债限额，坚决完成化债任务。消费补贴、以旧换新一类政策明年大概率延续。</p>
+      </div></li>
+      <li data-cat="market"><div>
+        <span class="where">市场 · A股</span>
+        <h3>圣诞假期外围休市，A 股三大指数齐跌，创业板跌超 2%</h3>
+        <p>上证收跌 0.73% 报 3557.74 点；AI 短剧、半导体设备等概念大幅调整，大金融、港口逆市上涨。比特币一度涨破 5 万美元，创两周新高。</p>
+      </div></li>
+      <li data-cat="world"><div>
+        <span class="where">国际 · 日本</span>
+        <h3>东京 12 月核心通胀升至 3.1%，创一年半新高</h3>
+        <p>日本央行加息预期升温。日元与亚洲资产的波动，可能通过汇率传导到跨境购物和出境游成本。</p>
+      </div></li>
+      <li data-cat="world"><div>
+        <span class="where">国际 · 中东</span>
+        <h3>伊朗警告美国：若再袭，将摧毁美在中东的 AI 数据中心</h3>
+        <p>数据中心第一次被明确列为军事目标，AI 基础设施的地缘风险从「芯片禁运」扩展到「物理安全」。</p>
+      </div></li>
+    </ol>
+    <p class="src">以上来源 · <a href="https://kxsd.live/news/137057.html" target="_blank" rel="noopener">华尔街见闻早餐 FM-Radio（2026-12-26）</a>，为当日快照，正式站建议每日更新并保留原文链接。</p>
+  </section>
+
+  <!-- 羊毛线报 -->
+  <section class="block" id="deals">
+    <div class="sec-head">
+      <span class="sec-no">03</span><h2>羊毛线报库</h2>
+      <p>以生活为主：银行立减金、加油优惠、消费补贴，只收能核实到来源的，过期就下架</p>
+      <span class="stamp">更新 · 2026-12-26</span>
+    </div>
+
+    <!-- 国内油价曲线 -->
+    <div class="oil-panel">
+      <div class="oil-head">
+        <h3>国内油价曲线 · 2026 年</h3>
+        <span class="stamp">数据截至 2026-12-26 · 全国平均</span>
+      </div>
+      <div class="oil-now">
+        <div class="cell"><div class="k">92 号汽油</div>
+          <div class="v" id="oil92Now">— <small>元/升</small></div>
+          <div class="d down" id="oil92Delta"></div></div>
+        <div class="cell"><div class="k">95 号汽油</div>
+          <div class="v" id="oil95Now">— <small>元/升</small></div>
+          <div class="d down" id="oil95Delta"></div></div>
+        <div class="cell"><div class="k">下一轮调价窗口</div>
+          <div class="v">1月8日 <small>24:00</small></div>
+          <div class="d up">初步测算 92 号约涨 0.10 元/升</div></div>
+      </div>
+      <div class="oil-tools">
+        <div class="chips" style="margin:0" role="group" aria-label="油价曲线切换" id="oilMode">
+          <button class="chip" type="button" data-mode="all" aria-pressed="true">双线</button>
+          <button class="chip" type="button" data-mode="92" aria-pressed="false">只看 92 号</button>
+          <button class="chip" type="button" data-mode="95" aria-pressed="false">只看 95 号</button>
+        </div>
+        <div class="oil-legend">
+          <span><i style="background:var(--accent)"></i>92 号</span>
+          <span><i style="background:var(--warm)"></i>95 号</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="oilChart" viewBox="0 0 720 300" role="img"
+          aria-label="2026 年国内 92 号与 95 号汽油全国平均价格曲线：92 号年初 6.78 元每升，年中最高 8.94 元，12 月 24 日下调至 7.84 元；95 号 12 月 24 日下调至 8.34 元。"></svg>
+        <div class="oil-tip" id="oilTip"></div>
+      </div>
+      <p class="oil-note" id="oilStats"></p>
+      <p class="oil-note">12 月 24 日 24 时起汽油每吨下调 275 元，50 升油箱加满 92 号约省 11 元；全年调价「14 涨 8 跌 3 搁浅」。下一轮测算为周期首日预估，后续可能收窄、扩大甚至反转。来源 · <a href="https://www.ithome.com/1/046/871.htm" target="_blank" rel="noopener">IT之家（发改委调价汇总）</a>、<a href="https://feng.ifeng.com/c/8z8bd4ZJgIv" target="_blank" rel="noopener">凤凰网大风号（下一轮测算）</a>。本页为 12 月 26 日的静态快照；套用到正式站时可用定时脚本在每轮调价日自动抓取新价并重绘此图，见下方建站建议第三步。</p>
+      <details>
+        <summary>近七轮调价明细</summary>
+        <table class="oil-table">
+          <tr><th>调价日</th><th>92 号（元/升）</th><th>95 号（元/升）</th></tr>
+          <tr><td>9月24日</td><td>8.65 ↑0.31</td><td>9.19 ↑0.33</td></tr>
+          <tr><td>10月15日</td><td>8.65 搁浅</td><td>9.19 搁浅</td></tr>
+          <tr><td>10月29日</td><td>8.92 ↑0.27</td><td>9.48 ↑0.29</td></tr>
+          <tr><td>11月12日</td><td>8.41 ↓0.51</td><td>8.94 ↓0.54</td></tr>
+          <tr><td>11月26日</td><td>8.06 ↓0.35</td><td>8.57 ↓0.37</td></tr>
+          <tr><td>12月10日</td><td>8.06 搁浅</td><td>8.57 搁浅</td></tr>
+          <tr><td>12月24日</td><td>7.84 ↓0.22</td><td>8.34 ↓0.23</td></tr>
+        </table>
+      </details>
+    </div>
+
+    <div class="deal-tools">
+      <div class="chips" role="group" aria-label="线报分类筛选" data-filter-group="deals">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="bank" aria-pressed="false">银行立减</button>
+        <button class="chip" type="button" data-filter="fuel" aria-pressed="false">加油出行</button>
+        <button class="chip" type="button" data-filter="life" aria-pressed="false">生活消费</button>
+      </div>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="dealSearch" type="search" placeholder="搜索线报，如 立减金 / 加油" aria-label="搜索线报">
+      </label>
+    </div>
+
+    <div class="deal-grid" id="dealGrid">
+      <article class="deal" data-cat="bank" data-deadline="2026-12-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline" data-deadline-label>12-31 截止</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>农行省钱月卡：0.1 元起购 5 元立减金</h3>
+        <span class="value">5 元微信 / 支付宝 / 抖音立减金</span>
+        <p>农行掌银受邀用户进「省钱月卡」活动页拼手气抽价，0.1 元起买 5 元立减金，全国可参加，12 月 31 日截止。</p>
+        <p class="warn">注意：限受邀用户，掌银里搜不到入口就是没被邀请。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://bank.vooqqqm.com/activities/topics/wechat-pay.html" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="bank" data-deadline="2026-12-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline" data-deadline-label>12-31 截止</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>建行缴费满 30 元领 1–5 元微信立减金</h3>
+        <span class="value">随机 1–5 元立减金</span>
+        <p>建行储蓄卡在手机银行缴水费、电费、燃气费或话费，单笔实付满 30 元可领 1–5 元微信立减金。反正要缴费，顺手领。</p>
+        <p class="warn">注意：12 月 31 日截止，立减金到账后注意有效期。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://bank.vooqqqm.com/activities/topics/wechat-pay.html" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="bank" data-deadline="2027-02-28T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>至 2027-02-28</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>民生借记卡：微信支付满 50 减 5 元</h3>
+        <span class="value">满 50 减 5 · 每月 1 次</span>
+        <p>民生借记卡持卡人在指定商户用微信支付选民生卡付款，单笔实付满 50 元立减 5 元，每月限享 1 次，活动到明年 2 月底。</p>
+        <p class="warn">注意：限指定商户，付款前确认收银台显示立减再付。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://bank.vooqqqm.com/activities/topics/wechat-pay.html" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="bank" data-deadline="2027-01-05T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>1-05 前达标</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>农行信用卡天天返现：抽最高 666 元刷卡金</h3>
+        <span class="value">最高 666 元刷卡金</span>
+        <p>农行信用卡主卡报名「天天返现」82 期，当月返现 6 笔且满 666 元，达标 2 日后到掌银抽最高 666 元刷卡金。</p>
+        <p class="warn">注意：要先报名再消费，达标门槛不低，适合本来就刷农行卡的人。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://bank.vooqqqm.com/activities/topics/wechat-pay.html" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="fuel" data-deadline="2027-03-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>至 2027-03-31</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>云闪付加油满 100 元随机立减，至高 10 元</h3>
+        <span class="value">随机立减 0.1–10 元 · 每日 1 次</span>
+        <p>在指定加油商户用云闪付付款码支付，实付满 100 元享随机立减，单用户每日最多 1 次，活动到明年 3 月底。</p>
+        <p class="warn">注意：中国石油广东、深圳地区不参加，中国石化四川、厦门不参加；在深圳优先选中石化站点。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="http://feng.ifeng.com/c/8ycDZnnSA1X" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="fuel" data-deadline="2027-01-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>领券至 1-31</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>农行车主卡畅享版：加油满 200 减 20</h3>
+        <span class="value">加油满200减20 / 充电满30减20</span>
+        <p>当月累计消费满 888 元可领 1 张加油或充电券，满 3888 元再多 1 张；次月 8 日起在农行掌银领券，中石油、中石化 App 银联支付可用。</p>
+        <p class="warn">注意：限车主卡畅享版持卡人，券当月有效、过期不补，每月券量有限先到先得。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://www.abchina.com/cn/CreditCard/Special0ffers/All/czkcxbcdjy20260930.htm" target="_blank" rel="noopener">官方活动页 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="fuel" data-deadline="2026-12-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline" data-deadline-label>12-31 截止</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>易捷加油石化钱包充值满 100 随机减</h3>
+        <span class="value">随机立减 0.1–10 元</span>
+        <p>在易捷加油 App 石化钱包单笔充值满 100 元，用绑云闪付的 62 开头银联卡支付，有机会享随机立减，每天都能试。</p>
+        <p class="warn">注意：实体加油卡充值不参加；充值金只能在中石化消费，别充太多。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://feng.ifeng.com/c/8z8lBqHL6wm" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="life" data-deadline="2027-02-28T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>每日 10:00 开抢</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>广东文旅消费券：满 200 减 40 起，最高减 500</h3>
+        <span class="value">5000 万元消费券 · 五档满减</span>
+        <p>「请到广东过大年」文旅惠民补贴，满 200 减 40 至满 2500 减 500，携程、飞猪、美团等平台或云闪付线下领取，每日 10:00 发放，活动至明年 2 月 28 日。</p>
+        <p class="warn">注意：分阶段投放、先到先得，券仅限本人使用，产品最晚 3 月 15 日前用掉。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://city.shenchuang.com/city/20261215/1693310.shtml" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="life" data-deadline="2026-12-31T23:59:59+08:00">
+        <div class="deal-top"><span class="deadline" data-deadline-label>12-31 截止</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>深圳以旧换新补贴 15%，年底截止</h3>
+        <span class="value">家电 / 数码 / 智能家居 15% 补贴</span>
+        <p>深圳 2026 年消费品以旧换新：符合条件的产品按最终售价 15% 补贴，每人每类限补 1 件，电商平台或云闪付、微信小程序「深圳家电补贴」实名领取。</p>
+        <p class="warn">注意：付款和开票都须在 12 月 31 日前完成；汽车置换申报截止 2027 年 1 月 10 日，资金用完即止。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://feng.ifeng.com/c/8z4Mmavu63A" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="life">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>近期活动</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>中国电信 App 充值三重礼：支付宝随机立减</h3>
+        <span class="value">随机立减至高 88 元</span>
+        <p>电信 App 充值用支付宝支付享随机立减至高 88 元；新号首充连领三月话费券共 10 元；充值满额另送商城等权益。话费是刚需，充之前先看一眼。</p>
+        <p class="warn">注意：权益券面值不等于现金，认准官方 App，别去第三方低价充值站。</p>
+        <div class="deal-foot"><span class="checked">核实 12-26</span>
+          <a href="https://www.ithome.com/1/034/894.htm" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+
+      <article class="deal" data-cat="bank">
+        <div class="deal-top"><span class="deadline ok" data-deadline-label>每日更新</span>
+          <button class="star" type="button" aria-pressed="false" aria-label="收藏这条线报">☆</button></div>
+        <h3>微信立减金专题：1097 项活动正在进行</h3>
+        <span class="value">工行 115 项 · 建行 80 项 · 农行 72 项…</span>
+        <p>全国各大银行微信立减金、首绑立减、满减活动实时汇总，可按银行、地区、有效期筛选。消费前先查自己手里的卡有没有活动。</p>
+        <p class="warn">注意：汇总站只做导航，领取与核销规则以各银行官方页面为准。</p>
+        <div class="deal-foot"><span class="checked">更新 12-26</span>
+          <a href="https://bank.vooqqqm.com/activities/topics/wechat-pay.html" target="_blank" rel="noopener">查看线报 →</a></div>
+      </article>
+    </div>
+    <p class="empty" id="dealEmpty">没有匹配的线报，换个关键词试试。</p>
+    <p class="fav-note">已收藏 <b id="favCount">0</b> 条（点卡片右上角 ☆ 收藏，本次浏览内有效）。线报时效性强，领取前请以官方页面当日显示为准。</p>
+  </section>
+
+  <!-- 建站建议 -->
+  <section class="block" id="build">
+    <div class="sec-head">
+      <span class="sec-no">04</span><h2>给你的建站建议</h2>
+      <p>你现在的 Cloudflare Pages 模板就是好底子，按这个节奏长大</p>
+    </div>
+
+    <div class="road">
+      <div class="step">
+        <span class="when">第一步 · 本周</span>
+        <h3>先把首页做成「每日简报」</h3>
+        <ul>
+          <li>就用本页结构：每日一言置顶，科技 / 新闻 / 线报三栏往下排，手机上自动单列。</li>
+          <li>内容先写死在 <code>index.html</code> 里，每天手动改 10 分钟，先养成更新习惯。</li>
+          <li>每条资讯保留来源链接和日期，这是个人站的信誉底线。</li>
+        </ul>
+      </div>
+      <div class="step">
+        <span class="when">第二步 · 顺手之后</span>
+        <h3>把内容抽成数据文件</h3>
+        <ul>
+          <li>新建 <code>data.json</code> 存四板块条目，页面用一小段 JS 渲染，改内容不再碰版式。</li>
+          <li>每日一言放一个语录数组，按日期自动轮换（本页就是这么做的）。</li>
+          <li>线报条目加 <code>deadline</code> 字段，过期自动标灰或隐藏；油价数据单独存一个数组，曲线、现价、涨跌都由它算出，不会写错。</li>
+        </ul>
+      </div>
+      <div class="step">
+        <span class="when">第三步 · 想省力时</span>
+        <h3>自动更新油价与线报，仍保持轻量</h3>
+        <ul>
+          <li>用 GitHub Actions 定时任务在每轮调价日（约每 10 个工作日）抓取发改委调价结果，自动追加到油价数据并重绘曲线；线报与新闻抓公开 RSS 生成草稿，你只做筛选和点评。</li>
+          <li>文章多了再考虑 Astro / Hexo 生成静态页，依然部署在 Cloudflare Pages，零服务器成本。</li>
+          <li>家庭实验室（Docker / NAS）继续走 Cloudflare Tunnel，和公开站分开，安全又省心。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><h3><span>A</span>轻量优先</h3>
+        <p>系统字体、单文件、无框架也能很好看。页面越轻，打开越快，维护越久——个人站拼的是坚持，不是堆功能。</p></div>
+      <div class="principle"><h3><span>B</span>筛选即价值</h3>
+        <p>新闻和线报到处都有，你的价值是「替读者筛过一遍」：每条加一句自己的判断，比复制标题有用得多。</p></div>
+      <div class="principle"><h3><span>C</span>线报要讲风险</h3>
+        <p>免费还是付费加赠、要不要绑卡、积分多久过期——写在明处。读者踩一次坑，就不会再回来。</p></div>
+      <div class="principle"><h3><span>D</span>固定节奏</h3>
+        <p>每天固定时间更新一次（比如早餐时段），板块和顺序不变。读者形成习惯，站点才有回访。</p></div>
+    </div>
+  </section>
+
+  <!-- 联系我 -->
+  <section class="block" id="contact">
+    <div class="sec-head">
+      <span class="sec-no">05</span><h2>联系我</h2>
+      <p>线报投稿、纠错，或者只是打个招呼</p>
+    </div>
+    <div class="contact-card">
+      <div class="wx-badge" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div class="contact-main">
+        <h3>微信公众号</h3>
+        <p>在微信里搜索公众号，或复制下面的 ID 粘贴搜索：</p>
+        <p class="wx-id">aliys2023</p>
+      </div>
+      <div class="contact-actions">
+        <button type="button" id="copyWx">复制公众号 ID</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span>© 2026 <a href="https://www.0755sz.loc.cc" target="_blank" rel="noopener">0755sz.loc.cc</a></span>
+      <span>微信公众号 aliys2023 · Hosted on Cloudflare Pages</span>
+    </div>
+    <p class="snapshot">本页为参考版式：科技、新闻、生活线报与油价曲线是 2026 年 12 月 26 日的真实快照（每条附来源），套用到你的正式站时按日更新、或按建站建议第三步自动更新即可。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* theme */
+  var root=document.documentElement, themeBtn=$("#themeBtn");
+  function currentTheme(){
+    if(root.dataset.theme) return root.dataset.theme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  function syncThemeBtn(){ themeBtn.textContent = currentTheme()==="dark" ? "切换浅色" : "切换深色"; }
+  themeBtn.addEventListener("click",function(){
+    root.dataset.theme = currentTheme()==="dark" ? "light" : "dark";
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  /* today + quote of the day */
+  var quotes=[
+    {t:"不积跬步，无以至千里；不积小流，无以成江海。",f:"——《荀子·劝学》"},
+    {t:"知之者不如好之者，好之者不如乐之者。",f:"——《论语·雍也》"},
+    {t:"路漫漫其修远兮，吾将上下而求索。",f:"——屈原《离骚》"},
+    {t:"山重水复疑无路，柳暗花明又一村。",f:"——陆游《游山西村》"},
+    {t:"长风破浪会有时，直挂云帆济沧海。",f:"——李白《行路难》"},
+    {t:"不畏浮云遮望眼，自缘身在最高层。",f:"——王安石《登飞来峰》"},
+    {t:"纸上得来终觉浅，绝知此事要躬行。",f:"——陆游《冬夜读书示子聿》"},
+    {t:"海内存知己，天涯若比邻。",f:"——王勃《送杜少府之任蜀州》"},
+    {t:"会当凌绝顶，一览众山小。",f:"——杜甫《望岳》"},
+    {t:"欲穷千里目，更上一层楼。",f:"——王之涣《登鹳雀楼》"},
+    {t:"天行健，君子以自强不息。",f:"——《周易》"},
+    {t:"吾生也有涯，而知也无涯。",f:"——《庄子·养生主》"},
+    {t:"千淘万漉虽辛苦，吹尽狂沙始到金。",f:"——刘禹锡《浪淘沙》"},
+    {t:"沉舟侧畔千帆过，病树前头万木春。",f:"——刘禹锡《酬乐天扬州初逢席上见赠》"}
+  ];
+  var now=new Date();
+  var start=new Date(now.getFullYear(),0,0);
+  var dayOfYear=Math.floor((now-start)/86400000);
+  var qi=dayOfYear%quotes.length;
+  var weekdays=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+  var dateStr=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 "+weekdays[now.getDay()];
+  $("#todayStr").textContent=(now.getMonth()+1)+"月"+now.getDate()+"日";
+  $("#quoteDate").textContent=dateStr;
+  function showQuote(){
+    $("#quoteText").textContent="「"+quotes[qi].t+"」";
+    $("#quoteFrom").textContent=quotes[qi].f;
+  }
+  showQuote();
+  $("#nextQuote").addEventListener("click",function(){ qi=(qi+1)%quotes.length; showQuote(); });
+  var copyBtn=$("#copyQuote");
+  copyBtn.addEventListener("click",function(){
+    var text=quotes[qi].t+" "+quotes[qi].f;
+    function done(){ copyBtn.textContent="已复制 ✓"; setTimeout(function(){copyBtn.textContent="复制这句";},1600); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+    }else{ fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* generic chip filters */
+  function wireFilter(groupName,itemSelector,onChange){
+    var group=document.querySelector('[data-filter-group="'+groupName+'"]');
+    if(!group) return;
+    group.addEventListener("click",function(e){
+      var btn=e.target.closest(".chip"); if(!btn) return;
+      $$(".chip",group).forEach(function(c){c.setAttribute("aria-pressed",c===btn?"true":"false");});
+      var f=btn.dataset.filter;
+      $$(itemSelector).forEach(function(item){
+        var cats=(item.dataset.cat||"").split(/\s+/);
+        item.dataset.catMatch=(f==="all"||cats.indexOf(f)>-1)?"1":"0";
+      });
+      onChange();
     });
-  </script>
+    $$(itemSelector).forEach(function(item){ item.dataset.catMatch="1"; });
+  }
+  function applySimple(itemSelector){
+    $$(itemSelector).forEach(function(item){ item.hidden=item.dataset.catMatch!=="1"; });
+  }
+  wireFilter("tech","#techGrid .tech-item",function(){applySimple("#techGrid .tech-item");});
+  wireFilter("news","#newsList li",function(){applySimple("#newsList li");});
+
+  /* deals: filter + search + favorites + deadline state */
+  var dealSearch=$("#dealSearch");
+  function applyDeals(){
+    var q=(dealSearch.value||"").trim().toLowerCase(), visible=0;
+    $$("#dealGrid .deal").forEach(function(item){
+      var hit=item.dataset.catMatch==="1" && (!q || item.textContent.toLowerCase().indexOf(q)>-1);
+      item.hidden=!hit; if(hit) visible++;
+    });
+    $("#dealEmpty").style.display=visible?"none":"block";
+  }
+  wireFilter("deals","#dealGrid .deal",applyDeals);
+  dealSearch.addEventListener("input",applyDeals);
+
+  $$("#dealGrid .deal").forEach(function(item){
+    var dl=item.dataset.deadline;
+    if(dl){
+      var label=item.querySelector("[data-deadline-label]");
+      var end=new Date(dl).getTime(), t=Date.now();
+      if(t>end){ label.textContent="已过期"; label.className="deadline over"; }
+      else if(end-t<36*3600*1000){ label.className="deadline"; }
+    }
+  });
+  var favCount=$("#favCount");
+  $$("#dealGrid .star").forEach(function(star){
+    star.addEventListener("click",function(){
+      var on=star.getAttribute("aria-pressed")==="true";
+      star.setAttribute("aria-pressed",on?"false":"true");
+      star.textContent=on?"☆":"★";
+      favCount.textContent=$$('#dealGrid .star[aria-pressed="true"]').length;
+    });
+  });
+
+
+  /* oil price chart (2026 national average, source: IT之家/发改委汇总) */
+  var oilData=[
+    ["2026-01-06",6.78,7.21],["2026-01-20",6.85,7.28],["2026-02-03",7.01,7.45],
+    ["2026-02-24",7.15,7.60],["2026-03-09",7.70,8.18],["2026-03-23",8.61,9.14],
+    ["2026-04-07",8.94,9.49],["2026-04-21",8.50,9.03],["2026-05-08",8.75,9.30],
+    ["2026-05-21",8.81,9.36],["2026-06-04",8.40,8.92],["2026-06-18",8.00,8.49],
+    ["2026-07-03",7.25,7.70],["2026-07-17",7.49,7.95],["2026-07-31",8.03,8.52],
+    ["2026-08-14",7.85,8.33],["2026-08-28",8.14,8.64],["2026-09-11",8.34,8.86],
+    ["2026-09-24",8.65,9.19],["2026-10-15",8.65,9.19],["2026-10-29",8.92,9.48],
+    ["2026-11-12",8.41,8.94],["2026-11-26",8.06,8.57],["2026-12-10",8.06,8.57],
+    ["2026-12-24",7.84,8.34]
+  ].map(function(r){return {t:new Date(r[0]+"T00:00:00+08:00").getTime(),d:r[0],p92:r[1],p95:r[2]};});
+  var oilSvg=$("#oilChart"), oilTip=$("#oilTip"), oilMode="all";
+  var OW=720,OH=300,OP={l:54,r:52,t:16,b:36};
+  var oMin=Math.min.apply(null,oilData.map(function(x){return Math.min(x.p92,x.p95);}));
+  var oMax=Math.max.apply(null,oilData.map(function(x){return Math.max(x.p92,x.p95);}));
+  var yLo=Math.floor((oMin-0.25)*2)/2, yHi=Math.ceil((oMax+0.25)*2)/2;
+  var t0=oilData[0].t, t1=oilData[oilData.length-1].t;
+  function ox(t){return OP.l+(t-t0)/(t1-t0)*(OW-OP.l-OP.r);}
+  function oy(v){return OP.t+(yHi-v)/(yHi-yLo)*(OH-OP.t-OP.b);}
+  function fmtD(d){var p=d.split("-");return (+p[1])+"月"+(+p[2])+"日";}
+  function renderOil(){
+    var h="";
+    for(var v=yLo;v<=yHi+0.001;v+=0.5){
+      var y=oy(v);
+      h+='<line x1="'+OP.l+'" x2="'+(OW-OP.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/>';
+      h+='<text x="'+(OP.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--muted)" font-family="var(--mono)">'+v.toFixed(1)+'</text>';
+    }
+    [0,2,4,6,8,10].forEach(function(m){
+      var t=new Date(2026,m,1).getTime(); if(t<t0||t>t1) return;
+      h+='<text x="'+ox(t)+'" y="'+(OH-12)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+(m+1)+'月</text>';
+    });
+    h+='<text x="'+ox(t1)+'" y="'+(OH-12)+'" text-anchor="middle" font-size="12" fill="var(--muted)">12月</text>';
+    function line(key,color){
+      var pts=oilData.map(function(x){return ox(x.t).toFixed(1)+","+oy(x[key]).toFixed(1);}).join(" ");
+      var last=oilData[oilData.length-1];
+      return '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+        +'<circle cx="'+ox(last.t)+'" cy="'+oy(last[key])+'" r="4" fill="'+color+'"/>'
+        +'<text x="'+(ox(last.t)+9)+'" y="'+(oy(last[key])+4)+'" font-size="13" font-weight="700" fill="'+color+'" font-family="var(--mono)">'+last[key].toFixed(2)+'</text>';
+    }
+    if(oilMode!=="95") h+=line("p92","var(--accent)");
+    if(oilMode!=="92") h+=line("p95","var(--warm)");
+    h+='<line id="oilCursor" y1="'+OP.t+'" y2="'+(OH-OP.b)+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>';
+    h+='<circle id="oilDot92" r="4.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2" opacity="0"/>';
+    h+='<circle id="oilDot95" r="4.5" fill="var(--warm)" stroke="var(--panel)" stroke-width="2" opacity="0"/>';
+    h+='<rect id="oilHit" x="'+OP.l+'" y="'+OP.t+'" width="'+(OW-OP.l-OP.r)+'" height="'+(OH-OP.t-OP.b)+'" fill="transparent"/>';
+    oilSvg.innerHTML=h;
+    var hit=$("#oilHit",oilSvg);
+    function move(e){
+      var r=oilSvg.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width*OW;
+      var best=oilData[0],bd=1e18;
+      oilData.forEach(function(x){var d=Math.abs(ox(x.t)-px);if(d<bd){bd=d;best=x;}});
+      var cx=ox(best.t);
+      var cur=$("#oilCursor",oilSvg),d92=$("#oilDot92",oilSvg),d95=$("#oilDot95",oilSvg);
+      cur.setAttribute("x1",cx);cur.setAttribute("x2",cx);cur.setAttribute("opacity","1");
+      d92.setAttribute("cx",cx);d92.setAttribute("cy",oy(best.p92));
+      d92.setAttribute("opacity",oilMode==="95"?"0":"1");
+      d95.setAttribute("cx",cx);d95.setAttribute("cy",oy(best.p95));
+      d95.setAttribute("opacity",oilMode==="92"?"0":"1");
+      var txt=fmtD(best.d);
+      if(oilMode!=="95") txt+=" · 92号 "+best.p92.toFixed(2);
+      if(oilMode!=="92") txt+=" · 95号 "+best.p95.toFixed(2);
+      oilTip.textContent=txt;
+      var wrap=oilSvg.parentElement.getBoundingClientRect();
+      var left=cx/OW*wrap.width;
+      left=Math.max(70,Math.min(wrap.width-70,left));
+      oilTip.style.left=left+"px";
+      oilTip.style.top=(oy(Math.max(best.p92,best.p95))/OH*wrap.height)+"px";
+      oilTip.classList.add("on");
+    }
+    hit.addEventListener("pointermove",move);
+    hit.addEventListener("pointerdown",move);
+    hit.addEventListener("pointerleave",function(){
+      oilTip.classList.remove("on");
+      ["oilCursor","oilDot92","oilDot95"].forEach(function(id){
+        var el=document.getElementById(id); if(el) el.setAttribute("opacity","0");
+      });
+    });
+  }
+  renderOil();
+  $("#oilMode").addEventListener("click",function(e){
+    var btn=e.target.closest(".chip"); if(!btn) return;
+    $$("#oilMode .chip").forEach(function(c){c.setAttribute("aria-pressed",c===btn?"true":"false");});
+    oilMode=btn.dataset.mode; renderOil();
+  });
+  (function(){
+    var last=oilData[oilData.length-1], prev=oilData[oilData.length-2];
+    function delta(a,b){var d=a-b;return (d<0?"↓ ":"↑ ")+Math.abs(d).toFixed(2)+" 元/升（12月24日调价）";}
+    $("#oil92Now").innerHTML=last.p92.toFixed(2)+" <small>元/升</small>";
+    $("#oil95Now").innerHTML=last.p95.toFixed(2)+" <small>元/升</small>";
+    $("#oil92Delta").textContent=delta(last.p92,prev.p92);
+    $("#oil95Delta").textContent=delta(last.p95,prev.p95);
+    function hi(key){return oilData.reduce(function(a,b){return b[key]>a[key]?b:a;});}
+    function lo(key){return oilData.reduce(function(a,b){return b[key]<a[key]?b:a;});}
+    var h92=hi("p92"),l92=lo("p92");
+    $("#oilStats").textContent="2026 年 92 号最高 "+h92.p92.toFixed(2)+" 元/升（"+fmtD(h92.d)+"），最低 "+l92.p92.toFixed(2)+" 元/升（"+fmtD(l92.d)+"）；年末价较年初高 "+(last.p92-oilData[0].p92).toFixed(2)+" 元/升。把手指或鼠标移到曲线上可看每轮调价的价格。";
+  })();
+
+  /* copy wechat id */
+  var wxBtn=$("#copyWx");
+  if(wxBtn) wxBtn.addEventListener("click",function(){
+    function done(){wxBtn.textContent="已复制 ✓ 去微信搜索";setTimeout(function(){wxBtn.textContent="复制公众号 ID";},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText("aliys2023").then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value="aliys2023";document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta);done();
+    }
+  });
+
+  /* active nav highlighting */
+  var links=$$("nav.main a");
+  var map={};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)]=a; });
+  if("IntersectionObserver" in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && map[en.target.id]){
+          links.forEach(function(a){a.classList.remove("active");});
+          map[en.target.id].classList.add("active");
+        }
+      });
+    },{rootMargin:"-30% 0px -60% 0px"});
+    ["quote","tech","news","deals","build","contact"].forEach(function(id){
+      var el=document.getElementById(id); if(el) obs.observe(el);
+    });
+  }
+})();
+</script>
 </body>
 </html>

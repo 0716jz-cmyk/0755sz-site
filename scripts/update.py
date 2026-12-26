@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""每小时更新 0755sz 个人网站的 data.json（v3.5.4，仅 Python 标准库）。
+"""每小时更新 0755sz 个人网站的 data.json（v3.7 防断更版，仅 Python 标准库）。
+
+防断更原则（v3.7）：
+- 永不空覆盖：每个数据源（头条/抖音/百度/天气/空气/油价/线报）
+  独立隔离，抓取结果先过校验门槛（热榜每平台 >=5 条且标题/链接
+  达标、天气关键字段齐全等）才允许替换旧数据；反爬/风控/结构
+  变更/网络抖动一律保留旧数据并标记 stale，绝不写空数组。
+- 状态可观测：data.json 带 source_status（每源 ok/stale、
+  last_success_at、consecutive_failures、last_error），跨运行从
+  旧文件读入累加，恢复成功自动清零（自愈）；前端在对应板块
+  时间戳旁标注暂未更新，全部正常时不显示警告。
+- 拒绝静默：部分源失败打 GitHub Actions ::warning:: 注解；
+  全部源失败或任一源连续失败 >=3 次时健康度为 fail，由
+  workflow 在数据提交之后才让任务红叉（先落盘、后告警）。
+- 提交前校验门 + 原子写（临时文件 fsync 后 rename）。
 
 - 今日生活：Open-Meteo 免费免 key 接口抓深圳天气 + 空气质量，
   推导穿衣/带伞/洗车/运动/防晒/空气等生活指数（仅供参考）。
@@ -24,7 +38,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -41,35 +56,98 @@ def log(msg):
     print(f"[update] {msg}", flush=True)
 
 
-def http_get(url, referer=None, retries=2):
-    """GET 请求，超时/连接错误/5xx 时短退避重试（默认共 3 次尝试，
-    退避约 1s、3s 带抖动）；4xx 不重试直接抛。日志只打 host+path，
-    不打完整 URL，避免聚合数据 key 等查询参数进 Actions 日志。"""
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json,text/html,*/*"}
+def warn(msg):
+    """部分源失败时打 GitHub Actions 黄标注解，本地运行也可见。"""
+    print(f"::warning::{msg}", flush=True)
+    log(msg)
+
+
+class SourceError(Exception):
+    """单数据源失败（结构变更/校验未过/风控等），只隔离该源。"""
+
+
+def _retry_after_seconds(exc):
+    raw = (exc.headers.get("Retry-After") or "").strip() if exc.headers else ""
+    if not raw:
+        return None
+    if raw.isdigit():
+        return int(raw)
+    try:
+        when = parsedate_to_datetime(raw)
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        return max(0, int((when - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError):
+        return None
+
+
+def http_get(url, referer=None, retries=2, timeout=TIMEOUT):
+    """GET 请求（合规边界内的抖动/风控应对，不做任何绕过手段）。
+
+    - 超时/连接错误/5xx：短退避重试（默认共 3 次，约 1s、3s 带抖动）。
+    - 429/403 视为风控：尊重 Retry-After（上限 20s，超了不硬等、
+      直接放弃本轮等下一小时自愈），最多再试 1 次、退避拉长；
+      不刷请求、不伪造签名、不走代理池。
+    - 其他 4xx 不重试直接抛。
+    - timeout 为单源预算，慢源不拖垮整轮。
+    日志只打 host+path，不打完整 URL，避免 key 等参数进日志。"""
+    headers = {"User-Agent": USER_AGENT,
+               "Accept": "application/json,text/html,*/*",
+               "Accept-Language": "zh-CN,zh;q=0.9"}
     if referer:
         headers["Referer"] = referer
     parts = urllib.parse.urlsplit(url)
     where = f"{parts.scheme}://{parts.netloc}{parts.path}"
+    risk_retried = False
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
-            if exc.code < 500 or attempt >= retries:
+            if exc.code in (429, 403):
+                wait = _retry_after_seconds(exc)
+                if risk_retried or attempt >= retries or (wait is not None and wait > 20):
+                    raise SourceError(
+                        f"疑似风控 HTTP {exc.code}"
+                        + (f"，Retry-After {wait}s" if wait is not None else "")
+                        + "，本轮放弃该源、保留旧数据，等下一小时自愈") from exc
+                risk_retried = True
+                delay = max(wait or 0, 5) + random.uniform(0, 1)
+                reason = f"疑似风控 HTTP {exc.code}"
+            elif exc.code < 500 or attempt >= retries:
                 raise
-            reason = f"HTTP {exc.code}"
+            else:
+                delay = (1 if attempt == 0 else 3) + random.uniform(0, 0.5)
+                reason = f"HTTP {exc.code}"
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
             if attempt >= retries:
                 raise
+            delay = (1 if attempt == 0 else 3) + random.uniform(0, 0.5)
             reason = f"{type(exc).__name__}: {exc}"
-        delay = (1 if attempt == 0 else 3) + random.uniform(0, 0.5)
         log(f"请求 {where} 失败（{reason}），{delay:.1f}s 后第 {attempt + 2} 次尝试")
         time.sleep(delay)
 
 
-def http_json(url, referer=None):
-    return json.loads(http_get(url, referer).decode("utf-8", "ignore"))
+def describe_payload(data):
+    """结构变更排查线索：顶层 keys/类型/长度，不含具体敏感值。"""
+    if isinstance(data, dict):
+        keys = ", ".join(list(data.keys())[:12])
+        return f"dict keys=[{keys}]"
+    if isinstance(data, list):
+        return f"list len={len(data)}"
+    return f"{type(data).__name__}: {str(data)[:80]!r}"
+
+
+def http_json(url, referer=None, timeout=TIMEOUT):
+    raw = http_get(url, referer, timeout=timeout)
+    try:
+        return json.loads(raw.decode("utf-8", "ignore"))
+    except json.JSONDecodeError as exc:
+        snippet = re.sub(r"\s+", " ", raw.decode("utf-8", "ignore"))[:200]
+        snippet = re.sub(r"(key|token|secret)=[^&\s]+", r"\1=***", snippet, flags=re.I)
+        raise SourceError(f"响应不是 JSON（疑似结构变更/反爬页）：{exc}；"
+                          f"前200字：{snippet}") from exc
 
 
 # ---- 今日生活（天气）配置：换城市改这三处 ----
@@ -170,8 +248,16 @@ def life_indices(cur, today, air):
     ]
 
 
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
 def fetch_life(old_life, now):
-    """抓 Open-Meteo 天气 + 空气质量。天气失败保留上一版；空气失败保留旧空气。"""
+    """抓 Open-Meteo 天气 + 空气质量（两源独立隔离）。
+
+    返回 (life, life_ok, air_ok, life_error, air_error)。
+    天气关键字段不齐（结构变更）按失败处理、保留上一版整份；
+    空气失败只保留旧空气，天气照常更新。"""
     qs = urllib.parse.urlencode({
         "latitude": LATITUDE, "longitude": LONGITUDE,
         "current": "temperature_2m,relative_humidity_2m,apparent_temperature,"
@@ -182,11 +268,23 @@ def fetch_life(old_life, now):
         "timezone": "Asia/Shanghai", "forecast_days": 2,
     })
     try:
-        data = http_json("https://api.open-meteo.com/v1/forecast?" + qs)
-        cur, daily, hourly = data["current"], data["daily"], data["hourly"]
+        data = http_json("https://api.open-meteo.com/v1/forecast?" + qs, timeout=15)
+        cur = data.get("current") if isinstance(data, dict) else None
+        daily = data.get("daily") if isinstance(data, dict) else None
+        hourly = data.get("hourly") if isinstance(data, dict) else None
+        if not all(isinstance(x, dict) for x in (cur, daily, hourly)):
+            raise SourceError(f"天气响应结构变更：{describe_payload(data)}")
+        missing = [k for k in ("temperature_2m", "apparent_temperature",
+                               "weather_code") if not _is_num(cur.get(k))]
+        if missing or not _is_num((daily.get("temperature_2m_max") or [None])[0]) \
+                or not _is_num((daily.get("temperature_2m_min") or [None])[0]) \
+                or len(hourly.get("time") or []) < 8:
+            raise SourceError(
+                f"天气关键字段不齐（缺 {missing or 'daily/hourly'}），"
+                f"current keys={list(cur.keys())[:12]}，不覆盖旧数据")
     except Exception as exc:
-        log(f"今日生活天气抓取失败，保留上一版：{exc}")
-        return old_life or {}, False
+        warn(f"今日生活天气抓取失败，保留上一版：{exc}")
+        return old_life or {}, False, False, str(exc), ""
     code = cur.get("weather_code")
     current = {
         "temp": cur.get("temperature_2m"), "feels": cur.get("apparent_temperature"),
@@ -234,16 +332,21 @@ def fetch_life(old_life, now):
                 "condition": WEATHER_CODES.get(hv("weather_code", i), ""),
             })
     air = (old_life or {}).get("air") or {}
+    air_ok, air_error = True, ""
     try:
         aqs = urllib.parse.urlencode({
             "latitude": LATITUDE, "longitude": LONGITUDE,
             "current": "pm2_5,pm10,us_aqi", "timezone": "Asia/Shanghai"})
-        adata = http_json("https://air-quality-api.open-meteo.com/v1/air-quality?" + aqs)
-        acur = adata.get("current") or {}
+        adata = http_json("https://air-quality-api.open-meteo.com/v1/air-quality?" + aqs,
+                          timeout=10)
+        acur = adata.get("current") if isinstance(adata, dict) else None
+        if not isinstance(acur, dict) or not _is_num(acur.get("us_aqi")):
+            raise SourceError(f"空气响应结构变更：{describe_payload(adata)}")
         air = {"aqi": acur.get("us_aqi"), "pm25": acur.get("pm2_5"),
                "pm10": acur.get("pm10"), "label": aqi_label(acur.get("us_aqi"))}
     except Exception as exc:
-        log(f"空气质量抓取失败，保留上一版：{exc}")
+        air_ok, air_error = False, str(exc)
+        warn(f"空气质量抓取失败，保留上一版空气数据：{exc}")
     life = {
         "city": CITY_NAME, "source": "Open-Meteo",
         "updated_at": now.isoformat(timespec="seconds"),
@@ -253,7 +356,23 @@ def fetch_life(old_life, now):
     log(f"今日生活（{CITY_NAME}）：{current['condition']} {current['temp']}°C，"
         f"体感 {current['feels']}°C，今日 {today['min']}~{today['max']}°C，"
         f"降雨概率 {today['rain_prob']}%，AQI {air.get('aqi')}")
-    return life, True
+    return life, True, air_ok, "", air_error
+
+
+def safe_int(value):
+    """热度等数值容错：接口偶尔返回字符串/空值时不让整平台失败。"""
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return 0
+
+
+def safe_url(url, fallback):
+    """只放行 http/https 链接，其余（javascript: 等）用兜底搜索链接。"""
+    url = str(url or "").strip()
+    if url.startswith(("https://", "http://")):
+        return url
+    return fallback
 
 
 def clean_summary(raw):
@@ -278,16 +397,22 @@ def hot_label(hot):
 
 def fetch_toutiao():
     data = http_json("https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc",
-                     "https://www.toutiao.com/")
+                     "https://www.toutiao.com/", timeout=15)
+    rows = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise SourceError(f"头条响应结构变更：{describe_payload(data)}")
     items = []
-    for x in data.get("data", [])[:20]:
+    for x in rows[:20]:
+        if not isinstance(x, dict):
+            continue
         title = (x.get("Title") or "").strip()
         if not title:
             continue
-        url = (x.get("Url") or "").split("?")[0] or \
-            "https://www.toutiao.com/search/?keyword=" + urllib.parse.quote(title)
-        items.append({"rank": len(items) + 1, "title": title, "url": url,
-                      "hot": int(float(x.get("HotValue") or 0)),
+        url = safe_url((x.get("Url") or "").split("?")[0],
+                       "https://www.toutiao.com/search/?keyword="
+                       + urllib.parse.quote(title))
+        items.append({"rank": len(items) + 1, "title": title[:120], "url": url,
+                      "hot": safe_int(x.get("HotValue")),
                       "hot_label": hot_label(x.get("HotValue")), "label": x.get("Label") or ""})
     return items
 
@@ -295,37 +420,64 @@ def fetch_toutiao():
 def fetch_douyin():
     data = http_json("https://www.douyin.com/aweme/v1/web/hot/search/list/"
                      "?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1",
-                     "https://www.douyin.com/")
+                     "https://www.douyin.com/", timeout=15)
+    rows = ((data.get("data") or {}).get("word_list")
+            if isinstance(data, dict) else None)
+    if not isinstance(rows, list):
+        inner = data.get("data") if isinstance(data, dict) else data
+        raise SourceError(f"抖音响应结构变更：顶层 {describe_payload(data)}，"
+                          f"data {describe_payload(inner)}")
     items = []
-    for x in ((data.get("data") or {}).get("word_list") or [])[:20]:
+    for x in rows[:20]:
+        if not isinstance(x, dict):
+            continue
         title = (x.get("word") or "").strip()
         if not title:
             continue
-        items.append({"rank": len(items) + 1, "title": title,
+        items.append({"rank": len(items) + 1, "title": title[:120],
                       "url": "https://www.douyin.com/search/" + urllib.parse.quote(title),
-                      "hot": int(x.get("hot_value") or 0),
+                      "hot": safe_int(x.get("hot_value")),
                       "hot_label": hot_label(x.get("hot_value")), "label": ""})
     return items
 
 
 def fetch_baidu():
     data = http_json("https://top.baidu.com/api/board?platform=pc&tab=realtime",
-                     "https://top.baidu.com/board?tab=realtime")
+                     "https://top.baidu.com/board?tab=realtime", timeout=15)
+    cards = ((data.get("data") or {}).get("cards")
+             if isinstance(data, dict) else None)
+    if not isinstance(cards, list):
+        inner = data.get("data") if isinstance(data, dict) else data
+        raise SourceError(f"百度响应结构变更：顶层 {describe_payload(data)}，"
+                          f"data {describe_payload(inner)}")
     items = []
-    for card in (data.get("data") or {}).get("cards", []):
-        if card.get("component") != "rankList":
+    found_rank = False
+    for card in cards:
+        if not isinstance(card, dict) or card.get("component") != "rankList":
             continue
-        for x in card.get("content", [])[:20]:
+        found_rank = True
+        content = card.get("content")
+        if not isinstance(content, list):
+            raise SourceError(f"百度 rankList.content 结构变更："
+                              f"{describe_payload(content)}")
+        for x in content[:20]:
+            if not isinstance(x, dict):
+                continue
             title = (x.get("word") or x.get("query") or "").strip()
             if not title:
                 continue
-            items.append({"rank": len(items) + 1, "title": title,
-                          "url": x.get("rawUrl") or x.get("url") or
-                                 "https://www.baidu.com/s?wd=" + urllib.parse.quote(title),
-                          "hot": int(float(x.get("hotScore") or 0)),
+            items.append({"rank": len(items) + 1, "title": title[:120],
+                          "url": safe_url(x.get("rawUrl") or x.get("url"),
+                                          "https://www.baidu.com/s?wd="
+                                          + urllib.parse.quote(title)),
+                          "hot": safe_int(x.get("hotScore")),
                           "hot_label": hot_label(x.get("hotScore")), "label": "",
                           "summary": clean_summary(x.get("desc") or "")})
         break
+    if not found_rank:
+        comps = [c.get("component") for c in cards if isinstance(c, dict)][:8]
+        raise SourceError(f"百度响应无 rankList 卡片（结构变更），"
+                          f"cards component={comps}")
     return items
 
 
@@ -334,38 +486,69 @@ HOT_PLATFORMS = [("toutiao", "今日头条热榜", fetch_toutiao),
                  ("baidu", "百度热搜榜", fetch_baidu)]
 
 
+HOT_MIN_ITEMS = 5  # 校验门槛：正常 20 条，低于 5 条视为半截/风控页
+
+
+def validate_hot_items(name, items):
+    """校验门：条数/标题非空率/链接合法率达标才允许替换旧数据。"""
+    if not isinstance(items, list) or len(items) < HOT_MIN_ITEMS:
+        raise SourceError(f"「{name}」只抓到 {len(items) if isinstance(items, list) else 0} 条"
+                          f"（门槛 {HOT_MIN_ITEMS}），疑似风控/结构变更，不覆盖旧数据")
+    titled = sum(1 for x in items if str(x.get("title") or "").strip())
+    linked = sum(1 for x in items
+                 if str(x.get("url") or "").startswith(("https://", "http://")))
+    if titled / len(items) < 0.9 or linked / len(items) < 0.9:
+        raise SourceError(f"「{name}」标题非空 {titled}/{len(items)}、"
+                          f"链接合法 {linked}/{len(items)}，未达 90%，不覆盖旧数据")
+    if len(items) < 15:
+        log(f"热榜「{name}」只有 {len(items)} 条（正常 20），已过门槛但偏少，留意风控")
+
+
 def fetch_hot(old_news, now):
+    """三平台独立隔离。返回 (news, any_ok, results)，
+    results: {pid: (ok, error)}。失败平台原样保留上一版。"""
     old_platforms = {}
     if isinstance(old_news, dict):
         for p in old_news.get("platforms", []):
-            old_platforms[p.get("id")] = p
-    platforms, any_ok = [], False
+            if isinstance(p, dict):
+                old_platforms[p.get("id")] = p
+    platforms, any_ok, results = [], False, {}
     for pid, name, fn in HOT_PLATFORMS:
         try:
             items = fn()
+            validate_hot_items(name, items)
         except Exception as exc:
-            items = []
-            log(f"热榜「{name}」失败，保留上一版：{exc}")
-        if items:
-            any_ok = True
-            log(f"热榜「{name}」抓到 {len(items)} 条，榜首：{items[0]['title']}")
-            platforms.append({"id": pid, "name": name,
-                              "updated_at": now.isoformat(timespec="seconds"), "items": items})
-        elif pid in old_platforms:
-            log(f"热榜「{name}」无新数据，保留上一版 {len(old_platforms[pid].get('items', []))} 条")
-            platforms.append(old_platforms[pid])
-        else:
-            platforms.append({"id": pid, "name": name, "updated_at": "", "items": []})
-    return {"platforms": platforms}, any_ok
+            results[pid] = (False, str(exc))
+            warn(f"热榜「{name}」失败，保留上一版：{exc}")
+            if pid in old_platforms:
+                old_items = old_platforms[pid].get("items") or []
+                log(f"热榜「{name}」继续展示上一版 {len(old_items)} 条"
+                    f"（{old_platforms[pid].get('updated_at') or '时间未知'}）")
+                platforms.append(old_platforms[pid])
+            else:
+                platforms.append({"id": pid, "name": name, "updated_at": "", "items": []})
+            continue
+        any_ok = True
+        results[pid] = (True, "")
+        log(f"热榜「{name}」抓到 {len(items)} 条，榜首：{items[0]['title']}")
+        platforms.append({"id": pid, "name": name,
+                          "updated_at": now.isoformat(timespec="seconds"),
+                          "items": items})
+    return {"platforms": platforms}, any_ok, results
 
 
 def load_deals(today):
+    """返回 (deals 或 None, ok, error)。文件坏/结构错保留上一版；
+    全部过期导致空列表是正常状态，不算失败。"""
     try:
         raw = json.loads(DEALS_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        log(f"deals-manual.json 读取失败，保留上一版线报：{exc}")
-        return None
-    items = raw.get("deals", []) if isinstance(raw, dict) else raw
+        warn(f"deals-manual.json 读取失败，保留上一版线报：{exc}")
+        return None, False, str(exc)
+    items = raw.get("deals") if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        warn(f"deals-manual.json 结构异常（{describe_payload(raw)}），保留上一版线报")
+        return None, False, "deals-manual.json 结构异常"
     deals = []
     for item in items:
         if not isinstance(item, dict) or not item.get("title"):
@@ -377,15 +560,21 @@ def load_deals(today):
                 end = date.fromisoformat(str(deal["deadline"])[:10])
             except ValueError:
                 end = None
+                log(f"线报 deadline 格式无法解析（{deal['deadline']!r}），"
+                    f"不会自动下架，请检查 deals-manual.json：{deal['title']}")
             if end is not None:
                 if end < today:
                     log(f"线报已过期，下架：{deal['title']}")
                     continue
                 deal["urgent"] = (end - today).days <= 3
+        if deal.get("url"):
+            deal["url"] = safe_url(deal["url"], "")
+            if not deal["url"]:
+                log(f"线报 url 不是 http/https，已去掉链接：{deal['title']}")
         deals.append(deal)
     deals.sort(key=lambda d: (d.get("deadline") is None, d.get("deadline") or ""))
     log(f"线报：手动维护 {len(items)} 条，有效 {len(deals)} 条")
-    return deals
+    return deals, True, ""
 
 
 PROVINCES = ["北京", "上海", "天津", "重庆", "福建", "甘肃", "广东", "广西", "贵州",
@@ -404,7 +593,7 @@ def fetch_oil_provincial():
     """返回 (mean92, mean95, 省份数, 下次窗口, 预测, 来源名)。"""
     key = os.environ.get("JUHE_OIL_KEY", "").strip()
     if key:
-        data = http_json("https://apis.juhe.cn/gnyj/query?key=" + urllib.parse.quote(key))
+        data = http_json("https://apis.juhe.cn/gnyj/query?key=" + urllib.parse.quote(key), timeout=15)
         rows = data.get("result") or []
         p92 = [float(r["92h"]) for r in rows if r.get("92h")]
         p95 = [float(r["95h"]) for r in rows if r.get("95h")]
@@ -420,7 +609,7 @@ def fetch_oil_provincial():
     for url, retries in (("https://www.qiyoujiage.com/", 0),
                          ("http://www.qiyoujiage.com/", 2)):
         try:
-            raw = http_get(url, retries=retries).decode("utf-8", "ignore")
+            raw = http_get(url, retries=retries, timeout=15).decode("utf-8", "ignore")
             cand = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
             found = sum(1 for prov in PROVINCES
                         if re.search(re.escape(prov) + r"\s+\d\.\d{2}\s+\d\.\d{2}\s+\d", cand))
@@ -456,16 +645,19 @@ def fetch_oil_provincial():
 
 def update_oil(old_oil, now):
     """自动校验追加。省级均价口径与现有序列有固定偏差，故先校准基线，
-    之后只用均价变化量推算新一轮全国平均价。不可信则保留旧数据。"""
+    之后只用均价变化量推算新一轮全国平均价。不可信则保留旧数据。
+    返回 (oil, ok, error)：抓取/解析成功即 ok（未达阈值不追加、
+    校验未过保留旧价都属正常）；抓取失败才算源失败。"""
     oil = copy.deepcopy(old_oil or {})
     series = oil.get("series") or []
     if not series:
-        return oil
+        warn("油价序列为空，无法自动校验，保留现状")
+        return oil, False, "油价序列为空"
     try:
         mean92, mean95, n, window, forecast, source = fetch_oil_provincial()
     except Exception as exc:
-        log(f"油价自动抓取失败，保留上一版：{exc}")
-        return oil
+        warn(f"油价自动抓取失败，保留上一版：{exc}")
+        return oil, False, str(exc)
     log(f"油价抓取（{source}）：{n} 省剔除高价地区后均价 92号 {mean92}、95号 {mean95}")
     if window:
         oil["next_window"] = window
@@ -477,12 +669,12 @@ def update_oil(old_oil, now):
         oil["auto_check"] = {"mean92": mean92, "mean95": mean95,
                              "series_date": last.get("date"), "source": source}
         log(f"油价基线已校准（对应 {last.get('date')} 一轮），本轮不追加")
-        return oil
+        return oil, True, ""
     d92 = round(mean92 - baseline["mean92"], 2)
     d95 = round(mean95 - baseline["mean95"], 2)
     if abs(d92) < 0.05 or abs(d95) < 0.05:
         log(f"油价均价变化 92号 {d92:+.2f}、95号 {d95:+.2f}，未达调价阈值，不追加")
-        return oil
+        return oil, True, ""
     last_date = date.fromisoformat(last["date"])
     new92, new95 = round(last["p92"] + d92, 2), round(last["p95"] + d95, 2)
     gap_days = (now.date() - last_date).days
@@ -502,7 +694,7 @@ def update_oil(old_oil, now):
     if failed:
         log("油价变化未通过合理性校验，保留旧数据。未通过项："
             + "；".join(f"[{name}] {detail}" for name, detail in failed))
-        return oil
+        return oil, True, ""
     log(f"油价合理性校验 5 项全过（同向/幅度/间隔 {gap_days} 天/区间/价差 "
         f"{new95 - new92:.2f}），准备追加")
     adj_date = now.date() - timedelta(days=1) if now.hour < 12 else now.date()
@@ -514,10 +706,84 @@ def update_oil(old_oil, now):
     oil["auto_check"] = {"mean92": mean92, "mean95": mean95,
                          "series_date": adj_date.isoformat(), "source": source}
     log(f"油价自动追加新一轮 {adj_date}：92号 {new92}、95号 {new95}（来源 {source}）")
-    return oil
+    return oil, True, ""
+
+
+SOURCE_IDS = ["toutiao", "douyin", "baidu", "life", "air", "oil", "deals"]
+SOURCE_NAMES = {"toutiao": "今日头条", "douyin": "抖音", "baidu": "百度",
+                "life": "天气", "air": "空气质量", "oil": "油价", "deals": "线报"}
+FAIL_ALERT_THRESHOLD = 3  # 任一源连续失败达此次数 -> 健康度 fail（红叉+邮件）
+
+
+def init_source_status(old):
+    """从旧 data.json 读入跨运行状态；旧文件无 source_status 时
+    兼容初始化（last_success 用各板块已有时间推断，失败计数 0）。"""
+    raw = old.get("source_status") if isinstance(old, dict) else None
+    status = {}
+    platform_time = {}
+    news = old.get("news") if isinstance(old, dict) else None
+    if isinstance(news, dict):
+        for pl in news.get("platforms", []):
+            if isinstance(pl, dict):
+                platform_time[pl.get("id")] = pl.get("updated_at") or ""
+    inferred = {"life": (old.get("life") or {}).get("updated_at") or "",
+                "air": (old.get("life") or {}).get("updated_at") or "",
+                "oil": old.get("updated_at") or "",
+                "deals": old.get("updated_at") or ""}
+    for sid in SOURCE_IDS:
+        prev = raw.get(sid) if isinstance(raw, dict) else None
+        if isinstance(prev, dict):
+            status[sid] = {
+                "state": "stale" if prev.get("state") == "stale" else "ok",
+                "last_success_at": prev.get("last_success_at") or "",
+                "consecutive_failures": safe_int(prev.get("consecutive_failures")),
+                "last_error": str(prev.get("last_error") or "")[:200],
+            }
+        else:
+            status[sid] = {
+                "state": "ok",
+                "last_success_at": platform_time.get(sid) or inferred.get(sid) or "",
+                "consecutive_failures": 0,
+                "last_error": "",
+            }
+    return status
+
+
+def apply_source_results(status, results, now):
+    """results: {sid: (ok, error)}。成功清零（自愈），失败累加并标记。"""
+    stamp = now.isoformat(timespec="seconds")
+    for sid, result in results.items():
+        if result is None:  # 本轮未测（如天气失败时空气不重复计）
+            continue
+        ok, error = result
+        entry = status[sid]
+        if ok:
+            entry.update(state="ok", last_success_at=stamp,
+                         consecutive_failures=0, last_error="")
+        else:
+            entry.update(state="stale",
+                         consecutive_failures=entry["consecutive_failures"] + 1,
+                         last_error=str(error or "未知错误")[:200])
+    return status
+
+
+def health_of(status, results):
+    """ok=全成功；warn=部分失败；fail=全部失败或任一源连续失败达阈值。"""
+    failed = [sid for sid, r in results.items() if r is not None and not r[0]]
+    tested = [r for r in results.values() if r is not None]
+    if not failed:
+        return "ok", failed
+    if len(failed) == len(tested) or any(
+            status[sid]["consecutive_failures"] >= FAIL_ALERT_THRESHOLD
+            for sid in failed):
+        return "fail", failed
+    return "warn", failed
 
 
 def substantive(data):
+    """内容实质比较：忽略各时间戳与 source_status 的 last_success_at/
+    last_error（每轮都变），但 state/连续失败计数变化算实质变化，
+    保证失败标记与恢复清零一定落盘、前端能显示。"""
     clone = copy.deepcopy(data)
     clone.pop("updated_at", None)
     life = clone.get("life")
@@ -525,15 +791,56 @@ def substantive(data):
         life.pop("updated_at", None)
     news = clone.get("news")
     if isinstance(news, dict):
-        for p in news.get("platforms", []):
-            p.pop("updated_at", None)
+        for pl in news.get("platforms", []):
+            if isinstance(pl, dict):
+                pl.pop("updated_at", None)
+    status = clone.get("source_status")
+    if isinstance(status, dict):
+        for entry in status.values():
+            if isinstance(entry, dict):
+                entry.pop("last_success_at", None)
+                entry.pop("last_error", None)
     return clone
 
 
-def summary_line(life_ok, news_ok, news, deals_count, old_oil, new_oil):
+def validate_data(new, old):
+    """提交前校验门：不过校验绝不写文件。原则是「不回退」——
+    热榜每平台 >=5 条（旧数据本就不足 5 时不要求凭空变多，
+    但不得比旧的更少）；life 关键字段齐全；deals/oil 结构合法。"""
+    problems = []
+    old_counts = {}
+    for pl in ((old.get("news") or {}).get("platforms") or []):
+        if isinstance(pl, dict):
+            old_counts[pl.get("id")] = len(pl.get("items") or [])
+    platforms = ((new.get("news") or {}).get("platforms") or [])
+    if len(platforms) != 3:
+        problems.append(f"热榜平台数 {len(platforms)} != 3")
+    for pl in platforms:
+        count = len(pl.get("items") or []) if isinstance(pl, dict) else 0
+        floor = min(HOT_MIN_ITEMS, old_counts.get(pl.get("id"), HOT_MIN_ITEMS)) \
+            if isinstance(pl, dict) else HOT_MIN_ITEMS
+        if count < floor:
+            problems.append(f"热榜 {pl.get('id')} 只有 {count} 条（下限 {floor}）")
+        if count < old_counts.get(pl.get("id"), 0) and count < HOT_MIN_ITEMS:
+            problems.append(f"热榜 {pl.get('id')} 条数回退 "
+                            f"{old_counts.get(pl.get('id'))} -> {count}")
+    life = new.get("life") or {}
+    old_life = old.get("life") or {}
+    if old_life.get("current") and not (life.get("current") or {}).get("temp") is not None:
+        problems.append("life.current.temp 缺失")
+    if not isinstance(new.get("deals"), list):
+        problems.append("deals 不是数组")
+    if not ((new.get("oil") or {}).get("series")) and (old.get("oil") or {}).get("series"):
+        problems.append("oil.series 被清空")
+    if not isinstance(new.get("source_status"), dict):
+        problems.append("source_status 缺失")
+    return problems
+
+
+def summary_line(life_ok, news_ok, news, deals_count, old_oil, new_oil, status=None):
     """一行汇总：Actions 日志里一眼判断各源状态，是真没变还是没抓到。"""
-    counts = "/".join(str(len(p.get("items", [])))
-                       for p in (news or {}).get("platforms", [])) or "0/0/0"
+    counts = "/".join(str(len(pl.get("items", [])))
+                       for pl in (news or {}).get("platforms", [])) or "0/0/0"
     old_series = (old_oil or {}).get("series") or []
     new_series = (new_oil or {}).get("series") or []
     if len(new_series) > len(old_series):
@@ -544,53 +851,147 @@ def summary_line(life_ok, news_ok, news, deals_count, old_oil, new_oil):
         oil_state = "无变化"
     last = new_series[-1] if new_series else {}
     oil_desc = f"油价{oil_state}（最新 {last.get('date', '?')} 92号 {last.get('p92', '?')}）"
-    return (f"汇总：life_ok={life_ok} news_ok={news_ok} "
+    line = (f"汇总：life_ok={life_ok} news_ok={news_ok} "
             f"热榜（头条/抖音/百度）{counts} 条，线报 {deals_count} 条，{oil_desc}")
+    if status:
+        stale = [f"{SOURCE_NAMES[sid]}(连续失败{status[sid]['consecutive_failures']}次)"
+                 for sid in SOURCE_IDS if status[sid]["state"] == "stale"]
+        line += "；源状态：" + ("、".join(stale) + " 暂未更新" if stale else "全部正常")
+    return line
+
+
+def emit_health(health, failed, status):
+    """把健康度交给 workflow：先提交数据、最后才按健康度决定红叉。
+    脚本本身只要安全落盘就返回 0，避免非零退出中断 commit 步骤。"""
+    if failed:
+        names = "、".join(SOURCE_NAMES[sid] for sid in failed)
+        if health == "fail":
+            print(f"::error::数据源健康度 fail：{names} 失败"
+                  f"（全部失败或连续失败>={FAIL_ALERT_THRESHOLD} 次），"
+                  f"旧数据已保留，数据提交后本任务将标红告警", flush=True)
+        else:
+            print(f"::warning::数据源部分失败：{names}，已保留旧数据并标记 stale",
+                  flush=True)
+    log(f"健康度 health={health}"
+        + (f"，失败源：{','.join(failed)}" if failed else "，全部源正常"))
+    out = os.environ.get("GITHUB_OUTPUT", "").strip()
+    if out:
+        try:
+            with open(out, "a", encoding="utf-8") as fh:
+                fh.write(f"health={health}\n")
+                fh.write(f"failed_sources={','.join(failed)}\n")
+        except OSError as exc:
+            log(f"写 GITHUB_OUTPUT 失败（不影响数据落盘）：{exc}")
+
+
+def atomic_write(path, payload):
+    tmp = path.with_suffix(".json.tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    tmp.replace(path)
 
 
 def main():
     now = datetime.now(TZ)
     try:
         old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        log(f"data.json 读取失败，无法保留旧数据，退出：{exc}")
+        if not isinstance(old, dict):
+            raise ValueError("data.json 顶层不是对象")
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"::error::data.json 读取失败，无法保留旧数据，退出不写文件：{exc}",
+              flush=True)
         return 2
+    status = init_source_status(old)
+
+    life, life_ok, air_ok, life_err, air_err = fetch_life(old.get("life", {}), now)
+    news, news_ok, hot_results = fetch_hot(old.get("news", {}), now)
+    new_oil, oil_ok, oil_err = update_oil(old.get("oil", {}), now)
+    deals, deals_ok, deals_err = load_deals(now.date())
+
+    results = dict(hot_results)
+    results.update({"life": (life_ok, life_err), "air": (air_ok, air_err),
+                    "oil": (oil_ok, oil_err), "deals": (deals_ok, deals_err)})
+    # 天气整份失败时空气无从谈起，不重复计失败（避免一次故障记两源）
+    if not life_ok:
+        results["air"] = None
+    status = apply_source_results(status, results, now)
+    health, failed = health_of(status, results)
+    any_ok = any(r is not None and r[0] for r in results.values())
+
     new = copy.deepcopy(old)
-    life, life_ok = fetch_life(old.get("life", {}), now)
-    news, news_ok = fetch_hot(old.get("news", {}), now)
-    new_oil = update_oil(old.get("oil", {}), now)
-    if not life_ok and not news_ok and \
-            substantive({"oil": new_oil}) == substantive({"oil": old.get("oil", {})}):
-        log("今日生活与三大热榜全部失败且油价无变化，本次不修改 data.json；"
-            + summary_line(life_ok, news_ok, news,
-                           len(old.get("deals", [])), old.get("oil", {}), new_oil))
-        return 2
     new.pop("tech", None)
     new["life"], new["news"], new["oil"] = life, news, new_oil
-    deals = load_deals(now.date())
     if deals is not None:
         new["deals"] = deals
+    new["source_status"] = status
     new["timezone"] = "Asia/Shanghai"
     new["note"] = ("今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；"
-                   "油价自动校验追加；生活线报手动维护、过期自动下架。")
+                   "油价自动校验追加；生活线报手动维护、过期自动下架；"
+                   "单源失败保留旧数据并在 source_status 标记。")
+
+    problems = validate_data(new, old)
+    if problems:
+        print("::error::提交前校验未过，不写文件（旧数据原样保留）："
+              + "；".join(problems), flush=True)
+        emit_health("fail", failed or SOURCE_IDS[:], status)
+        return 2
+
+    summary = summary_line(life_ok, news_ok, news,
+                           len(new.get("deals", [])), old.get("oil", {}),
+                           new_oil, status)
     if substantive(new) == substantive(old):
-        log("内容无实质变化，不写文件；"
-            + summary_line(life_ok, news_ok, news,
-                           len(new.get("deals", [])), old.get("oil", {}), new_oil))
+        # 内容与源状态都没变：不写文件、不产生无意义提交。
+        # updated_at 语义：只在实际写文件且有源成功时推进（见下）。
+        log("内容与源状态无实质变化，不写文件；" + summary)
+        emit_health(health, failed, status)
         return 0
-    new["updated_at"] = now.isoformat(timespec="seconds")
-    order = ["updated_at", "timezone", "note", "life", "news", "deals", "oil"]
+
+    if any_ok:
+        # 任一源成功更新 -> updated_at 推进到本轮
+        new["updated_at"] = now.isoformat(timespec="seconds")
+    else:
+        # 全部失败：只落盘 source_status（失败计数/stale 标记），
+        # 内容与 updated_at 原样保留，前端过期标注与计数都可见，
+        # 拒绝静默断更；健康度 fail 由 workflow 提交后标红。
+        new["updated_at"] = old.get("updated_at", "")
+        warn("全部数据源失败：内容原样保留，仅更新 source_status 失败标记")
+    order = ["updated_at", "timezone", "note", "life", "news", "deals",
+             "oil", "source_status"]
     new = {k: new[k] for k in order if k in new} | \
           {k: v for k, v in new.items() if k not in order}
-    tmp = DATA_FILE.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(new, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(DATA_FILE)
-    log(f"data.json 已更新：今日生活 {new['life'].get('city', '')} "
-        f"{(new['life'].get('current') or {}).get('temp')}°C，更新于 {new['updated_at']}；"
-        + summary_line(life_ok, news_ok, news,
-                       len(new.get("deals", [])), old.get("oil", {}), new_oil))
+    atomic_write(DATA_FILE, new)
+    log(f"data.json 已更新（原子写），updated_at={new['updated_at']}；" + summary)
+    emit_health(health, failed, status)
+    return 0
+
+
+def validate_file(path):
+    """workflow 提交前校验门：python3 scripts/update.py --validate data.json"""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"::error::校验失败：{path} 不可解析：{exc}", flush=True)
+        return 2
+    problems = validate_data(data, data)
+    # 独立校验时按硬门槛：三大热榜各 >=5、life 关键字段齐全
+    for pl in ((data.get("news") or {}).get("platforms") or []):
+        if len(pl.get("items") or []) < HOT_MIN_ITEMS:
+            problems.append(f"热榜 {pl.get('id')} 不足 {HOT_MIN_ITEMS} 条")
+    if (data.get("life") or {}).get("current", {}).get("temp") is None:
+        problems.append("life.current.temp 缺失")
+    problems = sorted(set(problems))
+    if problems:
+        print("::error::提交前校验未过，不提交：" + "；".join(problems), flush=True)
+        return 2
+    counts = "/".join(str(len(pl.get("items") or []))
+                       for pl in data["news"]["platforms"])
+    log(f"提交前校验通过：热榜 {counts} 条，life/deals/oil/source_status 齐全")
     return 0
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--validate":
+        sys.exit(validate_file(sys.argv[2]))
     sys.exit(main())

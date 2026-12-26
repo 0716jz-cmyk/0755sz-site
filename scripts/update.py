@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每小时更新 0755sz 个人网站的 data.json（v3.7 防断更版，仅 Python 标准库）。
+"""每小时更新 0755sz 个人网站的 data.json（v3.8 防断更+备源版，仅 Python 标准库）。
 
 防断更原则（v3.7）：
 - 永不空覆盖：每个数据源（头条/抖音/百度/天气/空气/油价/线报）
@@ -20,7 +20,12 @@
   城市坐标在下方 CITY_NAME / LATITUDE / LONGITUDE，换城市改这三处。
 - 新闻：今日头条热榜、抖音热点榜、百度热搜榜三大热榜（公开接口）。
   单平台失败保留该平台上一版；全部失败保留旧数据。
-- 羊毛线报：deals-manual.json 手动维护，自动剔除过期、标记临期。
+- 羊毛线报：deals-manual.json 手动维护（优先置顶）+ 线报酷
+  sitemap-news 自动补充源（过滤词只收生活优惠，最多 8 条，
+  保留 72 小时）；自动剔除过期、标记临期。
+- 热榜备源：主源（各平台公开接口）本轮失败时立即切第二组公开
+  聚合源（uapis.cn 三平台；抖音/百度另有 xxapi.cn），同样过
+  校验门才替换；主备都失败才算该平台失败并保留旧数据。
 - 油价：自动校验追加。抓汽油价格网省级价格表（或可选聚合数据 API，
   需在 GitHub Secrets 配置 JUHE_OIL_KEY），计算剔除高价地区后的均价，
   与校准基线对比，变化达阈值且通过合理性校验才追加新一轮。
@@ -508,33 +513,144 @@ def validate_hot_items(name, items):
         log(f"热榜「{name}」只有 {len(items)} 条（正常 20），已过门槛但偏少，留意风控")
 
 
+# ---- 热榜第二组公开源（备源/镜像兜底，2026-12-26 实测）----
+# 主源被风控/结构变更时切换，聚合源本身也是抓官方榜，定位是
+# 镜像兜底、不是绕过。实测结论（本机境外出口）：
+# - uapis.cn /api/v1/misc/hotboard?type=toutiao|douyin|baidu：
+#   免 key，三平台均 200、20 条、约 0.5~1.3s，标题/链接齐全，
+#   热度在 extra.info「热度: N」里。选为第一备源。
+# - xxapi.cn /api/douyinhot、/api/baiduhot：免 key 200
+#   （抖音 49 条、百度 51 条）；头条端点需 Bearer key，不用。
+#   选为抖音/百度第二备源。
+# - 60s.viki.moe 公共实例：官方声明极严格限流、仅供调试，
+#   实测 /v3/* 对本机出口 403（Cloudflare 挑战），不用。
+# - DailyHotApi 公共实例（api-hot.imsyy.top 等）：断连/403；
+#   vvhan/tenapi/pearktrue：断连或 502。均不用。
+def _parse_hot_value(raw):
+    """热度容错：数字、'790万'、'热度: 123' 都能解析。"""
+    if _is_num(raw):
+        return safe_int(raw)
+    m = re.search(r"([\d.]+)\s*(万)?", str(raw or ""))
+    if not m:
+        return 0
+    v = float(m.group(1)) * (10000 if m.group(2) else 1)
+    return int(v)
+
+
+def fetch_hot_uapis(pid):
+    data = http_json(f"https://uapis.cn/api/v1/misc/hotboard?type={pid}",
+                     timeout=15)
+    rows = data.get("list") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise SourceError(f"uapis {pid} 响应结构变更：{describe_payload(data)}")
+    items = []
+    for x in rows[:20]:
+        if not isinstance(x, dict):
+            continue
+        title = str(x.get("title") or "").strip()
+        if not title:
+            continue
+        extra = x.get("extra") if isinstance(x.get("extra"), dict) else {}
+        info = extra.get("info") if isinstance(extra.get("info"), list) else []
+        hot = _parse_hot_value(x.get("hot_value")) or \
+            _parse_hot_value(info[0] if info else "")
+        if pid == "douyin":
+            url = "https://www.douyin.com/search/" + urllib.parse.quote(title)
+        elif pid == "baidu":
+            url = safe_url(x.get("url"), "https://www.baidu.com/s?wd="
+                           + urllib.parse.quote(title))
+        else:
+            url = safe_url(str(x.get("url") or "").split("?")[0],
+                           "https://www.toutiao.com/search/?keyword="
+                           + urllib.parse.quote(title))
+        item = {"rank": len(items) + 1, "title": title[:120], "url": url,
+                "hot": hot, "hot_label": hot_label(hot), "label": ""}
+        if pid == "baidu" and len(info) > 1:
+            item["summary"] = clean_summary(str(info[1]))
+        items.append(item)
+    return items
+
+
+def fetch_hot_xxapi(pid):
+    data = http_json(f"https://v2.xxapi.cn/api/{pid}hot", timeout=15)
+    if not isinstance(data, dict) or data.get("code") != 200:
+        raise SourceError(f"xxapi {pid} 返回 code="
+                          f"{data.get('code') if isinstance(data, dict) else '?'}"
+                          f" msg={str(data.get('msg') if isinstance(data, dict) else '')[:80]}")
+    rows = data.get("data")
+    if not isinstance(rows, list):
+        raise SourceError(f"xxapi {pid} 响应结构变更：{describe_payload(data)}")
+    items = []
+    for x in rows[:20]:
+        if not isinstance(x, dict):
+            continue
+        title = str(x.get("word") or x.get("title") or "").strip()
+        if not title:
+            continue
+        hot = _parse_hot_value(x.get("hot_value") or x.get("hot"))
+        if pid == "douyin":
+            url = "https://www.douyin.com/search/" + urllib.parse.quote(title)
+        else:
+            url = safe_url(x.get("url"), "https://www.baidu.com/s?wd="
+                           + urllib.parse.quote(title))
+        item = {"rank": len(items) + 1, "title": title[:120], "url": url,
+                "hot": hot, "hot_label": hot_label(hot), "label": ""}
+        if pid == "baidu" and x.get("desc"):
+            item["summary"] = clean_summary(str(x["desc"]))
+        items.append(item)
+    return items
+
+
+HOT_FALLBACKS = {
+    "toutiao": [("uapis", fetch_hot_uapis)],
+    "douyin": [("uapis", fetch_hot_uapis), ("xxapi", fetch_hot_xxapi)],
+    "baidu": [("uapis", fetch_hot_uapis), ("xxapi", fetch_hot_xxapi)],
+}
+
+
 def fetch_hot(old_news, now):
-    """三平台独立隔离。返回 (news, any_ok, results)，
-    results: {pid: (ok, error)}。失败平台原样保留上一版。"""
+    """三平台独立隔离 + 备源切换。返回 (news, any_ok, results)，
+    results: {pid: (ok, error, source, primary_error)}，
+    source 为 primary/fallback/''（主备都失败）。
+    主源失败立即试备源，备源同样过校验门；主备都失败才保留旧数据。"""
     old_platforms = {}
     if isinstance(old_news, dict):
-        for p in old_news.get("platforms", []):
-            if isinstance(p, dict):
-                old_platforms[p.get("id")] = p
+        for pl in old_news.get("platforms", []):
+            if isinstance(pl, dict):
+                old_platforms[pl.get("id")] = pl
     platforms, any_ok, results = [], False, {}
     for pid, name, fn in HOT_PLATFORMS:
+        items, source, primary_error = None, "", ""
         try:
-            items = fn()
-            validate_hot_items(name, items)
+            cand = fn()
+            validate_hot_items(name, cand)
+            items, source = cand, "primary"
         except Exception as exc:
-            results[pid] = (False, str(exc))
-            warn(f"热榜「{name}」失败，保留上一版：{exc}")
+            primary_error = str(exc)
+            warn(f"热榜「{name}」主源失败，尝试备源：{exc}")
+            for fb_name, fb_fn in HOT_FALLBACKS.get(pid, []):
+                try:
+                    cand = fb_fn(pid)
+                    validate_hot_items(name, cand)
+                    items, source = cand, "fallback"
+                    warn(f"热榜「{name}」已切换备源 {fb_name}，抓到 {len(cand)} 条"
+                         f"（主源错误：{primary_error[:120]}）")
+                    break
+                except Exception as fb_exc:
+                    warn(f"热榜「{name}」备源 {fb_name} 也失败：{fb_exc}")
+        if items is None:
+            results[pid] = (False, primary_error, "", primary_error)
             if pid in old_platforms:
                 old_items = old_platforms[pid].get("items") or []
-                log(f"热榜「{name}」继续展示上一版 {len(old_items)} 条"
+                log(f"热榜「{name}」主备都失败，继续展示上一版 {len(old_items)} 条"
                     f"（{old_platforms[pid].get('updated_at') or '时间未知'}）")
                 platforms.append(old_platforms[pid])
             else:
                 platforms.append({"id": pid, "name": name, "updated_at": "", "items": []})
             continue
         any_ok = True
-        results[pid] = (True, "")
-        log(f"热榜「{name}」抓到 {len(items)} 条，榜首：{items[0]['title']}")
+        results[pid] = (True, "", source, primary_error)
+        log(f"热榜「{name}」抓到 {len(items)} 条（{source}），榜首：{items[0]['title']}")
         platforms.append({"id": pid, "name": name,
                           "updated_at": now.isoformat(timespec="seconds"),
                           "items": items})
@@ -579,6 +695,123 @@ def load_deals(today):
     deals.sort(key=lambda d: (d.get("deadline") is None, d.get("deadline") or ""))
     log(f"线报：手动维护 {len(items)} 条，有效 {len(deals)} 条")
     return deals, True, ""
+
+
+# ---- 羊毛线报自动补充源：线报酷（new.xianbao.fun）----
+# 合规：robots.txt 对 User-agent:* 允许抓取正文，仅 Disallow
+# /smzdm/、/link、/zb_system/、/search、/category-smzdm/，本脚本
+# 只抓 robots 里声明的 sitemap-news.xml（标题/链接/发布时间），
+# 每小时 1 次，不碰 Disallow 路径，不抓详情页。首页有 WAF
+# 「访问确认」页，不绕过——sitemap 是站方公开声明的入口。
+# 过滤词可调：白名单命中才收，黑名单命中排除。
+XIANBAO_SITEMAP = "https://new.xianbao.fun/sitemap-news.xml"
+XIANBAO_MAX_ITEMS = 8       # 自动源最多展示条数，手动源优先置顶
+XIANBAO_KEEP_HOURS = 72     # 无明确截止日，按发布时间保留 72 小时
+# 强优惠词：命中任一才收（生活优惠导向）
+DEAL_WHITELIST = ["立减金", "立减", "优惠券", "领券", "红包", "补贴",
+                  "消费券", "满减", "返现", "支付有礼", "云闪付",
+                  "加油", "油卡", "话费", "流量", "外卖", "打车",
+                  "免费领", "抽奖", "签到", "充值", "停车", "代金券",
+                  "银行", "工行", "建行", "农行", "中行", "招行",
+                  "交行", "邮储", "广电卡", "电信", "移动", "联通"]
+# 风险/无关词：命中即排除
+DEAL_BLACKLIST = ["刷单", "套现", "博彩", "菠菜", "贷款", "办卡",
+                  "信用卡办理", "灰产", "代充", "赌", "兼职", "代理",
+                  "加盟", "炒股", "期货", "虚拟币", "usdt", "挖矿",
+                  "破解", "外挂", "卖号", "股票开户", "广告", "bug水"]
+# 好单（/haodan/）多为商品好价，只收银行/支付/通信类强信号，
+# 避免商品帖刷屏线报库
+DEAL_HAODAN_STRONG = ["立减金", "云闪付", "消费券", "补贴", "话费",
+                      "加油", "油卡", "银行", "工行", "建行", "农行",
+                      "中行", "招行", "交行", "邮储"]
+
+
+def _deal_category(title):
+    if any(w in title for w in ("加油", "油卡", "停车", "打车", "etc", "ETC")):
+        return "fuel", "加油出行"
+    if any(w in title for w in ("银行", "工行", "建行", "农行", "中行",
+                                "招行", "交行", "邮储", "立减", "云闪付",
+                                "支付", "红包", "返现")):
+        return "bank", "银行立减"
+    return "life", "生活消费"
+
+
+def _deal_title_ok(title, url):
+    t = title.lower()
+    if any(w.lower() in t for w in DEAL_BLACKLIST):
+        return False
+    # 「0元」要防 90元/290元 误命中
+    if re.search(r"(?<!\d)0元", title):
+        return True
+    if "/haodan/" in url:
+        return any(w in title for w in DEAL_HAODAN_STRONG)
+    return any(w.lower() in t for w in DEAL_WHITELIST)
+
+
+def fetch_xianbao(old_auto, now):
+    """抓线报酷 sitemap-news 过滤生活优惠。返回 (auto_items, ok, error)。
+    失败保留上一轮自动条目（仍受 72 小时时效约束），不影响手动源。"""
+    def fresh(items):
+        kept = []
+        for it in items or []:
+            pub = it.get("published_at") or it.get("fetched_at") or ""
+            try:
+                when = datetime.fromisoformat(str(pub).replace("Z", "+00:00"))
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=TZ)
+            except ValueError:
+                continue
+            if now - when.astimezone(TZ) <= timedelta(hours=XIANBAO_KEEP_HOURS):
+                kept.append(it)
+        return kept
+    try:
+        raw = http_get(XIANBAO_SITEMAP, retries=1, timeout=15).decode("utf-8", "ignore")
+        rows = re.findall(
+            r"<loc>(.*?)</loc>.*?<news:publication_date>(.*?)</news:publication_date>"
+            r"<news:title>(.*?)</news:title>", raw, re.S)
+        if len(rows) < 50:
+            raise SourceError(f"线报酷 sitemap 只解析到 {len(rows)} 条"
+                              f"（疑似 WAF/结构变更），不覆盖旧自动条目")
+    except Exception as exc:
+        warn(f"线报酷自动源抓取失败，保留上一轮自动条目：{exc}")
+        return fresh(old_auto)[:XIANBAO_MAX_ITEMS], False, str(exc)
+    hits, seen = [], set()
+    for url, pub, title in rows:
+        url = safe_url(html.unescape(url.strip()), "")
+        title = re.sub(r"\s+", " ", html.unescape(title)).strip()
+        if not url or not title or url in seen:
+            continue
+        # 遵守 robots：Disallow 路径一律不收
+        if any(seg in url for seg in ("/smzdm/", "/link", "/zb_system/",
+                                      "/search", "/category-smzdm/")):
+            continue
+        if not _deal_title_ok(title, url):
+            continue
+        seen.add(url)
+        cat, cat_label = _deal_category(title)
+        hits.append({
+            "title": title[:80], "category": cat, "category_label": cat_label,
+            "value": "", "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+            "note": "", "url": url, "deadline": None,
+            "deadline_label": "以原文为准", "urgent": False,
+            "checked_at": now.date().isoformat(),
+            "source": "xianbao", "source_label": "线报酷 · 自动",
+            "published_at": pub.strip(),
+            "fetched_at": now.isoformat(timespec="seconds"),
+        })
+    # 与上一轮自动条目合并（72 小时内），去重后按发布时间倒序
+    merged = {it["url"]: it for it in fresh(old_auto)}
+    for it in hits:
+        merged[it["url"]] = it
+    items = sorted(merged.values(),
+                   key=lambda x: x.get("published_at") or "", reverse=True)
+    items = items[:XIANBAO_MAX_ITEMS]
+    log(f"线报酷自动源：sitemap {len(rows)} 条，过滤命中 {len(hits)} 条，"
+        f"合并保留 {len(items)} 条（上限 {XIANBAO_MAX_ITEMS}，72 小时时效）")
+    for it in items[:3]:
+        log(f"  自动线报样例：[{it['category_label']}] {it['title']}")
+    return items, True, ""
+
 
 
 PROVINCES = ["北京", "上海", "天津", "重庆", "福建", "甘肃", "广东", "广西", "贵州",
@@ -713,9 +946,10 @@ def update_oil(old_oil, now):
     return oil, True, ""
 
 
-SOURCE_IDS = ["toutiao", "douyin", "baidu", "life", "air", "oil", "deals"]
+SOURCE_IDS = ["toutiao", "douyin", "baidu", "life", "air", "oil", "deals", "xianbao"]
 SOURCE_NAMES = {"toutiao": "今日头条", "douyin": "抖音", "baidu": "百度",
-                "life": "天气", "air": "空气质量", "oil": "油价", "deals": "线报"}
+                "life": "天气", "air": "空气质量", "oil": "油价", "deals": "线报",
+                "xianbao": "线报酷"}
 FAIL_ALERT_THRESHOLD = 3  # 任一源连续失败达此次数 -> 健康度 fail（红叉+邮件）
 
 
@@ -742,6 +976,8 @@ def init_source_status(old):
                 "last_success_at": prev.get("last_success_at") or "",
                 "consecutive_failures": safe_int(prev.get("consecutive_failures")),
                 "last_error": str(prev.get("last_error") or "")[:200],
+                "source": str(prev.get("source") or ""),
+                "primary_failures": safe_int(prev.get("primary_failures")),
             }
         else:
             status[sid] = {
@@ -749,39 +985,59 @@ def init_source_status(old):
                 "last_success_at": platform_time.get(sid) or inferred.get(sid) or "",
                 "consecutive_failures": 0,
                 "last_error": "",
+                "source": "",
+                "primary_failures": 0,
             }
     return status
 
 
 def apply_source_results(status, results, now):
-    """results: {sid: (ok, error)}。成功清零（自愈），失败累加并标记。"""
+    """results: {sid: (ok, error)} 或热榜 (ok, error, source, primary_error)。
+    成功清零（自愈）；备源顶上算成功（不计失败、不标红），但单独记
+    primary_failures 与 source=fallback，主源恢复自动切回并清零。"""
     stamp = now.isoformat(timespec="seconds")
     for sid, result in results.items():
         if result is None:  # 本轮未测（如天气失败时空气不重复计）
             continue
-        ok, error = result
+        ok, error = result[0], result[1]
+        source = result[2] if len(result) > 2 else ""
+        primary_error = result[3] if len(result) > 3 else ""
         entry = status[sid]
-        if ok:
+        if ok and source == "fallback":
             entry.update(state="ok", last_success_at=stamp,
-                         consecutive_failures=0, last_error="")
+                         consecutive_failures=0, source="fallback",
+                         primary_failures=entry.get("primary_failures", 0) + 1,
+                         last_error=("主源失败已切备源：" + str(primary_error))[:200])
+        elif ok:
+            entry.update(state="ok", last_success_at=stamp,
+                         consecutive_failures=0, last_error="",
+                         source=source or entry.get("source", ""),
+                         primary_failures=0 if source == "primary"
+                         else entry.get("primary_failures", 0))
         else:
             entry.update(state="stale",
                          consecutive_failures=entry["consecutive_failures"] + 1,
                          last_error=str(error or "未知错误")[:200])
+            if source == "" and primary_error:
+                entry["primary_failures"] = entry.get("primary_failures", 0) + 1
     return status
 
 
 def health_of(status, results):
-    """ok=全成功；warn=部分失败；fail=全部失败或任一源连续失败达阈值。"""
+    """ok=全成功且主源；warn=部分失败或有平台靠备源顶着；
+    fail=全部失败或任一源主备都失败连续达阈值。
+    返回 (health, failed, degraded)：degraded 为备源顶上的平台。"""
     failed = [sid for sid, r in results.items() if r is not None and not r[0]]
+    degraded = [sid for sid, r in results.items()
+                if r is not None and r[0] and len(r) > 2 and r[2] == "fallback"]
     tested = [r for r in results.values() if r is not None]
-    if not failed:
-        return "ok", failed
-    if len(failed) == len(tested) or any(
+    if failed and (len(failed) == len(tested) or any(
             status[sid]["consecutive_failures"] >= FAIL_ALERT_THRESHOLD
-            for sid in failed):
-        return "fail", failed
-    return "warn", failed
+            for sid in failed)):
+        return "fail", failed, degraded
+    if failed or degraded:
+        return "warn", failed, degraded
+    return "ok", failed, degraded
 
 
 def substantive(data):
@@ -860,11 +1116,16 @@ def summary_line(life_ok, news_ok, news, deals_count, old_oil, new_oil, status=N
     if status:
         stale = [f"{SOURCE_NAMES[sid]}(连续失败{status[sid]['consecutive_failures']}次)"
                  for sid in SOURCE_IDS if status[sid]["state"] == "stale"]
+        fb = [SOURCE_NAMES[sid] for sid in SOURCE_IDS
+              if status[sid].get("source") == "fallback"
+              and status[sid]["state"] == "ok"]
         line += "；源状态：" + ("、".join(stale) + " 暂未更新" if stale else "全部正常")
+        if fb:
+            line += "；备源顶上：" + "、".join(fb)
     return line
 
 
-def emit_health(health, failed, status):
+def emit_health(health, failed, status, degraded=()):
     """把健康度交给 workflow：先提交数据、最后才按健康度决定红叉。
     脚本本身只要安全落盘就返回 0，避免非零退出中断 commit 步骤。"""
     if failed:
@@ -876,14 +1137,21 @@ def emit_health(health, failed, status):
         else:
             print(f"::warning::数据源部分失败：{names}，已保留旧数据并标记 stale",
                   flush=True)
+    if degraded and health != "fail":
+        names = "、".join(SOURCE_NAMES[sid] for sid in degraded)
+        print(f"::warning::热榜主源失败、备源顶上：{names}"
+              f"（数据新鲜，不标红；主源恢复自动切回）", flush=True)
     log(f"健康度 health={health}"
-        + (f"，失败源：{','.join(failed)}" if failed else "，全部源正常"))
+        + (f"，失败源：{','.join(failed)}" if failed else "")
+        + (f"，备源顶上：{','.join(degraded)}" if degraded else "")
+        + ("，全部源正常" if not failed and not degraded else ""))
     out = os.environ.get("GITHUB_OUTPUT", "").strip()
     if out:
         try:
             with open(out, "a", encoding="utf-8") as fh:
                 fh.write(f"health={health}\n")
                 fh.write(f"failed_sources={','.join(failed)}\n")
+                fh.write(f"degraded_sources={','.join(degraded)}\n")
         except OSError as exc:
             log(f"写 GITHUB_OUTPUT 失败（不影响数据落盘）：{exc}")
 
@@ -913,33 +1181,47 @@ def main():
     news, news_ok, hot_results = fetch_hot(old.get("news", {}), now)
     new_oil, oil_ok, oil_err = update_oil(old.get("oil", {}), now)
     deals, deals_ok, deals_err = load_deals(now.date())
+    old_deals = old.get("deals") if isinstance(old.get("deals"), list) else []
+    old_auto = [d for d in old_deals
+                if isinstance(d, dict) and d.get("source") == "xianbao"]
+    auto_deals, xb_ok, xb_err = fetch_xianbao(old_auto, now)
 
     results = dict(hot_results)
     results.update({"life": (life_ok, life_err), "air": (air_ok, air_err),
-                    "oil": (oil_ok, oil_err), "deals": (deals_ok, deals_err)})
+                    "oil": (oil_ok, oil_err), "deals": (deals_ok, deals_err),
+                    "xianbao": (xb_ok, xb_err)})
     # 天气整份失败时空气无从谈起，不重复计失败（避免一次故障记两源）
     if not life_ok:
         results["air"] = None
     status = apply_source_results(status, results, now)
-    health, failed = health_of(status, results)
+    health, failed, degraded = health_of(status, results)
     any_ok = any(r is not None and r[0] for r in results.values())
 
     new = copy.deepcopy(old)
     new.pop("tech", None)
     new["life"], new["news"], new["oil"] = life, news, new_oil
-    if deals is not None:
-        new["deals"] = deals
+    # 线报合并：手动源优先置顶，自动源去重后接在后面
+    manual = deals if deals is not None else \
+        [d for d in old_deals
+         if isinstance(d, dict) and d.get("source") != "xianbao"]
+    manual_titles = {str(d.get("title") or "").strip() for d in manual}
+    manual_urls = {str(d.get("url") or "") for d in manual}
+    auto_kept = [d for d in auto_deals
+                 if d["title"].strip() not in manual_titles
+                 and d["url"] not in manual_urls]
+    new["deals"] = manual + auto_kept
+    log(f"线报合并：手动 {len(manual)} 条置顶 + 线报酷自动 {len(auto_kept)} 条")
     new["source_status"] = status
     new["timezone"] = "Asia/Shanghai"
     new["note"] = ("今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；"
-                   "油价自动校验追加；生活线报手动维护、过期自动下架；"
+                   "油价自动校验追加；生活线报手动维护优先、线报酷自动补充，过期自动下架；"
                    "单源失败保留旧数据并在 source_status 标记。")
 
     problems = validate_data(new, old)
     if problems:
         print("::error::提交前校验未过，不写文件（旧数据原样保留）："
               + "；".join(problems), flush=True)
-        emit_health("fail", failed or SOURCE_IDS[:], status)
+        emit_health("fail", failed or SOURCE_IDS[:], status, degraded)
         return 2
 
     summary = summary_line(life_ok, news_ok, news,
@@ -949,7 +1231,7 @@ def main():
         # 内容与源状态都没变：不写文件、不产生无意义提交。
         # updated_at 语义：只在实际写文件且有源成功时推进（见下）。
         log("内容与源状态无实质变化，不写文件；" + summary)
-        emit_health(health, failed, status)
+        emit_health(health, failed, status, degraded)
         return 0
 
     if any_ok:
@@ -967,7 +1249,7 @@ def main():
           {k: v for k, v in new.items() if k not in order}
     atomic_write(DATA_FILE, new)
     log(f"data.json 已更新（原子写），updated_at={new['updated_at']}；" + summary)
-    emit_health(health, failed, status)
+    emit_health(health, failed, status, degraded)
     return 0
 
 

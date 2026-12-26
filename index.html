@@ -201,7 +201,6 @@ section.block{padding:52px 0 8px;scroll-margin-top:76px}
 .fav-note{color:var(--muted);font-size:13.5px;margin:14px 0 0}
 .fav-note b{color:var(--warm)}
 
-
 /* oil chart */
 .oil-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 14px;margin-top:18px}
 .oil-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -310,7 +309,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <div class="hero-meta">
         <span><b id="todayStr">—</b>今日日期</span>
         <span><b>4</b>个固定板块</span>
-        <span><b id="updatedAt">—</b>内容更新于</span>
+        <span><b id="updatedAt">—</b>仓库快照 (CST)</span>
       </div>
     </div>
 
@@ -509,7 +508,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     copyText(quotes[qi].text+" "+(quotes[qi].from||""),this,"已复制 ✓","复制这句");});
   fetch("quotes.json?v="+hourKey(),{cache:"no-cache"}).then(function(r){
     if(!r.ok) throw new Error(r.status); return r.json();
-  }).then(initQuote).catch(function(){/* 兜底语录已显示，不打扰访客 */});
+  }).then(initQuote).catch(function(){});
 
   function fmtTime(iso){
     if(!iso) return "";
@@ -526,7 +525,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var c=life.current,t=life.today||{},air=life.air||{};
     var main=el("div","life-main");
     var nowBox=el("div");
-    nowBox.appendChild(el("div","life-city",(meta&&meta.label)||((life.city||"深圳")+" · 默认城市")));
+    nowBox.appendChild(el("div","life-city",(meta&&meta.label)||((life.city||"深圳")+" · 仓库快照")));
     var temp=el("div","life-temp");temp.innerHTML="";
     temp.appendChild(document.createTextNode(
       (c.temp==null?"—":Math.round(c.temp))));
@@ -597,17 +596,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       panel.appendChild(grid);
     }
     panel.appendChild(el("p","life-note",(meta&&meta.note)||
-      "天气与空气质量来自 Open-Meteo，每小时更新；生活指数由天气数据推导，仅供参考。"));
+      "天气与空气质量来自 Open-Meteo，仓库快照每小时同步；生活指数由天气数据推导，仅供参考。"));
   }
 
-
-  /* ---- 今日生活按访问者位置刷新 ----
-     先渲染 data.json 的深圳（默认/回退），再在浏览器本地：
-     IP 定位（ipwho.is 主、geojs 备，城市级免授权）或用户点击「精确定位」
-     （navigator.geolocation，需授权）拿到经纬度后，直连 Open-Meteo
-     拉当地天气+空气质量，BigDataCloud 逆地理给中文城市名。
-     定位结果不回传本站（静态站无后端）、不写日志；localStorage 只缓存
-     城市级坐标（保留 2 位小数）30 分钟，精确定位结果优先。 */
   var WEATHER_CODES={0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",
     51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",56:"冻毛毛雨",57:"冻毛毛雨",
     61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",
@@ -629,7 +620,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     if(aqi<=150)return "轻度污染";if(aqi<=200)return "中度污染";
     if(aqi<=300)return "重度污染";return "严重污染";
   }
-  /* 与 scripts/update.py 的 life_indices 同一套规则 */
   function lifeIndices(cur,today,air){
     var feels=cur.feels||0,rain=today.rain_prob||0,uv=today.uv||0,
         aqi=(air&&air.aqi)||0,wind=cur.wind_kmh||0,dress,umbrella,car,sport,sun;
@@ -706,7 +696,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   function clearLifeCache(){
     try{localStorage.removeItem(LIFE_CACHE_KEY);}catch(e){}
   }
-  /* IP 定位：主 ipwho.is，备 geojs，均免 key、城市级 */
   function ipLocate(){
     return fetchJsonTimeout("https://ipwho.is/",4000).then(function(d){
       if(!d||d.success===false)throw new Error("ipwho failed");
@@ -722,7 +711,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         });
     });
   }
-  /* 逆地理中文地名：BigDataCloud 免 key；失败返回空，用 IP 的英文城市名兜底 */
   function reverseName(lat,lon,withDistrict){
     var url="https://api.bigdatacloud.net/data/reverse-geocode-client"
       +"?latitude="+lat+"&longitude="+lon+"&localityLanguage=zh";
@@ -755,7 +743,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var times=hourly.time||[],hourKeyStr=String(cur.time||"").slice(0,13),start=0;
     for(var i=0;i<times.length;i++){
       if(times[i].slice(0,13)>=hourKeyStr){start=i;break;}
-      start=i;
     }
     var hours=[];
     for(var j=start;j<Math.min(start+8,times.length);j++){
@@ -772,401 +759,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     return {city:city,source:"Open-Meteo",current:current,today:today,
       air:air,hourly:hours,indices:lifeIndices(current,today,air)};
   }
-  /* 按坐标拉当地天气并刷新面板；opts: fallbackCity/sourceText/district/cacheSource */
   function loadWeatherAt(lat,lon,opts){
     var seq=++lifeSeq;
-    lifeBusy(true);
-    var base="latitude="+lat+"&longitude="+lon+"&timezone=auto";
-    var weatherUrl="https://api.open-meteo.com/v1/forecast?"+base
-      +"&current=temperature_2m,relative_humidity_2m,apparent_temperature,"
-      +"is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m"
-      +"&hourly=temperature_2m,precipitation_probability,weather_code"
-      +"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,"
-      +"sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max"
-      +"&forecast_days=2";
-    var airUrl="https://air-quality-api.open-meteo.com/v1/air-quality?"+base
-      +"&current=pm2_5,pm10,us_aqi";
-    return Promise.all([
-      fetchJsonTimeout(weatherUrl,6000),
-      fetchJsonTimeout(airUrl,6000).catch(function(){return null;}),
-      reverseName(lat,lon,opts.district)
-    ]).then(function(res){
-      if(seq!==lifeSeq)return;
-      var city=res[2]||opts.fallbackCity||"当地";
-      var life=buildLife(res[0],res[1],city);
-      var label=city+" · "+opts.sourceText;
-      renderLife(life,{label:label,note:
-        "当地天气与空气质量来自 Open-Meteo（"+opts.sourceText+"），"
-        +"生活指数由天气数据推导，仅供参考。"});
-      lifeStatus(label);
-      var db=$("#lifeDefaultBtn");if(db)db.hidden=false;
-      if(opts.cacheSource==="precise")lifePreciseDone=true;
-      if(opts.cacheSource)writeLifeCache(city,lat,lon,opts.cacheSource);
-      lifeBusy(false);
-    }).catch(function(){
-      if(seq!==lifeSeq)return;
-      lifeBusy(false);
-      throw new Error("weather failed");
-    });
-  }
-  function showDefaultLife(statusText){
-    lifeSeq++;
-    if(defaultLife&&defaultLife.current)renderLife(defaultLife);
-    lifeStatus(statusText||"默认深圳");
-    var db=$("#lifeDefaultBtn");if(db)db.hidden=true;
-    lifeBusy(false);
-  }
-  function bindLifeButtons(){
-    if(lifeBound)return;
-    lifeBound=true;
-    var pb=$("#lifePreciseBtn"),db=$("#lifeDefaultBtn");
-    if(pb)pb.addEventListener("click",preciseLocate);
-    if(db)db.addEventListener("click",function(){
-      clearLifeCache();lifePreciseDone=false;
-      showDefaultLife("默认深圳 · 已切换回默认城市");
-    });
-  }
-  bindLifeButtons();
-  function initLifeLocation(life){
-    defaultLife=(life&&life.current)?life:null;
-    bindLifeButtons();
-    var cached=readLifeCache();
-    if(cached){
-      loadWeatherAt(cached.lat,cached.lon,{
-        fallbackCity:cached.city,
-        sourceText:cached.source==="precise"?"上次精确定位":"根据你的网络位置",
-        district:false,cacheSource:null
-      }).catch(function(){
-        showDefaultLife("默认深圳 · 当地天气加载失败，已显示默认城市");
-      });
-      return;
-    }
-    ipLocate().then(function(loc){
-      return loadWeatherAt(loc.lat,loc.lon,{
-        fallbackCity:loc.city,sourceText:"根据你的网络位置",
-        district:false,cacheSource:"ip"});
-    }).catch(function(){
-      /* 定位或当地天气失败：静默保留深圳，只在状态行说明 */
-      showDefaultLife("默认深圳 · 未能按位置定位，已显示默认城市");
-    });
-  }
-  function preciseLocate(){
-    if(!("geolocation" in navigator)){
-      lifeStatus("当前浏览器不支持定位，已保留当前城市");
-      return;
-    }
-    lifeBusy(true);
-    lifeStatus("正在请求浏览器定位授权…");
-    navigator.geolocation.getCurrentPosition(function(pos){
-      var lat=pos.coords.latitude,lon=pos.coords.longitude;
-      loadWeatherAt(lat,lon,{
-        fallbackCity:"",sourceText:"精确定位",
-        district:true,cacheSource:"precise"
-      }).catch(function(){
-        lifeBusy(false);
-        lifeStatus("定位成功但当地天气加载失败，已保留当前城市");
-      });
-    },function(err){
-      lifeBusy(false);
-      lifeStatus(err&&err.code===1
-        ?"你拒绝了定位授权，已保留当前城市；想用时点「精确定位」再允许即可"
-        :"定位失败或超时，已保留当前城市，可稍后再试");
-    },{timeout:10000,maximumAge:0,enableHighAccuracy:false});
-  }
-
-  /* 三大热榜：头条 / 抖音 / 百度，按平台切换 */
-  function renderNews(news){
-    var platforms=(news&&news.platforms)||[];
-    var list=$("#newsList"),chips=$("#newsChips");
-    list.innerHTML="";chips.innerHTML="";
-    var withItems=platforms.filter(function(p){return p.items&&p.items.length;});
-    $("#newsLoading").hidden=withItems.length>0;
-    if(!withItems.length){$("#newsLoading").textContent="热榜暂时加载不到，稍后再来。";return;}
-    function show(p){
-      list.innerHTML="";
-      (p.items||[]).slice(0,15).forEach(function(item){
-        var li=el("li");
-        li.appendChild(el("span","hot-rank",String(item.rank||"")));
-        var div=el("div","hot-title");
-        var a=el("a",null,item.title);
-        a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
-        div.appendChild(a);
-        if(item.summary) div.appendChild(el("p","hot-sum",item.summary));
-        li.appendChild(div);
-        li.appendChild(el("span","hot-val",item.hot_label||""));
-        list.appendChild(li);
-      });
-    }
-    platforms.forEach(function(p,i){
-      var b=el("button","chip",p.name);b.type="button";
-      b.setAttribute("aria-pressed",p===withItems[0]?"true":"false");
-      b.addEventListener("click",function(){
-        $$(".chip",chips).forEach(function(c){
-          c.setAttribute("aria-pressed",c===b?"true":"false");});
-        if(p.items&&p.items.length){show(p);}
-        else{list.innerHTML="";$("#newsLoading").hidden=false;
-          $("#newsLoading").textContent=p.name+"暂时抓不到，显示的是其他平台；下个整点会自动重试。";}
-      });
-      chips.appendChild(b);
-    });
-    show(withItems[0]);
-  }
-
-  /* 羊毛线报 */
-  var dealFilter="all";
-  function applyDeals(){
-    var q=($("#dealSearch").value||"").trim().toLowerCase(),visible=0;
-    $$("#dealGrid .deal").forEach(function(card){
-      var hit=(dealFilter==="all"||card.dataset.cat===dealFilter)
-        &&(!q||card.textContent.toLowerCase().indexOf(q)>-1);
-      card.hidden=!hit;if(hit)visible++;
-    });
-    $("#dealEmpty").style.display=visible?"none":"block";
-  }
-  $("#dealChips").addEventListener("click",function(e){
-    var btn=e.target.closest(".chip");if(!btn)return;
-    $$("#dealChips .chip").forEach(function(c){
-      c.setAttribute("aria-pressed",c===btn?"true":"false");});
-    dealFilter=btn.dataset.filter;applyDeals();
-  });
-  $("#dealSearch").addEventListener("input",applyDeals);
-
-  function renderDeals(items){
-    var grid=$("#dealGrid");grid.innerHTML="";
-    if(!items.length){
-      grid.appendChild(el("p","loading","暂时没有进行中的线报，过几天再来看看。"));return;}
-    items.forEach(function(item){
-      var card=el("article","deal");card.dataset.cat=item.category||"life";
-      var top=el("div","deal-top");
-      var label=item.deadline_label||(item.deadline?item.deadline+" 截止":"进行中");
-      var badge=el("span","deadline"+(item.urgent?" urgent":" ok"),
-        item.urgent?label+" · 临期":label);
-      top.appendChild(badge);
-      var star=el("button","star","☆");star.type="button";
-      star.setAttribute("aria-pressed","false");star.setAttribute("aria-label","收藏这条线报");
-      star.addEventListener("click",function(){
-        var on=star.getAttribute("aria-pressed")==="true";
-        star.setAttribute("aria-pressed",on?"false":"true");
-        star.textContent=on?"☆":"★";
-        $("#favCount").textContent=$$('#dealGrid .star[aria-pressed="true"]').length;
-      });
-      top.appendChild(star);card.appendChild(top);
-      card.appendChild(el("h3",null,item.title));
-      if(item.value) card.appendChild(el("span","value",item.value));
-      if(item.summary) card.appendChild(el("p",null,item.summary));
-      if(item.note) card.appendChild(el("p","warn",item.note));
-      var foot=el("div","deal-foot");
-      foot.appendChild(el("span","checked",
-        item.checked_at?("核实 "+item.checked_at):""));
-      if(item.url){
-        var a=el("a",null,"查看线报 →");
-        a.href=item.url;a.target="_blank";a.rel="noopener";foot.appendChild(a);
-      }
-      card.appendChild(foot);grid.appendChild(card);
-    });
-    applyDeals();
-  }
-
-  /* 国内油价曲线：原生 SVG，无外部依赖 */
-  var oilData=[],oilMode="all";
-  var OW=720,OH=300,OP={l:54,r:52,t:16,b:36};
-  function fmtD(d){var p=d.split("-");return (+p[1])+"月"+(+p[2])+"日";}
-  function renderOilChart(){
-    var svg=$("#oilChart"),tip=$("#oilTip");
-    if(oilData.length<2){svg.innerHTML="";return;}
-    var vals=[];
-    oilData.forEach(function(x){vals.push(x.p92,x.p95);});
-    var yLo=Math.floor((Math.min.apply(null,vals)-0.25)*2)/2;
-    var yHi=Math.ceil((Math.max.apply(null,vals)+0.25)*2)/2;
-    var t0=oilData[0].t,t1=oilData[oilData.length-1].t;
-    function ox(t){return OP.l+(t-t0)/(t1-t0)*(OW-OP.l-OP.r);}
-    function oy(v){return OP.t+(yHi-v)/(yHi-yLo)*(OH-OP.t-OP.b);}
-    var h="";
-    for(var v=yLo;v<=yHi+0.001;v+=0.5){
-      var y=oy(v);
-      h+='<line x1="'+OP.l+'" x2="'+(OW-OP.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/>';
-      h+='<text x="'+(OP.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--muted)" font-family="var(--mono)">'+v.toFixed(1)+'</text>';
-    }
-    var seenMonth={};
-    oilData.forEach(function(x){
-      var mk=x.d.slice(0,7);
-      if(seenMonth[mk])return;seenMonth[mk]=1;
-      h+='<text x="'+ox(x.t)+'" y="'+(OH-12)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+(+x.d.slice(5,7))+'月</text>';
-    });
-    function line(key,color){
-      var pts=oilData.map(function(x){return ox(x.t).toFixed(1)+","+oy(x[key]).toFixed(1);}).join(" ");
-      var last=oilData[oilData.length-1];
-      return '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
-        +'<circle cx="'+ox(last.t)+'" cy="'+oy(last[key])+'" r="4" fill="'+color+'"/>'
-        +'<text x="'+(ox(last.t)+9)+'" y="'+(oy(last[key])+4)+'" font-size="13" font-weight="700" fill="'+color+'" font-family="var(--mono)">'+last[key].toFixed(2)+'</text>';
-    }
-    if(oilMode!=="95")h+=line("p92","var(--accent)");
-    if(oilMode!=="92")h+=line("p95","var(--warm)");
-    h+='<line id="oilCursor" y1="'+OP.t+'" y2="'+(OH-OP.b)+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>';
-    h+='<circle id="oilDot92" r="4.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2" opacity="0"/>';
-    h+='<circle id="oilDot95" r="4.5" fill="var(--warm)" stroke="var(--panel)" stroke-width="2" opacity="0"/>';
-    h+='<rect id="oilHit" x="'+OP.l+'" y="'+OP.t+'" width="'+(OW-OP.l-OP.r)+'" height="'+(OH-OP.t-OP.b)+'" fill="transparent"/>';
-    svg.innerHTML=h;
-    var hit=$("#oilHit",svg);
-    function move(e){
-      var r=svg.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width*OW;
-      var best=oilData[0],bd=1e18;
-      oilData.forEach(function(x){var d=Math.abs(ox(x.t)-px);if(d<bd){bd=d;best=x;}});
-      var cx=ox(best.t);
-      var cur=$("#oilCursor",svg),d92=$("#oilDot92",svg),d95=$("#oilDot95",svg);
-      cur.setAttribute("x1",cx);cur.setAttribute("x2",cx);cur.setAttribute("opacity","1");
-      d92.setAttribute("cx",cx);d92.setAttribute("cy",oy(best.p92));
-      d92.setAttribute("opacity",oilMode==="95"?"0":"1");
-      d95.setAttribute("cx",cx);d95.setAttribute("cy",oy(best.p95));
-      d95.setAttribute("opacity",oilMode==="92"?"0":"1");
-      var txt=fmtD(best.d);
-      if(oilMode!=="95")txt+=" · 92号 "+best.p92.toFixed(2);
-      if(oilMode!=="92")txt+=" · 95号 "+best.p95.toFixed(2);
-      tip.textContent=txt;
-      var wrap=svg.parentElement.getBoundingClientRect();
-      var left=Math.max(70,Math.min(wrap.width-70,cx/OW*wrap.width));
-      tip.style.left=left+"px";
-      tip.style.top=(oy(Math.max(best.p92,best.p95))/OH*wrap.height)+"px";
-      tip.classList.add("on");
-    }
-    hit.addEventListener("pointermove",move);
-    hit.addEventListener("pointerdown",move);
-    hit.addEventListener("pointerleave",function(){
-      tip.classList.remove("on");
-      ["oilCursor","oilDot92","oilDot95"].forEach(function(id){
-        var n=document.getElementById(id);if(n)n.setAttribute("opacity","0");});
-    });
-  }
-  $("#oilMode").addEventListener("click",function(e){
-    var btn=e.target.closest(".chip");if(!btn)return;
-    $$("#oilMode .chip").forEach(function(c){
-      c.setAttribute("aria-pressed",c===btn?"true":"false");});
-    oilMode=btn.dataset.mode;renderOilChart();
-  });
-
-  function renderOil(oil){
-    if(!oil||!Array.isArray(oil.series)||!oil.series.length){
-      $("#oilStamp").textContent="油价数据暂缺";return;}
-    oilData=oil.series.map(function(r){
-      return {t:new Date(r.date+"T00:00:00+08:00").getTime(),d:r.date,p92:+r.p92,p95:+r.p95};
-    }).filter(function(x){return !isNaN(x.t)&&x.p92>0&&x.p95>0;})
-      .sort(function(a,b){return a.t-b.t;});
-    var last=oilData[oilData.length-1],prev=oilData[oilData.length-2]||last;
-    $("#oilStamp").textContent="数据截至 "+(oil.updated_at||last.d)+" · "+(oil.scope||"全国平均");
-    function delta(a,b){
-      var d=a-b;
-      return (d<0?"↓ ":d>0?"↑ ":"— ")+Math.abs(d).toFixed(2)+" 元/升（"+fmtD(last.d)+"调价）";
-    }
-    $("#oil92Now").innerHTML=last.p92.toFixed(2)+" <small>元/升</small>";
-    $("#oil95Now").innerHTML=last.p95.toFixed(2)+" <small>元/升</small>";
-    var d92=$("#oil92Delta"),d95=$("#oil95Delta");
-    d92.textContent=delta(last.p92,prev.p92);
-    d92.className="d "+(last.p92<prev.p92?"down":"up");
-    d95.textContent=delta(last.p95,prev.p95);
-    d95.className="d "+(last.p95<prev.p95?"down":"up");
-    $("#oilNext").textContent=oil.next_window||"待公布";
-    $("#oilForecast").textContent=oil.next_forecast||"";
-    function extreme(key,fn){return oilData.reduce(function(a,b){
-      return fn(b[key],a[key])===b[key]?b:a;});}
-    var hi=extreme("p92",Math.max),lo=extreme("p92",Math.min);
-    $("#oilStats").textContent="本周期内 92 号最高 "+hi.p92.toFixed(2)+" 元/升（"+fmtD(hi.d)
-      +"），最低 "+lo.p92.toFixed(2)+" 元/升（"+fmtD(lo.d)
-      +"）。把手指或鼠标移到曲线上可看每轮调价的价格。";
-    var note=$("#oilNote");note.textContent=oil.note||"";
-    (oil.source_links||[]).forEach(function(s,i){
-      note.appendChild(document.createTextNode(i===0?" 来源 · ":"、"));
-      var a=el("a",null,s.label);a.href=s.url;a.target="_blank";a.rel="noopener";
-      note.appendChild(a);
-    });
-    var table=$("#oilTable");
-    oilData.slice(-7).forEach(function(x,i,arr){
-      var before=oilData[oilData.length-arr.length+i-1];
-      function cell(v,b){
-        if(!b)return v.toFixed(2);
-        var d=v-b;
-        return v.toFixed(2)+(Math.abs(d)<0.005?" 搁浅":(d>0?" ↑":" ↓")+Math.abs(d).toFixed(2));
-      }
-      var tr=el("tr");
-      tr.appendChild(el("td",null,fmtD(x.d)));
-      tr.appendChild(el("td",null,cell(x.p92,before&&before.p92)));
-      tr.appendChild(el("td",null,cell(x.p95,before&&before.p95)));
-      table.appendChild(tr);
-    });
-    renderOilChart();
-  }
-
-  /* 加载 data.json 渲染全部板块 */
-  function showLoadError(){
-    var box=$("#loadError");
-    box.textContent="内容加载失败，可能是网络问题或 data.json 尚未生成。请刷新页面重试；如果一直如此，站长可以检查仓库里的 data.json 是否存在。";
-    box.classList.add("on");
-    if(!lifePreciseDone)$("#lifePanel").innerHTML="";
-    $("#dealGrid").innerHTML="";
-    $("#newsLoading").textContent="";
-    $$("[data-stamp]").forEach(function(s){s.textContent="加载失败";});
-  }
-  fetch("data.json?v="+hourKey(),{cache:"no-cache"}).then(function(r){
-    if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
-  }).then(function(data){
-    var stamp="更新于 "+fmtTime(data.updated_at);
-    $("#updatedAt").textContent=fmtTime(data.updated_at)||"—";
-    $$("[data-stamp]").forEach(function(s){s.textContent=stamp;});
-    if(lifePreciseDone){defaultLife=data.life||{};}
-    else{renderLife(data.life||{});initLifeLocation(data.life||{});}
-    renderNews(data.news||{});
-    renderDeals(data.deals||[]);
-    renderOil(data.oil||{});
-  }).catch(function(){
-    showLoadError();
-    if(!lifePreciseDone)initLifeLocation(null);
-  });
-
-  /* 联系二维码：顶部导航悬停/点击弹出，仓库根目录放 wechat-qr.png 后自动显示 */
-  (function(){
-    var img=$("#wxQr");
-    if(img){
-      var probe=new Image();
-      probe.onload=function(){img.hidden=false;};
-      probe.onerror=function(){img.hidden=true;};
-      probe.src="wechat-qr.png?v="+hourKey();
-    }
-    var wrap=$("#contactWrap"),btn=$("#contactBtn");
-    if(wrap&&btn){
-      btn.addEventListener("click",function(e){
-        e.stopPropagation();
-        var open=wrap.classList.toggle("open");
-        btn.setAttribute("aria-expanded",open?"true":"false");
-      });
-      document.addEventListener("click",function(e){
-        if(!wrap.contains(e.target)){
-          wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded","false");
-        }
-      });
-      document.addEventListener("keydown",function(e){
-        if(e.key==="Escape"){wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded","false");}
-      });
-    }
-  })();
-
-  /* active nav highlighting */
-  var links=$$('nav.main a[href^="#"]'),map={};
-  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
-  if("IntersectionObserver" in window){
-    var obs=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting&&map[en.target.id]){
-          links.forEach(function(a){a.classList.remove("active");});
-          map[en.target.id].classList.add("active");
-        }
-      });
-    },{rootMargin:"-30% 0px -60% 0px"});
-    ["quote","life","news","deals"].forEach(function(id){
-      var n=document.getElementById(id);if(n)obs.observe(n);});
-  }
-})();
-</script>
-</body>
-</html>
+    lifeBusy(

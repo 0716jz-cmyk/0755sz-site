@@ -21,7 +21,11 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 运行更新脚本（抓 RSS、整理线报）
+      - name: 运行更新脚本（今日生活、三大热榜、油价校验、整理线报）
+        env:
+          # 可选：聚合数据油价 API 的 key（仓库 Settings > Secrets 配置）。
+          # 不配置也能跑，油价自动走汽油价格网省级价格表。
+          JUHE_OIL_KEY: ${{ secrets.JUHE_OIL_KEY }}
         run: python3 scripts/update.py
 
       - name: 有变化才提交并推送

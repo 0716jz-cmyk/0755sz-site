@@ -316,7 +316,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       </div>
       <div class="hero-meta">
         <span><b id="todayStr">—</b>今日日期</span>
-        <span><b>4</b>个固定板块</span>
         <span><b id="updatedAt">—</b>热榜线报更新于</span>
       </div>
     </div>
@@ -861,7 +860,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     try{
       var c=JSON.parse(localStorage.getItem(LIFE_CACHE_KEY)||"null");
       /* 旧缓存只有坐标/ts、没有 fetched_at 与天气数据：视为过期，重新定位抓取 */
-      if(c&&validCoords(c.lat,c.lon)&&c.city&&c.life&&c.life.current
+      if(c&&validCoords(c.lat,c.lon)&&c.city&&c.city!=="当地"
+         &&c.life&&c.life.current
          &&c.fetched_at&&Date.now()-c.fetched_at<LIFE_CACHE_TTL)return c;
     }catch(e){}
     return null;
@@ -893,18 +893,93 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         });
     });
   }
-  /* 逆地理中文地名：BigDataCloud 免 key；失败返回空，用 IP 的英文城市名兜底 */
-  function reverseName(lat,lon,withDistrict){
-    var url="https://api.bigdatacloud.net/data/reverse-geocode-client"
+  /* 繁体地名常用字转简体（逆地理接口常返回繁体，如荊州區/監利市/東城區） */
+  var TRAD_MAP={
+    "荊":"荆","監":"监","區":"区","東":"东","廣":"广","澀":"涩","灣":"湾","門":"门","華":"华","國":"国",
+    "縣":"县","鎮":"镇","鄉":"乡","莊":"庄","龍":"龙","萬":"万","錢":"钱","湯":"汤","蘇":"苏","盧":"卢",
+    "蔣":"蒋","葉":"叶","餘":"余","鄧":"邓","許":"许","呂":"吕","鄭":"郑","蘭":"兰","魯":"鲁","齊":"齐",
+    "濟":"济","寧":"宁","濰":"潍","煙":"烟","臺":"台","臨":"临","棗":"枣","營":"营","澤":"泽","萊":"莱",
+    "蕪":"芜","烏":"乌","瀋":"沈","長":"长","遼":"辽","錦":"锦","鐵":"铁","嶺":"岭","蘆":"芦","島":"岛",
+    "撫":"抚","順":"顺","盤":"盘","濱":"滨","雞":"鸡","鶴":"鹤","崗":"岗","雙":"双","鴨":"鸭","興":"兴",
+    "鄲":"郸","張":"张","滄":"沧","陽":"阳","晉":"晋","運":"运","頭":"头","倫":"伦","貝":"贝","彥":"彦",
+    "錫":"锡","連":"连","雲":"云","鹽":"盐","揚":"扬","遷":"迁","紹":"绍","麗":"丽","馬":"马","銅":"铜",
+    "慶":"庆","廈":"厦","巖":"岩","鷹":"鹰","贛":"赣","饒":"饶","開":"开","頂":"顶","峽":"峡","駐":"驻",
+    "漢":"汉","岡":"冈","鹹":"咸","隨":"随","嶽":"岳","懷":"怀","婁":"娄","關":"关","遠":"远","欽":"钦",
+    "貴":"贵","賀":"贺","來":"来","賓":"宾","貢":"贡","瀘":"泸","綿":"绵","內":"内","樂":"乐","達":"达",
+    "資":"资","壩":"坝","涼":"凉","義":"义","畢":"毕","節":"节","紅":"红","納":"纳","薩":"萨","則":"则",
+    "裡":"里","寶":"宝","銀":"银","隴":"陇","黃":"黄","樹":"树","吳":"吴","衛":"卫","瑪":"玛","爾":"尔"};
+  function toSimp(str){
+    return String(str||"").split("").map(function(ch){
+      return TRAD_MAP[ch]||ch;}).join("");
+  }
+  /* 拼显示名：市 · 县/区（精确到县）；县区与市同名或缺失时只显示市 */
+  function joinPlace(city,district,withDistrict){
+    city=toSimp(String(city||"").trim());
+    district=toSimp(String(district||"").trim());
+    if(!city)return district;
+    if(!withDistrict||!district||district===city)return city;
+    return city+" · "+district;
+  }
+  /* 源1 BigDataCloud 免 key。旧域名 api.bigdatacloud.net 现在 307 跳
+     api-bdc.io，多一跳易超时，直接用新域名。city=地级市，
+     locality=县/区（常繁体）。 */
+  function reverseBdc(lat,lon,withDistrict){
+    var url="https://api-bdc.io/data/reverse-geocode-client"
       +"?latitude="+lat+"&longitude="+lon+"&localityLanguage=zh";
-    return fetchJsonTimeout(url,4000).then(function(d){
-      var city=cleanCity(d&&d.city),
-          loc=String((d&&d.locality)||"").trim()
-            .replace(/區/g,"区").replace(/東/g,"东").replace(/廣/g,"广");
-      if(!city)return loc;
-      if(withDistrict&&loc&&loc!==city&&loc!==city+"市")return city+"市"+loc;
-      return city;
-    }).catch(function(){return "";});
+    return fetchJsonTimeout(url,6000).then(function(d){
+      var name=joinPlace(d&&d.city,d&&d.locality,withDistrict);
+      if(!name)throw new Error("bdc empty");
+      return name;
+    });
+  }
+  /* 源2 OpenStreetMap Nominatim 免 key、CORS 放行，浏览器自动带
+     Referer 标识本站（其使用政策要求可识别来源、≤1 次/秒，
+     个人站定位时偶发调用符合）。address.city 实际是县/区，
+     地级市在 display_name 里，需解析。 */
+  function parseNominatim(d,withDistrict){
+    var addr=(d&&d.address)||{};
+    var parts=String((d&&d.display_name)||"").split(/[,，]/)
+      .map(function(x){return x.trim();})
+      .filter(function(x){return x&&!/^\d+$/.test(x);});
+    var pref="",dist="";
+    for(var i=parts.length-1;i>=0;i--){
+      if(/(市|自治州|地区|盟)$/.test(parts[i])){pref=parts[i];break;}
+    }
+    if(pref){
+      var pi=parts.indexOf(pref);
+      if(pi>0&&/(区|县|市|旗)$/.test(parts[pi-1])
+        &&parts[pi-1]!==pref)dist=parts[pi-1];
+      return joinPlace(pref,dist,withDistrict);
+    }
+    dist=addr.county||addr.district||addr.city||addr.town||addr.village||"";
+    return joinPlace(addr.state||dist,dist===addr.state?"":dist,withDistrict);
+  }
+  function reverseNominatim(lat,lon,withDistrict){
+    var url="https://nominatim.openstreetmap.org/reverse?format=jsonv2"
+      +"&lat="+lat+"&lon="+lon+"&accept-language=zh-CN&zoom=10";
+    return fetchJsonTimeout(url,6000).then(function(d){
+      var name=parseNominatim(d,withDistrict);
+      if(!name)throw new Error("nominatim empty");
+      return name;
+    });
+  }
+  /* 逆地理中文地名：双源并行竞速，先拿到有效地名的赢；
+     单源在国内可能超时/被拦（此前只用 BigDataCloud 旧域名，
+     失败就显示「当地」），双源显著降低无名概率。全失败返回空，
+     由调用方用 IP 城市名或坐标兜底，绝不显示「当地」。 */
+  function reverseName(lat,lon,withDistrict){
+    var sources=[reverseBdc(lat,lon,withDistrict),
+                 reverseNominatim(lat,lon,withDistrict)];
+    return new Promise(function(resolve){
+      var left=sources.length,done=false;
+      sources.forEach(function(p){
+        p.then(function(name){
+          if(!done&&name){done=true;resolve(name);}
+        }).catch(function(){
+          if(--left===0&&!done)resolve("");
+        });
+      });
+    });
   }
   function buildLife(data,airData,city){
     var cur=data.current||{},daily=data.daily||{},hourly=data.hourly||{};
@@ -975,13 +1050,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       opts.fixedCity?Promise.resolve(""):reverseName(lat,lon,opts.district)
     ]).then(function(res){
       if(seq!==lifeSeq)return;
-      var city=opts.fixedCity||res[2]||opts.fallbackCity||"当地";
+      var city=opts.fixedCity||res[2]||opts.fallbackCity
+        ||(Math.abs(lat).toFixed(2)+"°"+(lat>=0?"N":"S")+", "
+          +Math.abs(lon).toFixed(2)+"°"+(lon>=0?"E":"W")+" 附近");
       var life=buildLife(res[0],res[1],city);
       var fetchedAt=Date.now();
       var label=city+" · "+opts.sourceText;
       renderLife(life,{label:label,
         stamp:"天气更新于 "+fmtEpochTz(fetchedAt,life.timezone)
-          +" · "+city+"当地时间",
+          +" · 当地时间",
         note:
         "当地天气与空气质量来自 Open-Meteo（"+opts.sourceText+"），"
         +"生活指数由天气数据推导，仅供参考。"});
@@ -1134,7 +1211,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
           :"根据你的网络位置 · 不准可手动选择");
       renderLife(cached.life,{label:cLabel,
         stamp:"天气更新于 "+fmtEpochTz(cached.fetched_at,cached.timezone)
-          +" · "+cached.city+"当地时间（缓存）",
+          +" · 当地时间（缓存）",
         note:"当地天气与空气质量来自 Open-Meteo（缓存，30 分钟内有效），"
           +"生活指数由天气数据推导，仅供参考。"});
       lifeStatus(cLabel);
@@ -1166,7 +1243,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;colo
         var mLabel=manual.name+" · 手动选择";
         renderLife(mc.life,{label:mLabel,
           stamp:"天气更新于 "+fmtEpochTz(mc.fetched_at,mc.timezone)
-            +" · "+manual.name+"当地时间（缓存）",
+            +" · 当地时间（缓存）",
           note:"当地天气与空气质量来自 Open-Meteo（缓存，30 分钟内有效），"
             +"生活指数由天气数据推导，仅供参考。"});
         lifeStatus(mLabel);

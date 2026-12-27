@@ -1215,6 +1215,40 @@ SOURCE_NAMES = {"toutiao": "今日头条", "douyin": "抖音", "baidu": "百度"
 FAIL_ALERT_THRESHOLD = 3  # 任一源连续失败达此次数 -> 健康度 fail（红叉+邮件）
 
 
+# 公开 data.json 的 last_error 只存错误码类别（v3.10 脱敏）：
+# 完整错误原文可能含接口地址/异常文本，只进 Actions 日志，不上 CDN。
+_ERROR_CODE_RE = re.compile(r"^E_[A-Z0-9_]+$")
+
+
+def error_code(error):
+    """把任意错误原文映射为公开错误码；已是错误码的原样保留（旧值兼容），
+    空值返回空串。映射只看类别关键词，不回显原文任何片段。"""
+    text = str(error or "").strip()
+    if not text:
+        return ""
+    if _ERROR_CODE_RE.match(text):
+        return text
+    low = text.lower()
+    if "主源失败已切备源" in text or "primary" in low and "fallback" in low:
+        return "E_PRIMARY_FALLBACK"
+    m = re.search(r"http\s*(\d{3})", low)
+    if m:
+        code = int(m.group(1))
+        if code in (403, 429):
+            return f"E_HTTP_{code}"
+        if code >= 500:
+            return "E_HTTP_5XX"
+        return f"E_HTTP_{code}"
+    if "timeout" in low or "timed out" in low or "超时" in text:
+        return "E_TIMEOUT"
+    if "不是 json" in text or "jsondecode" in low or "结构变更" in text or "解析" in text:
+        return "E_PARSE"
+    if any(k in low for k in ("urlerror", "connection", "network", "dns",
+                              "name or service", "ssl", "eof")) or "连接" in text:
+        return "E_NETWORK"
+    return "E_UNKNOWN"
+
+
 def init_source_status(old):
     """从旧 data.json 读入跨运行状态；旧文件无 source_status 时
     兼容初始化（last_success 用各板块已有时间推断，失败计数 0）。"""
@@ -1237,7 +1271,7 @@ def init_source_status(old):
                 "state": "stale" if prev.get("state") == "stale" else "ok",
                 "last_success_at": prev.get("last_success_at") or "",
                 "consecutive_failures": safe_int(prev.get("consecutive_failures")),
-                "last_error": str(prev.get("last_error") or "")[:200],
+                "last_error": error_code(prev.get("last_error")),
                 "source": str(prev.get("source") or ""),
                 "primary_failures": safe_int(prev.get("primary_failures")),
             }
@@ -1266,10 +1300,11 @@ def apply_source_results(status, results, now):
         primary_error = result[3] if len(result) > 3 else ""
         entry = status[sid]
         if ok and source == "fallback":
+            warn(f"{sid} 主源失败已切备源（完整错误仅日志）：{primary_error}")
             entry.update(state="ok", last_success_at=stamp,
                          consecutive_failures=0, source="fallback",
                          primary_failures=entry.get("primary_failures", 0) + 1,
-                         last_error=("主源失败已切备源：" + str(primary_error))[:200])
+                         last_error="E_PRIMARY_FALLBACK")
         elif ok:
             entry.update(state="ok", last_success_at=stamp,
                          consecutive_failures=0, last_error="",
@@ -1277,9 +1312,10 @@ def apply_source_results(status, results, now):
                          primary_failures=0 if source == "primary"
                          else entry.get("primary_failures", 0))
         else:
+            warn(f"{sid} 本轮失败（完整错误仅日志）：{error or '未知错误'}")
             entry.update(state="stale",
                          consecutive_failures=entry["consecutive_failures"] + 1,
-                         last_error=str(error or "未知错误")[:200])
+                         last_error=error_code(error or "未知错误"))
             if source == "" and primary_error:
                 entry["primary_failures"] = entry.get("primary_failures", 0) + 1
     return status

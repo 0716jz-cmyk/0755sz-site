@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""每小时更新 0755sz 个人网站的 data.json（v3.8 防断更+备源版，仅 Python 标准库）。
+"""每小时更新 0755sz 个人网站的 data.json（v3.9 配置驱动版，仅 Python 标准库）。
+
+v3.9（借 site_kit 爬虫流水线的四件套，适配轻量站）：
+- 源配置化：热榜主/备源的 URL、条目路径、字段路径、线报过滤词、
+  城市坐标都在 scripts/sources.json，源改版先改配置不用改代码；
+  配置缺失/写坏自动回退代码内置默认，绝不因配置断更。
+- 探针：scripts/probe.py 给 URL 或源名，列候选数组路径/正文容器，
+  写新源配置前先探结构（尊重 robots，单次请求）。
+- 清洗升级：标题/摘要去脚本块、零宽字符、导语图注、跟踪参数，
+  摘要在句号处截断。
+- 增量与去重：热榜按内容哈希判变，没变不推进时间戳不产生提交；
+  线报按标题指纹+规范化链接去重，自动条目保留首次抓取时间。
 
 防断更原则（v3.7）：
 - 永不空覆盖：每个数据源（头条/抖音/百度/天气/空气/油价/线报）
@@ -32,6 +43,7 @@
 - 只在内容实质变化时写文件（忽略 updated_at），避免无意义提交。
 """
 import copy
+import hashlib
 import html
 import json
 import os
@@ -155,10 +167,219 @@ def http_json(url, referer=None, timeout=TIMEOUT):
                           f"前200字：{snippet}") from exc
 
 
-# ---- 今日生活（天气）配置：换城市改这三处 ----
-CITY_NAME = "深圳"
-LATITUDE = 22.54
-LONGITUDE = 114.06
+
+# ---- 源配置（v3.9 配置驱动）：scripts/sources.json ----
+# 默认值与 sources.json 同款，配置文件缺失/写坏时回退到这里，
+# 保证「改配置」永远不会把站改断更。合并规则：按顶层板块浅合并，
+# 板块内以配置文件为准（整板块替换），避免半新半旧拼出怪结构。
+SOURCES_FILE = ROOT / "scripts" / "sources.json"
+# 内置默认与 sources.json 同款（生成时同步，改源请改 sources.json）
+DEFAULT_CONFIG = {'hot': {'max_items': 20,
+         'min_items': 5,
+         'platforms': [{'fallbacks': [{'fields': {'hot': ['hot_value',
+                                                          'extra.info.0',
+                                                          'hot'],
+                                                  'label': [],
+                                                  'summary': [],
+                                                  'title': ['title'],
+                                                  'url': ['url']},
+                                       'name': 'uapis',
+                                       'rows': ['list', 'data'],
+                                       'url': 'https://uapis.cn/api/v1/misc/hotboard?type=toutiao'}],
+                        'id': 'toutiao',
+                        'link_rule': 'strip_query_or_search',
+                        'name': '今日头条热榜',
+                        'primary': {'fields': {'hot': ['HotValue', 'hot_value', 'hot'],
+                                               'label': ['Label', 'label'],
+                                               'summary': [],
+                                               'title': ['Title', 'title'],
+                                               'url': ['Url', 'url']},
+                                    'name': 'primary',
+                                    'referer': 'https://www.toutiao.com/',
+                                    'rows': ['data'],
+                                    'url': 'https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc'},
+                        'search_url': 'https://www.toutiao.com/search/?keyword={q}'},
+                       {'fallbacks': [{'fields': {'hot': ['hot_value',
+                                                          'extra.info.0',
+                                                          'hot'],
+                                                  'label': [],
+                                                  'summary': [],
+                                                  'title': ['title'],
+                                                  'url': []},
+                                       'name': 'uapis',
+                                       'rows': ['list', 'data'],
+                                       'url': 'https://uapis.cn/api/v1/misc/hotboard?type=douyin'},
+                                      {'fields': {'hot': ['hot_value', 'hot'],
+                                                  'label': [],
+                                                  'summary': [],
+                                                  'title': ['word', 'title'],
+                                                  'url': []},
+                                       'name': 'xxapi',
+                                       'rows': ['data'],
+                                       'url': 'https://v2.xxapi.cn/api/douyinhot'}],
+                        'id': 'douyin',
+                        'link_rule': 'search_only',
+                        'name': '抖音热点榜',
+                        'primary': {'fields': {'hot': ['hot_value', 'hot'],
+                                               'label': [],
+                                               'summary': [],
+                                               'title': ['word', 'title'],
+                                               'url': []},
+                                    'name': 'primary',
+                                    'referer': 'https://www.douyin.com/',
+                                    'rows': ['data.word_list',
+                                             'data.list',
+                                             'word_list'],
+                                    'url': 'https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1'},
+                        'search_url': 'https://www.douyin.com/search/{q}'},
+                       {'fallbacks': [{'fields': {'hot': ['hot_value',
+                                                          'extra.info.0',
+                                                          'hot'],
+                                                  'label': [],
+                                                  'summary': ['extra.info.1',
+                                                              'desc',
+                                                              'summary'],
+                                                  'title': ['title'],
+                                                  'url': ['url']},
+                                       'name': 'uapis',
+                                       'rows': ['list', 'data'],
+                                       'url': 'https://uapis.cn/api/v1/misc/hotboard?type=baidu'},
+                                      {'fields': {'hot': ['hot_value', 'hot'],
+                                                  'label': [],
+                                                  'summary': ['desc', 'summary'],
+                                                  'title': ['word', 'title'],
+                                                  'url': ['url']},
+                                       'name': 'xxapi',
+                                       'rows': ['data'],
+                                       'url': 'https://v2.xxapi.cn/api/baiduhot'}],
+                        'id': 'baidu',
+                        'link_rule': 'raw_or_search',
+                        'name': '百度热搜榜',
+                        'primary': {'fields': {'hot': ['hotScore', 'hot_score', 'hot'],
+                                               'label': [],
+                                               'summary': ['desc', 'summary'],
+                                               'title': ['word', 'query', 'title'],
+                                               'url': ['rawUrl', 'url']},
+                                    'name': 'primary',
+                                    'referer': 'https://top.baidu.com/board?tab=realtime',
+                                    'rows': ['data.cards[component=rankList].content',
+                                             'data.cards.0.content'],
+                                    'url': 'https://top.baidu.com/api/board?platform=pc&tab=realtime'},
+                        'search_url': 'https://www.baidu.com/s?wd={q}'}]},
+ 'life': {'city': '深圳', 'latitude': 22.54, 'longitude': 114.06},
+ 'oil': {'urls': ['https://www.qiyoujiage.com/', 'http://www.qiyoujiage.com/']},
+ 'xianbao': {'blacklist': ['刷单',
+                           '套现',
+                           '博彩',
+                           '菠菜',
+                           '贷款',
+                           '办卡',
+                           '信用卡办理',
+                           '灰产',
+                           '代充',
+                           '赌',
+                           '兼职',
+                           '代理',
+                           '加盟',
+                           '炒股',
+                           '期货',
+                           '虚拟币',
+                           'usdt',
+                           '挖矿',
+                           '破解',
+                           '外挂',
+                           '卖号',
+                           '股票开户',
+                           '广告',
+                           'bug水'],
+             'disallow_segments': ['/smzdm/',
+                                   '/link',
+                                   '/zb_system/',
+                                   '/search',
+                                   '/category-smzdm/'],
+             'haodan_strong': ['立减金',
+                               '云闪付',
+                               '消费券',
+                               '补贴',
+                               '话费',
+                               '加油',
+                               '油卡',
+                               '银行',
+                               '工行',
+                               '建行',
+                               '农行',
+                               '中行',
+                               '招行',
+                               '交行',
+                               '邮储'],
+             'keep_hours': 72,
+             'max_items': 8,
+             'min_sitemap_rows': 50,
+             'sitemap_url': 'https://new.xianbao.fun/sitemap-news.xml',
+             'whitelist': ['立减金',
+                           '立减',
+                           '优惠券',
+                           '领券',
+                           '红包',
+                           '补贴',
+                           '消费券',
+                           '满减',
+                           '返现',
+                           '支付有礼',
+                           '云闪付',
+                           '加油',
+                           '油卡',
+                           '话费',
+                           '流量',
+                           '外卖',
+                           '打车',
+                           '免费领',
+                           '抽奖',
+                           '签到',
+                           '充值',
+                           '停车',
+                           '代金券',
+                           '银行',
+                           '工行',
+                           '建行',
+                           '农行',
+                           '中行',
+                           '招行',
+                           '交行',
+                           '邮储',
+                           '广电卡',
+                           '电信',
+                           '移动',
+                           '联通']}}
+
+
+def load_config():
+    cfg = copy.deepcopy(DEFAULT_CONFIG)
+    try:
+        raw = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        warn(f"sources.json 读取失败（{exc}），使用代码内置默认配置")
+        return cfg, False
+    if not isinstance(raw, dict):
+        warn("sources.json 顶层不是对象，使用代码内置默认配置")
+        return cfg, False
+    for section in ("life", "hot", "xianbao", "oil"):
+        if isinstance(raw.get(section), dict) and raw[section]:
+            cfg[section] = raw[section]
+    # 热榜平台列表是配置的核心，空/坏就整段回退（由下方内置平台表兜底）
+    plats = (cfg.get("hot") or {}).get("platforms")
+    if not isinstance(plats, list) or not plats:
+        cfg["hot"] = copy.deepcopy(DEFAULT_CONFIG["hot"])
+        return cfg, False
+    return cfg, True
+
+
+CFG, CFG_FROM_FILE = load_config()
+
+# ---- 今日生活（天气）配置：改 scripts/sources.json 的 life 板块 ----
+CITY_NAME = str((CFG.get("life") or {}).get("city") or "深圳")
+LATITUDE = float((CFG.get("life") or {}).get("latitude") or 22.54)
+LONGITUDE = float((CFG.get("life") or {}).get("longitude") or 114.06)
 
 WEATHER_CODES = {
     0: "晴", 1: "晴间多云", 2: "多云", 3: "阴", 45: "雾", 48: "雾凇",
@@ -376,18 +597,106 @@ def safe_url(url, fallback):
     """只放行 http/https 链接，其余（javascript: 等）用兜底搜索链接。"""
     url = str(url or "").strip()
     if url.startswith(("https://", "http://")):
-        return url
+        return canonical_url(url)
     return fallback
 
 
-def clean_summary(raw):
-    text = re.sub(r"<[^>]+>", " ", raw or "")
-    text = html.unescape(text)
-    text = re.sub(r"\s+", " ", text).strip()
-    text = re.sub(r"(查看全文|阅读全文|点击查看)\s*$", "", text).strip()
-    if len(text) > 140:
-        text = text[:140].rstrip() + "…"
+# 跟踪参数：分享/统计用的尾巴，去掉不影响打开，还能让去重更准。
+# 只删已知跟踪键，不动签名类参数（sign/token 等一律保留）。
+TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term",
+                   "utm_content", "spm", "from", "referer", "ref",
+                   "share_token", "share_source", "timestamp"}
+
+
+def canonical_url(url):
+    """规范化链接：去跟踪参数、去 fragment、host 小写。解析失败原样返回。"""
+    try:
+        parts = urllib.parse.urlsplit(str(url or "").strip())
+        if parts.scheme not in ("http", "https") or not parts.netloc:
+            return str(url or "").strip()
+        query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query)
+                 if k.lower() not in TRACKING_PARAMS]
+        return urllib.parse.urlunsplit(
+            (parts.scheme, parts.netloc.lower(), parts.path,
+             urllib.parse.urlencode(query), ""))
+    except ValueError:
+        return str(url or "").strip()
+
+
+_ZERO_WIDTH = re.compile("[\u200b-\u200f\ufeff\u00ad]")
+_JUNK_PHRASES = re.compile(
+    r"(查看全文|阅读全文|点击查看|展开全文|收起全文|责任编辑[:：]?\S*|"
+    r"封面图[:：]?|图片来源[:：]?\S*|（\s*via\s*）|\(\s*via\s*\))",
+    re.I)
+
+
+def clean_text(raw, limit=0):
+    """清洗升级（借 site_kit clean_content 的思路，纯文本版）：
+    去脚本/样式块与注释、标签转空格、实体双重解码、零宽字符、
+    导语图注类套话、多余空白；limit>0 时在句号/分号处截断。"""
+    text = str(raw or "")
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = re.sub(r"<(script|style|noscript|iframe)\b[^>]*>.*?</\1>",
+                  " ", text, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(html.unescape(text))
+    text = _ZERO_WIDTH.sub("", text)
+    text = _JUNK_PHRASES.sub(" ", text)
+    text = re.sub(r"[ \t\u3000\xa0]+", " ", text)
+    text = re.sub(r"\s*([，。；：！？、])\s*", r"\1", text)
+    text = re.sub(r"([，。；：！？])\1+", r"\1", text).strip(" \t\r\n|·-—")
+    if limit and len(text) > limit:
+        cut = text[:limit]
+        # 在最后一个句读处断句，避免半句话；断点太靠前就硬截
+        m = list(re.finditer(r"[。；！？]", cut))
+        if m and m[-1].start() >= limit * 0.55:
+            text = cut[:m[-1].start() + 1]
+        else:
+            text = cut.rstrip("，。；：、 ") + "…"
     return text
+
+
+def clean_title(raw, limit=120):
+    """标题清洗：同 clean_text，但不砍标点结构，只去套话与空白。"""
+    text = clean_text(raw)
+    text = re.sub(r"^(【[^】]{1,12}】)\s*", r"\1", text)
+    return text[:limit].strip()
+
+
+def clean_summary(raw):
+    return clean_text(raw, limit=140)
+
+
+def title_fingerprint(title):
+    """去重指纹：只留中英文数字，大小写/标点/空白差异不算两条。"""
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "",
+                  str(title or "").lower())
+
+
+def dedupe_items(items, key_title="title", key_url="url", use_url=True):
+    """按标题指纹（及可选规范化链接）去重，保留先出现的一条。
+    手动线报多条共用同一个专题页链接，只按标题指纹去重，
+    use_url=False，避免把不同活动误杀。返回 (kept, dropped)。"""
+    seen_t, seen_u, kept, dropped = set(), set(), [], 0
+    for it in items or []:
+        fp = title_fingerprint(it.get(key_title))
+        url = canonical_url(it.get(key_url) or "")
+        if (fp and fp in seen_t) or (use_url and url and url in seen_u):
+            dropped += 1
+            continue
+        if fp:
+            seen_t.add(fp)
+        if url:
+            seen_u.add(url)
+        kept.append(it)
+    return kept, dropped
+
+
+def items_content_hash(items):
+    """热榜内容哈希：标题+链接序列的指纹，判变用（增量借鉴）。"""
+    raw = "\n".join(f"{it.get('title', '')}\t{it.get('url', '')}"
+                    for it in items or [])
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def hot_label(hot):
@@ -400,102 +709,120 @@ def hot_label(hot):
     return f"{v}热度" if v else ""
 
 
-def fetch_toutiao():
-    data = http_json("https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc",
-                     "https://www.toutiao.com/", timeout=15)
-    rows = data.get("data") if isinstance(data, dict) else None
+# ---- 热榜：配置驱动抓取（v3.9）----
+# 平台/主备源/字段路径全在 scripts/sources.json 的 hot.platforms，
+# 这里只剩通用引擎：按候选路径依次取条目数组与字段（site_kit
+# 选择器数组的 JSON 版），源改版改配置即可，先用 probe.py 探结构。
+# 主源失败立即切备源、同样过校验门、主源恢复自动切回的策略不变。
+HOT_MIN_ITEMS = int((CFG.get("hot") or {}).get("min_items") or 5)
+HOT_MAX_ITEMS = int((CFG.get("hot") or {}).get("max_items") or 20)
+
+
+def pick_path(obj, path):
+    """按点路径取值：data.word_list / extra.info.0（数字段取下标）/
+    data.cards[component=rankList].content（在数组里按字段值找元素）。
+    任一步对不上返回 None，不抛异常，交给候选路径兜底。"""
+    cur = obj
+    for seg in str(path or "").split("."):
+        if not seg:
+            continue
+        m = re.match(r"^([^\[]+)\[([^=\]]+)=([^\]]*)\]$", seg)
+        if m:
+            key, fkey, fval = m.groups()
+            cur = cur.get(key) if isinstance(cur, dict) else None
+            if not isinstance(cur, list):
+                return None
+            cur = next((x for x in cur
+                        if isinstance(x, dict)
+                        and str(x.get(fkey)) == fval), None)
+            if cur is None:
+                return None
+            continue
+        if seg.isdigit():
+            idx = int(seg)
+            cur = cur[idx] if isinstance(cur, list) and idx < len(cur) else None
+        elif isinstance(cur, dict):
+            cur = cur.get(seg)
+        else:
+            return None
+        if cur is None:
+            return None
+    return cur
+
+
+def pick_first(obj, paths):
+    """候选路径依次尝试，第一个非空命中胜出。"""
+    for path in paths or []:
+        got = pick_path(obj, path)
+        if got not in (None, "", []):
+            return got
+    return None
+
+
+def _parse_hot_value(raw):
+    """热度容错：数字、'790万'、'热度: 123' 都能解析。"""
+    if _is_num(raw):
+        return safe_int(raw)
+    m = re.search(r"([\d.]+)\s*(万)?", str(raw or ""))
+    if not m:
+        return 0
+    return int(float(m.group(1)) * (10000 if m.group(2) else 1))
+
+
+def fetch_hot_source(platform, source_cfg):
+    """按配置抓一个热榜源（主源或备源），返回标准化 items。"""
+    data = http_json(source_cfg["url"], source_cfg.get("referer"),
+                     timeout=15)
+    # xxapi 类接口用 code 字段报状态，非 200 视为失败切下一源
+    if isinstance(data, dict) and "code" in data \
+            and str(data.get("code")) not in ("200", "0"):
+        raise SourceError(
+            f"{platform['id']}/{source_cfg.get('name')} 返回 code="
+            f"{data.get('code')} msg={str(data.get('msg') or '')[:80]}")
+    rows = pick_first(data, source_cfg.get("rows"))
     if not isinstance(rows, list):
-        raise SourceError(f"头条响应结构变更：{describe_payload(data)}")
+        raise SourceError(
+            f"{platform['name']}（{source_cfg.get('name')}）条目路径未命中"
+            f" {source_cfg.get('rows')}，响应结构：{describe_payload(data)}；"
+            f"可用 probe.py --source {platform['id']} 探新结构")
+    fields = source_cfg.get("fields") or {}
+    search_url = platform.get("search_url") or ""
     items = []
-    for x in rows[:20]:
+    for x in rows:
         if not isinstance(x, dict):
             continue
-        title = (x.get("Title") or "").strip()
+        title = clean_title(pick_first(x, fields.get("title")))
         if not title:
             continue
-        url = safe_url((x.get("Url") or "").split("?")[0],
-                       "https://www.toutiao.com/search/?keyword="
-                       + urllib.parse.quote(title))
-        items.append({"rank": len(items) + 1, "title": title[:120], "url": url,
-                      "hot": safe_int(x.get("HotValue")),
-                      "hot_label": hot_label(x.get("HotValue")), "label": x.get("Label") or ""})
+        fallback = search_url.replace("{q}", urllib.parse.quote(title)) \
+            if search_url else ""
+        rule = platform.get("link_rule") or "raw_or_search"
+        if rule == "search_only":
+            # 抖音：存搜索页链接，手机端免登录可开（用户实测），
+            # 桌面端前端改写为头条搜索。标题/热度不变。
+            url = fallback
+        elif rule == "strip_query_or_search":
+            raw_url = str(pick_first(x, fields.get("url")) or "").split("?")[0]
+            url = safe_url(raw_url, fallback)
+        else:
+            url = safe_url(pick_first(x, fields.get("url")), fallback)
+        hot = _parse_hot_value(pick_first(x, fields.get("hot")))
+        item = {"rank": len(items) + 1, "title": title, "url": url,
+                "hot": hot, "hot_label": hot_label(hot),
+                "label": clean_text(pick_first(x, fields.get("label")),
+                                    limit=12)}
+        summary = clean_summary(pick_first(x, fields.get("summary")))
+        if summary:
+            item["summary"] = summary
+        items.append(item)
+    items, dropped = dedupe_items(items)
+    if dropped:
+        log(f"热榜「{platform['name']}」去重 {dropped} 条"
+            f"（标题指纹/链接重复）")
+    items = items[:HOT_MAX_ITEMS]
+    for i, it in enumerate(items, 1):
+        it["rank"] = i
     return items
-
-
-def fetch_douyin():
-    data = http_json("https://www.douyin.com/aweme/v1/web/hot/search/list/"
-                     "?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1",
-                     "https://www.douyin.com/", timeout=15)
-    rows = ((data.get("data") or {}).get("word_list")
-            if isinstance(data, dict) else None)
-    if not isinstance(rows, list):
-        inner = data.get("data") if isinstance(data, dict) else data
-        raise SourceError(f"抖音响应结构变更：顶层 {describe_payload(data)}，"
-                          f"data {describe_payload(inner)}")
-    items = []
-    for x in rows[:20]:
-        if not isinstance(x, dict):
-            continue
-        title = (x.get("word") or "").strip()
-        if not title:
-            continue
-        # 存原始出处链接：抖音搜索页。手机端免登录可直接打开（用户实测），
-        # 只有桌面端有登录墙；前端渲染时按设备分流——移动端保持此链接，
-        # 桌面端改写为头条搜索免登录查看。标题/热度不变。
-        items.append({"rank": len(items) + 1, "title": title[:120],
-                      "url": "https://www.douyin.com/search/"
-                             + urllib.parse.quote(title),
-                      "hot": safe_int(x.get("hot_value")),
-                      "hot_label": hot_label(x.get("hot_value")), "label": ""})
-    return items
-
-
-def fetch_baidu():
-    data = http_json("https://top.baidu.com/api/board?platform=pc&tab=realtime",
-                     "https://top.baidu.com/board?tab=realtime", timeout=15)
-    cards = ((data.get("data") or {}).get("cards")
-             if isinstance(data, dict) else None)
-    if not isinstance(cards, list):
-        inner = data.get("data") if isinstance(data, dict) else data
-        raise SourceError(f"百度响应结构变更：顶层 {describe_payload(data)}，"
-                          f"data {describe_payload(inner)}")
-    items = []
-    found_rank = False
-    for card in cards:
-        if not isinstance(card, dict) or card.get("component") != "rankList":
-            continue
-        found_rank = True
-        content = card.get("content")
-        if not isinstance(content, list):
-            raise SourceError(f"百度 rankList.content 结构变更："
-                              f"{describe_payload(content)}")
-        for x in content[:20]:
-            if not isinstance(x, dict):
-                continue
-            title = (x.get("word") or x.get("query") or "").strip()
-            if not title:
-                continue
-            items.append({"rank": len(items) + 1, "title": title[:120],
-                          "url": safe_url(x.get("rawUrl") or x.get("url"),
-                                          "https://www.baidu.com/s?wd="
-                                          + urllib.parse.quote(title)),
-                          "hot": safe_int(x.get("hotScore")),
-                          "hot_label": hot_label(x.get("hotScore")), "label": "",
-                          "summary": clean_summary(x.get("desc") or "")})
-        break
-    if not found_rank:
-        comps = [c.get("component") for c in cards if isinstance(c, dict)][:8]
-        raise SourceError(f"百度响应无 rankList 卡片（结构变更），"
-                          f"cards component={comps}")
-    return items
-
-
-HOT_PLATFORMS = [("toutiao", "今日头条热榜", fetch_toutiao),
-                 ("douyin", "抖音热点榜", fetch_douyin),
-                 ("baidu", "百度热搜榜", fetch_baidu)]
-
-
-HOT_MIN_ITEMS = 5  # 校验门槛：正常 20 条，低于 5 条视为半截/风控页
 
 
 def validate_hot_items(name, items):
@@ -513,131 +840,41 @@ def validate_hot_items(name, items):
         log(f"热榜「{name}」只有 {len(items)} 条（正常 20），已过门槛但偏少，留意风控")
 
 
-# ---- 热榜第二组公开源（备源/镜像兜底，2026-12-26 实测）----
-# 主源被风控/结构变更时切换，聚合源本身也是抓官方榜，定位是
-# 镜像兜底、不是绕过。实测结论（本机境外出口）：
-# - uapis.cn /api/v1/misc/hotboard?type=toutiao|douyin|baidu：
-#   免 key，三平台均 200、20 条、约 0.5~1.3s，标题/链接齐全，
-#   热度在 extra.info「热度: N」里。选为第一备源。
-# - xxapi.cn /api/douyinhot、/api/baiduhot：免 key 200
-#   （抖音 49 条、百度 51 条）；头条端点需 Bearer key，不用。
-#   选为抖音/百度第二备源。
-# - 60s.viki.moe 公共实例：官方声明极严格限流、仅供调试，
-#   实测 /v3/* 对本机出口 403（Cloudflare 挑战），不用。
-# - DailyHotApi 公共实例（api-hot.imsyy.top 等）：断连/403；
-#   vvhan/tenapi/pearktrue：断连或 502。均不用。
-def _parse_hot_value(raw):
-    """热度容错：数字、'790万'、'热度: 123' 都能解析。"""
-    if _is_num(raw):
-        return safe_int(raw)
-    m = re.search(r"([\d.]+)\s*(万)?", str(raw or ""))
-    if not m:
-        return 0
-    v = float(m.group(1)) * (10000 if m.group(2) else 1)
-    return int(v)
-
-
-def fetch_hot_uapis(pid):
-    data = http_json(f"https://uapis.cn/api/v1/misc/hotboard?type={pid}",
-                     timeout=15)
-    rows = data.get("list") if isinstance(data, dict) else None
-    if not isinstance(rows, list):
-        raise SourceError(f"uapis {pid} 响应结构变更：{describe_payload(data)}")
-    items = []
-    for x in rows[:20]:
-        if not isinstance(x, dict):
-            continue
-        title = str(x.get("title") or "").strip()
-        if not title:
-            continue
-        extra = x.get("extra") if isinstance(x.get("extra"), dict) else {}
-        info = extra.get("info") if isinstance(extra.get("info"), list) else []
-        hot = _parse_hot_value(x.get("hot_value")) or \
-            _parse_hot_value(info[0] if info else "")
-        if pid == "douyin":
-            url = "https://www.douyin.com/search/" + urllib.parse.quote(title)
-        elif pid == "baidu":
-            url = safe_url(x.get("url"), "https://www.baidu.com/s?wd="
-                           + urllib.parse.quote(title))
-        else:
-            url = safe_url(str(x.get("url") or "").split("?")[0],
-                           "https://www.toutiao.com/search/?keyword="
-                           + urllib.parse.quote(title))
-        item = {"rank": len(items) + 1, "title": title[:120], "url": url,
-                "hot": hot, "hot_label": hot_label(hot), "label": ""}
-        if pid == "baidu" and len(info) > 1:
-            item["summary"] = clean_summary(str(info[1]))
-        items.append(item)
-    return items
-
-
-def fetch_hot_xxapi(pid):
-    data = http_json(f"https://v2.xxapi.cn/api/{pid}hot", timeout=15)
-    if not isinstance(data, dict) or data.get("code") != 200:
-        raise SourceError(f"xxapi {pid} 返回 code="
-                          f"{data.get('code') if isinstance(data, dict) else '?'}"
-                          f" msg={str(data.get('msg') if isinstance(data, dict) else '')[:80]}")
-    rows = data.get("data")
-    if not isinstance(rows, list):
-        raise SourceError(f"xxapi {pid} 响应结构变更：{describe_payload(data)}")
-    items = []
-    for x in rows[:20]:
-        if not isinstance(x, dict):
-            continue
-        title = str(x.get("word") or x.get("title") or "").strip()
-        if not title:
-            continue
-        hot = _parse_hot_value(x.get("hot_value") or x.get("hot"))
-        if pid == "douyin":
-            url = "https://www.douyin.com/search/" + urllib.parse.quote(title)
-        else:
-            url = safe_url(x.get("url"), "https://www.baidu.com/s?wd="
-                           + urllib.parse.quote(title))
-        item = {"rank": len(items) + 1, "title": title[:120], "url": url,
-                "hot": hot, "hot_label": hot_label(hot), "label": ""}
-        if pid == "baidu" and x.get("desc"):
-            item["summary"] = clean_summary(str(x["desc"]))
-        items.append(item)
-    return items
-
-
-HOT_FALLBACKS = {
-    "toutiao": [("uapis", fetch_hot_uapis)],
-    "douyin": [("uapis", fetch_hot_uapis), ("xxapi", fetch_hot_xxapi)],
-    "baidu": [("uapis", fetch_hot_uapis), ("xxapi", fetch_hot_xxapi)],
-}
-
-
 def fetch_hot(old_news, now):
-    """三平台独立隔离 + 备源切换。返回 (news, any_ok, results)，
-    results: {pid: (ok, error, source, primary_error)}，
-    source 为 primary/fallback/''（主备都失败）。
-    主源失败立即试备源，备源同样过校验门；主备都失败才保留旧数据。"""
+    """三平台独立隔离 + 备源切换 + 内容哈希判变。返回
+    (news, any_ok, results)，results: {pid: (ok, error, source,
+    primary_error)}，source 为 primary/fallback/''（主备都失败）。
+    主源失败立即试备源，备源同样过校验门；主备都失败才保留旧数据。
+    新抓内容与上一版哈希相同（榜单没变）时复用旧条目与旧时间戳，
+    不制造无意义提交，但本轮成功照常计入 source_status。"""
     old_platforms = {}
     if isinstance(old_news, dict):
         for pl in old_news.get("platforms", []):
             if isinstance(pl, dict):
                 old_platforms[pl.get("id")] = pl
     platforms, any_ok, results = [], False, {}
-    for pid, name, fn in HOT_PLATFORMS:
+    for platform in (CFG.get("hot") or {}).get("platforms") or []:
+        pid, name = platform["id"], platform["name"]
         items, source, primary_error = None, "", ""
         try:
-            cand = fn()
+            cand = fetch_hot_source(platform, platform["primary"])
             validate_hot_items(name, cand)
             items, source = cand, "primary"
         except Exception as exc:
             primary_error = str(exc)
             warn(f"热榜「{name}」主源失败，尝试备源：{exc}")
-            for fb_name, fb_fn in HOT_FALLBACKS.get(pid, []):
+            for fb_cfg in platform.get("fallbacks") or []:
                 try:
-                    cand = fb_fn(pid)
+                    cand = fetch_hot_source(platform, fb_cfg)
                     validate_hot_items(name, cand)
                     items, source = cand, "fallback"
-                    warn(f"热榜「{name}」已切换备源 {fb_name}，抓到 {len(cand)} 条"
+                    warn(f"热榜「{name}」已切换备源 {fb_cfg.get('name')}，"
+                         f"抓到 {len(cand)} 条"
                          f"（主源错误：{primary_error[:120]}）")
                     break
                 except Exception as fb_exc:
-                    warn(f"热榜「{name}」备源 {fb_name} 也失败：{fb_exc}")
+                    warn(f"热榜「{name}」备源 {fb_cfg.get('name')} "
+                         f"也失败：{fb_exc}")
         if items is None:
             results[pid] = (False, primary_error, "", primary_error)
             if pid in old_platforms:
@@ -646,14 +883,27 @@ def fetch_hot(old_news, now):
                     f"（{old_platforms[pid].get('updated_at') or '时间未知'}）")
                 platforms.append(old_platforms[pid])
             else:
-                platforms.append({"id": pid, "name": name, "updated_at": "", "items": []})
+                platforms.append({"id": pid, "name": name, "updated_at": "",
+                                  "items": [], "content_hash": ""})
             continue
         any_ok = True
         results[pid] = (True, "", source, primary_error)
-        log(f"热榜「{name}」抓到 {len(items)} 条（{source}），榜首：{items[0]['title']}")
+        digest = items_content_hash(items)
+        old_pl = old_platforms.get(pid) or {}
+        old_digest = old_pl.get("content_hash") or \
+            items_content_hash(old_pl.get("items") or [])
+        if digest == old_digest and old_pl.get("items"):
+            log(f"热榜「{name}」内容未变（哈希 {digest}，{source}），"
+                f"复用上一版时间戳 {old_pl.get('updated_at')}")
+            kept = copy.deepcopy(old_pl)
+            kept["content_hash"] = digest
+            platforms.append(kept)
+            continue
+        log(f"热榜「{name}」抓到 {len(items)} 条（{source}），"
+            f"榜首：{items[0]['title']}")
         platforms.append({"id": pid, "name": name,
                           "updated_at": now.isoformat(timespec="seconds"),
-                          "items": items})
+                          "items": items, "content_hash": digest})
     return {"platforms": platforms}, any_ok, results
 
 
@@ -674,6 +924,9 @@ def load_deals(today):
         if not isinstance(item, dict) or not item.get("title"):
             continue
         deal = dict(item)
+        deal["title"] = clean_title(deal.get("title"), limit=80)
+        if deal.get("summary"):
+            deal["summary"] = clean_summary(deal["summary"])
         deal["urgent"] = False
         if deal.get("deadline"):
             try:
@@ -692,6 +945,9 @@ def load_deals(today):
             if not deal["url"]:
                 log(f"线报 url 不是 http/https，已去掉链接：{deal['title']}")
         deals.append(deal)
+    deals, dropped = dedupe_items(deals, use_url=False)
+    if dropped:
+        log(f"手动线报指纹去重 {dropped} 条（同题/同链接重复维护）")
     deals.sort(key=lambda d: (d.get("deadline") is None, d.get("deadline") or ""))
     log(f"线报：手动维护 {len(items)} 条，有效 {len(deals)} 条")
     return deals, True, ""
@@ -704,26 +960,20 @@ def load_deals(today):
 # 每小时 1 次，不碰 Disallow 路径，不抓详情页。首页有 WAF
 # 「访问确认」页，不绕过——sitemap 是站方公开声明的入口。
 # 过滤词可调：白名单命中才收，黑名单命中排除。
-XIANBAO_SITEMAP = "https://new.xianbao.fun/sitemap-news.xml"
-XIANBAO_MAX_ITEMS = 8       # 自动源最多展示条数，手动源优先置顶
-XIANBAO_KEEP_HOURS = 72     # 无明确截止日，按发布时间保留 72 小时
-# 强优惠词：命中任一才收（生活优惠导向）
-DEAL_WHITELIST = ["立减金", "立减", "优惠券", "领券", "红包", "补贴",
-                  "消费券", "满减", "返现", "支付有礼", "云闪付",
-                  "加油", "油卡", "话费", "流量", "外卖", "打车",
-                  "免费领", "抽奖", "签到", "充值", "停车", "代金券",
-                  "银行", "工行", "建行", "农行", "中行", "招行",
-                  "交行", "邮储", "广电卡", "电信", "移动", "联通"]
+_XB = CFG.get("xianbao") or {}
+XIANBAO_SITEMAP = _XB.get("sitemap_url") or "https://new.xianbao.fun/sitemap-news.xml"
+XIANBAO_MAX_ITEMS = int(_XB.get("max_items") or 8)
+XIANBAO_KEEP_HOURS = int(_XB.get("keep_hours") or 72)
+XIANBAO_MIN_ROWS = int(_XB.get("min_sitemap_rows") or 50)
+XIANBAO_DISALLOW = _XB.get("disallow_segments") or [
+    "/smzdm/", "/link", "/zb_system/", "/search", "/category-smzdm/"]
+# 强优惠词：命中任一才收（生活优惠导向）。词表在 sources.json 可调。
+DEAL_WHITELIST = _XB.get("whitelist") or []
 # 风险/无关词：命中即排除
-DEAL_BLACKLIST = ["刷单", "套现", "博彩", "菠菜", "贷款", "办卡",
-                  "信用卡办理", "灰产", "代充", "赌", "兼职", "代理",
-                  "加盟", "炒股", "期货", "虚拟币", "usdt", "挖矿",
-                  "破解", "外挂", "卖号", "股票开户", "广告", "bug水"]
+DEAL_BLACKLIST = _XB.get("blacklist") or []
 # 好单（/haodan/）多为商品好价，只收银行/支付/通信类强信号，
 # 避免商品帖刷屏线报库
-DEAL_HAODAN_STRONG = ["立减金", "云闪付", "消费券", "补贴", "话费",
-                      "加油", "油卡", "银行", "工行", "建行", "农行",
-                      "中行", "招行", "交行", "邮储"]
+DEAL_HAODAN_STRONG = _XB.get("haodan_strong") or []
 
 
 def _deal_category(title):
@@ -769,7 +1019,7 @@ def fetch_xianbao(old_auto, now):
         rows = re.findall(
             r"<loc>(.*?)</loc>.*?<news:publication_date>(.*?)</news:publication_date>"
             r"<news:title>(.*?)</news:title>", raw, re.S)
-        if len(rows) < 50:
+        if len(rows) < XIANBAO_MIN_ROWS:
             raise SourceError(f"线报酷 sitemap 只解析到 {len(rows)} 条"
                               f"（疑似 WAF/结构变更），不覆盖旧自动条目")
     except Exception as exc:
@@ -778,19 +1028,18 @@ def fetch_xianbao(old_auto, now):
     hits, seen = [], set()
     for url, pub, title in rows:
         url = safe_url(html.unescape(url.strip()), "")
-        title = re.sub(r"\s+", " ", html.unescape(title)).strip()
+        title = clean_title(html.unescape(title), limit=80)
         if not url or not title or url in seen:
             continue
         # 遵守 robots：Disallow 路径一律不收
-        if any(seg in url for seg in ("/smzdm/", "/link", "/zb_system/",
-                                      "/search", "/category-smzdm/")):
+        if any(seg in url for seg in XIANBAO_DISALLOW):
             continue
         if not _deal_title_ok(title, url):
             continue
         seen.add(url)
         cat, cat_label = _deal_category(title)
         hits.append({
-            "title": title[:80], "category": cat, "category_label": cat_label,
+            "title": title, "category": cat, "category_label": cat_label,
             "value": "", "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
             "note": "", "url": url, "deadline": None,
             "deadline_label": "以原文为准", "urgent": False,
@@ -799,12 +1048,23 @@ def fetch_xianbao(old_auto, now):
             "published_at": pub.strip(),
             "fetched_at": now.isoformat(timespec="seconds"),
         })
-    # 与上一轮自动条目合并（72 小时内），去重后按发布时间倒序
-    merged = {it["url"]: it for it in fresh(old_auto)}
+    # 与上一轮自动条目合并（72 小时内）：同链接/同标题指纹视为
+    # 同一条，保留首次抓取时间（增量语义），内容以新抓为准；
+    # 去重后按发布时间倒序
+    merged = {}
+    for it in fresh(old_auto):
+        merged[canonical_url(it.get("url") or "")] = it
     for it in hits:
-        merged[it["url"]] = it
+        key = canonical_url(it["url"])
+        prev = merged.get(key)
+        if prev and prev.get("fetched_at"):
+            it = {**it, "fetched_at": prev["fetched_at"]}
+        merged[key] = it
     items = sorted(merged.values(),
                    key=lambda x: x.get("published_at") or "", reverse=True)
+    items, dropped = dedupe_items(items)
+    if dropped:
+        log(f"线报酷自动源指纹去重 {dropped} 条（同题不同链接）")
     items = items[:XIANBAO_MAX_ITEMS]
     log(f"线报酷自动源：sitemap {len(rows)} 条，过滤命中 {len(hits)} 条，"
         f"合并保留 {len(items)} 条（上限 {XIANBAO_MAX_ITEMS}，72 小时时效）")
@@ -843,8 +1103,10 @@ def fetch_oil_provincial():
     # HTTPS 只试 1 次（不重试），避免站点不支持 HTTPS 时白等退避；
     # HTTP 走 http_get 默认重试。解析逻辑两条通路相同。
     text, scheme, last_exc = "", "", None
-    for url, retries in (("https://www.qiyoujiage.com/", 0),
-                         ("http://www.qiyoujiage.com/", 2)):
+    oil_urls = (CFG.get("oil") or {}).get("urls") or \
+        ["https://www.qiyoujiage.com/", "http://www.qiyoujiage.com/"]
+    for url, retries in [(u, 0 if u.startswith("https") else 2)
+                         for u in oil_urls]:
         try:
             raw = http_get(url, retries=retries, timeout=15).decode("utf-8", "ignore")
             cand = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
@@ -1204,11 +1466,9 @@ def main():
     manual = deals if deals is not None else \
         [d for d in old_deals
          if isinstance(d, dict) and d.get("source") != "xianbao"]
-    manual_titles = {str(d.get("title") or "").strip() for d in manual}
-    manual_urls = {str(d.get("url") or "") for d in manual}
+    manual_fps = {title_fingerprint(d.get("title")) for d in manual}
     auto_kept = [d for d in auto_deals
-                 if d["title"].strip() not in manual_titles
-                 and d["url"] not in manual_urls]
+                 if title_fingerprint(d.get("title")) not in manual_fps]
     new["deals"] = manual + auto_kept
     log(f"线报合并：手动 {len(manual)} 条置顶 + 线报酷自动 {len(auto_kept)} 条")
     new["source_status"] = status

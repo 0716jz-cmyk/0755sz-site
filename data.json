@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-28T04:13:10+08:00",
+  "updated_at": "2026-12-28T05:13:10+08:00",
   "timezone": "Asia/Shanghai",
   "note": "今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；油价自动校验追加；生活线报手动维护优先、线报酷自动补充，过期自动下架；单源失败保留旧数据并在 source_status 标记。",
   "life": {
     "city": "深圳",
     "source": "Open-Meteo",
-    "updated_at": "2026-12-28T04:13:10+08:00",
+    "updated_at": "2026-12-28T05:13:10+08:00",
     "current": {
       "temp": 7.8,
-      "feels": 4.0,
+      "feels": 4.1,
       "condition": "多云",
       "code": 2,
       "humidity": 50,
-      "wind_kmh": 9.6,
+      "wind_kmh": 8.8,
       "wind_dir": "东北风",
       "precip_mm": 0.0,
       "is_day": 0
@@ -28,19 +28,12 @@
       "condition": "阴"
     },
     "air": {
-      "aqi": 95,
-      "pm25": 32.2,
-      "pm10": 33.3,
+      "aqi": 96,
+      "pm25": 32.5,
+      "pm10": 33.6,
       "label": "良"
     },
     "hourly": [
-      {
-        "time": "2026-12-28T04:00",
-        "label": "04时",
-        "temp": 7.8,
-        "rain_prob": 0,
-        "condition": "多云"
-      },
       {
         "time": "2026-12-28T05:00",
         "label": "05时",
@@ -89,6 +82,13 @@
         "temp": 13.3,
         "rain_prob": 0,
         "condition": "多云"
+      },
+      {
+        "time": "2026-12-28T12:00",
+        "label": "12时",
+        "temp": 15.0,
+        "rain_prob": 0,
+        "condition": "晴"
       }
     ],
     "indices": [
@@ -129,338 +129,338 @@
       {
         "id": "toutiao",
         "name": "今日头条热榜",
-        "updated_at": "2026-12-28T04:13:10+08:00",
+        "updated_at": "2026-12-28T05:13:10+08:00",
         "items": [
           {
             "rank": 1,
             "title": "幽门螺杆菌致癌量排第一",
             "url": "https://www.toutiao.com/trending/7723428213858402342/",
-            "hot": 9063144,
-            "hot_label": "906.3万热度",
+            "hot": 9378964,
+            "hot_label": "937.9万热度",
             "label": ""
           },
           {
             "rank": 2,
             "title": "演员张磊称399元苹果与4元的味道一样",
             "url": "https://www.toutiao.com/trending/7723936622832501298/",
-            "hot": 8200671,
-            "hot_label": "820.1万热度",
+            "hot": 8486438,
+            "hot_label": "848.6万热度",
             "label": ""
           },
           {
             "rank": 3,
             "title": "前11个月 高技术产业引资同比增长26.5%",
             "url": "https://www.toutiao.com/article/7723570720516719140",
-            "hot": 7420274,
-            "hot_label": "742万热度",
+            "hot": 7678846,
+            "hot_label": "767.9万热度",
             "label": ""
           },
           {
             "rank": 4,
-            "title": "36岁百万粉丝网红小李教练心梗去世",
-            "url": "https://www.toutiao.com/trending/7723609023072862771/",
-            "hot": 6714142,
-            "hot_label": "671.4万热度",
+            "title": "京沪高铁告别和谐号",
+            "url": "https://www.toutiao.com/trending/7720899469977911817/",
+            "hot": 6948107,
+            "hot_label": "694.8万热度",
             "label": ""
           },
           {
             "rank": 5,
-            "title": "古巴驻法大使：我们会保卫祖国",
-            "url": "https://www.toutiao.com/trending/7723879409301094962/",
-            "hot": 6075207,
-            "hot_label": "607.5万热度",
-            "label": ""
+            "title": "美国为何60年来极限施压古巴",
+            "url": "https://www.toutiao.com/trending/7723876452495609395/",
+            "hot": 6286907,
+            "hot_label": "628.7万热度",
+            "label": "interpretati…"
           },
           {
             "rank": 6,
             "title": "比亚迪为三百万用户免费升级城市领航",
             "url": "https://www.toutiao.com/trending/7723969674648273418/",
-            "hot": 5497074,
-            "hot_label": "549.7万热度",
+            "hot": 5688629,
+            "hot_label": "568.9万热度",
             "label": ""
           },
           {
             "rank": 7,
-            "title": "胖东来羽绒服降价顾客被退差价",
-            "url": "https://www.toutiao.com/trending/7722844902199181354/",
-            "hot": 4973958,
-            "hot_label": "497.4万热度",
+            "title": "茅台董事长：少喝酒喝好酒将成主流",
+            "url": "https://www.toutiao.com/trending/7723935509236384265/",
+            "hot": 5147284,
+            "hot_label": "514.7万热度",
             "label": ""
           },
           {
             "rank": 8,
-            "title": "美国为何60年来极限施压古巴",
-            "url": "https://www.toutiao.com/trending/7723876452495609395/",
-            "hot": 4500624,
-            "hot_label": "450.1万热度",
-            "label": "interpretati…"
-          },
-          {
-            "rank": 9,
-            "title": "京沪高铁告别和谐号",
-            "url": "https://www.toutiao.com/trending/7720899469977911817/",
-            "hot": 4072333,
-            "hot_label": "407.2万热度",
+            "title": "上海近7000人赶考网约车证",
+            "url": "https://www.toutiao.com/trending/7722696412919808019/",
+            "hot": 4657455,
+            "hot_label": "465.7万热度",
             "label": ""
           },
           {
+            "rank": 9,
+            "title": "那英唱了王菲的《主角》",
+            "url": "https://www.toutiao.com/trending/7722659901629202473/",
+            "hot": 4214240,
+            "hot_label": "421.4万热度",
+            "label": "onSite"
+          },
+          {
             "rank": 10,
-            "title": "茅台董事长：少喝酒喝好酒将成主流",
-            "url": "https://www.toutiao.com/trending/7723935509236384265/",
-            "hot": 3684799,
-            "hot_label": "368.5万热度",
+            "title": "36岁百万粉丝网红小李教练心梗去世",
+            "url": "https://www.toutiao.com/trending/7723609023072862771/",
+            "hot": 3813202,
+            "hot_label": "381.3万热度",
             "label": ""
           },
           {
             "rank": 11,
             "title": "西安城墙没有老砖？不实",
             "url": "https://www.toutiao.com/trending/7723727743049007147/",
-            "hot": 3334144,
-            "hot_label": "333.4万热度",
+            "hot": 3450328,
+            "hot_label": "345万热度",
             "label": "refuteRumors"
           },
           {
             "rank": 12,
             "title": "想老得慢一点蛋白质要吃够",
             "url": "https://www.toutiao.com/trending/7718719765711700506/",
-            "hot": 3016858,
-            "hot_label": "301.7万热度",
+            "hot": 3121986,
+            "hot_label": "312.2万热度",
             "label": ""
           },
           {
             "rank": 13,
             "title": "任泽平：2027经济十大预测",
             "url": "https://www.toutiao.com/trending/7723659305508933129/",
-            "hot": 2729766,
-            "hot_label": "273万热度",
+            "hot": 2824889,
+            "hot_label": "282.5万热度",
             "label": ""
           },
           {
             "rank": 14,
             "title": "走路快慢与寿命长短有关吗",
             "url": "https://www.toutiao.com/trending/7723630214055575562/",
-            "hot": 2469994,
-            "hot_label": "247万热度",
+            "hot": 2556066,
+            "hot_label": "255.6万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "那英唱了王菲的《主角》",
-            "url": "https://www.toutiao.com/trending/7722659901629202473/",
-            "hot": 2234943,
-            "hot_label": "223.5万热度",
-            "label": "onSite"
+            "title": "跑山赛女子冠军因充电线被取消成绩",
+            "url": "https://www.toutiao.com/trending/7723884118253175322/",
+            "hot": 2312824,
+            "hot_label": "231.3万热度",
+            "label": ""
           },
           {
             "rank": 16,
-            "title": "胖东来足金小羊吊坠卖爆了",
-            "url": "https://www.toutiao.com/trending/7723797032611922470/",
-            "hot": 2022260,
-            "hot_label": "202.2万热度",
+            "title": "曝孙怡吴宜泽恋情",
+            "url": "https://www.toutiao.com/trending/7723786375728759306/",
+            "hot": 2092729,
+            "hot_label": "209.3万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "山东魏桥夺乒超男团冠军",
-            "url": "https://www.toutiao.com/trending/7723955341062652466/",
-            "hot": 1829817,
-            "hot_label": "183万热度",
+            "title": "国内名山为何集体患上负债病",
+            "url": "https://www.toutiao.com/trending/7723811103851085865/",
+            "hot": 1893580,
+            "hot_label": "189.4万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "美国会对古巴复刻委内瑞拉模式吗",
-            "url": "https://www.toutiao.com/trending/7723954510086802963/",
-            "hot": 1655687,
-            "hot_label": "165.6万热度",
+            "title": "中国车企洗牌谁是最大赢家",
+            "url": "https://www.toutiao.com/trending/7723979553114164779/",
+            "hot": 1713382,
+            "hot_label": "171.3万热度",
             "label": ""
           },
           {
             "rank": 19,
             "title": "2岁半男孩身高1米体重超40斤",
             "url": "https://www.toutiao.com/trending/7723831404307563058/",
-            "hot": 1498127,
-            "hot_label": "149.8万热度",
+            "hot": 1550332,
+            "hot_label": "155万热度",
             "label": ""
           },
           {
             "rank": 20,
-            "title": "华晨宇肋骨摔断了",
-            "url": "https://www.toutiao.com/trending/7722730183450509350/",
-            "hot": 1355561,
-            "hot_label": "135.6万热度",
+            "title": "古巴驻法大使：我们会保卫祖国",
+            "url": "https://www.toutiao.com/trending/7723879409301094962/",
+            "hot": 1402798,
+            "hot_label": "140.3万热度",
             "label": ""
           }
         ],
-        "content_hash": "0da52cc2293151f5"
+        "content_hash": "aaba057324009bd8"
       },
       {
         "id": "douyin",
         "name": "抖音热点榜",
-        "updated_at": "2026-12-28T04:13:10+08:00",
+        "updated_at": "2026-12-28T05:13:10+08:00",
         "items": [
           {
             "rank": 1,
             "title": "俄乌停火结束恢复互袭",
             "url": "https://www.douyin.com/search/%E4%BF%84%E4%B9%8C%E5%81%9C%E7%81%AB%E7%BB%93%E6%9D%9F%E6%81%A2%E5%A4%8D%E4%BA%92%E8%A2%AD",
-            "hot": 11128690,
-            "hot_label": "1112.9万热度",
+            "hot": 11268830,
+            "hot_label": "1126.9万热度",
             "label": ""
           },
           {
             "rank": 2,
-            "title": "交换一个被真心打动的时刻",
-            "url": "https://www.douyin.com/search/%E4%BA%A4%E6%8D%A2%E4%B8%80%E4%B8%AA%E8%A2%AB%E7%9C%9F%E5%BF%83%E6%89%93%E5%8A%A8%E7%9A%84%E6%97%B6%E5%88%BB",
-            "hot": 11100767,
-            "hot_label": "1110.1万热度",
+            "title": "山东魏桥2026乒超男团夺冠",
+            "url": "https://www.douyin.com/search/%E5%B1%B1%E4%B8%9C%E9%AD%8F%E6%A1%A52026%E4%B9%92%E8%B6%85%E7%94%B7%E5%9B%A2%E5%A4%BA%E5%86%A0",
+            "hot": 11199398,
+            "hot_label": "1119.9万热度",
             "label": ""
           },
           {
             "rank": 3,
             "title": "我国AI词元调用量半年再翻倍",
             "url": "https://www.douyin.com/search/%E6%88%91%E5%9B%BDAI%E8%AF%8D%E5%85%83%E8%B0%83%E7%94%A8%E9%87%8F%E5%8D%8A%E5%B9%B4%E5%86%8D%E7%BF%BB%E5%80%8D",
-            "hot": 10946896,
-            "hot_label": "1094.7万热度",
+            "hot": 11100547,
+            "hot_label": "1110.1万热度",
             "label": ""
           },
           {
             "rank": 4,
-            "title": "山东魏桥2026乒超男团夺冠",
-            "url": "https://www.douyin.com/search/%E5%B1%B1%E4%B8%9C%E9%AD%8F%E6%A1%A52026%E4%B9%92%E8%B6%85%E7%94%B7%E5%9B%A2%E5%A4%BA%E5%86%A0",
-            "hot": 10904643,
-            "hot_label": "1090.5万热度",
+            "title": "江西省委原常委任珠峰被查",
+            "url": "https://www.douyin.com/search/%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%8E%9F%E5%B8%B8%E5%A7%94%E4%BB%BB%E7%8F%A0%E5%B3%B0%E8%A2%AB%E6%9F%A5",
+            "hot": 11072328,
+            "hot_label": "1107.2万热度",
             "label": ""
           },
           {
             "rank": 5,
-            "title": "古巴称已做好应对侵略准备",
-            "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%E7%A7%B0%E5%B7%B2%E5%81%9A%E5%A5%BD%E5%BA%94%E5%AF%B9%E4%BE%B5%E7%95%A5%E5%87%86%E5%A4%87",
-            "hot": 10330659,
-            "hot_label": "1033.1万热度",
+            "title": "交换一个被真心打动的时刻",
+            "url": "https://www.douyin.com/search/%E4%BA%A4%E6%8D%A2%E4%B8%80%E4%B8%AA%E8%A2%AB%E7%9C%9F%E5%BF%83%E6%89%93%E5%8A%A8%E7%9A%84%E6%97%B6%E5%88%BB",
+            "hot": 10488090,
+            "hot_label": "1048.8万热度",
             "label": ""
           },
           {
             "rank": 6,
             "title": "和平精英刺激杯决赛",
             "url": "https://www.douyin.com/search/%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%88%BA%E6%BF%80%E6%9D%AF%E5%86%B3%E8%B5%9B",
-            "hot": 10279477,
-            "hot_label": "1027.9万热度",
+            "hot": 10416728,
+            "hot_label": "1041.7万热度",
             "label": ""
           },
           {
             "rank": 7,
-            "title": "詹姆斯父子签名球星卡全球仅1张",
-            "url": "https://www.douyin.com/search/%E8%A9%B9%E5%A7%86%E6%96%AF%E7%88%B6%E5%AD%90%E7%AD%BE%E5%90%8D%E7%90%83%E6%98%9F%E5%8D%A1%E5%85%A8%E7%90%83%E4%BB%851%E5%BC%A0",
-            "hot": 9049038,
-            "hot_label": "904.9万热度",
+            "title": "古巴称已做好应对侵略准备",
+            "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%E7%A7%B0%E5%B7%B2%E5%81%9A%E5%A5%BD%E5%BA%94%E5%AF%B9%E4%BE%B5%E7%95%A5%E5%87%86%E5%A4%87",
+            "hot": 9219955,
+            "hot_label": "922万热度",
             "label": ""
           },
           {
             "rank": 8,
             "title": "火影阳之力鸣人图标CG首曝",
             "url": "https://www.douyin.com/search/%E7%81%AB%E5%BD%B1%E9%98%B3%E4%B9%8B%E5%8A%9B%E9%B8%A3%E4%BA%BA%E5%9B%BE%E6%A0%87CG%E9%A6%96%E6%9B%9D",
-            "hot": 8857989,
-            "hot_label": "885.8万热度",
+            "hot": 9168020,
+            "hot_label": "916.8万热度",
             "label": ""
           },
           {
             "rank": 9,
             "title": "弗拉格41分率独行侠逆转太阳",
             "url": "https://www.douyin.com/search/%E5%BC%97%E6%8B%89%E6%A0%BC41%E5%88%86%E7%8E%87%E7%8B%AC%E8%A1%8C%E4%BE%A0%E9%80%86%E8%BD%AC%E5%A4%AA%E9%98%B3",
-            "hot": 8589366,
-            "hot_label": "858.9万热度",
+            "hot": 8962810,
+            "hot_label": "896.3万热度",
             "label": ""
           },
           {
             "rank": 10,
-            "title": "捷龙三号海上发射任务圆满成功",
-            "url": "https://www.douyin.com/search/%E6%8D%B7%E9%BE%99%E4%B8%89%E5%8F%B7%E6%B5%B7%E4%B8%8A%E5%8F%91%E5%B0%84%E4%BB%BB%E5%8A%A1%E5%9C%86%E6%BB%A1%E6%88%90%E5%8A%9F",
-            "hot": 8510834,
-            "hot_label": "851.1万热度",
+            "title": "詹姆斯父子签名球星卡全球仅1张",
+            "url": "https://www.douyin.com/search/%E8%A9%B9%E5%A7%86%E6%96%AF%E7%88%B6%E5%AD%90%E7%AD%BE%E5%90%8D%E7%90%83%E6%98%9F%E5%8D%A1%E5%85%A8%E7%90%83%E4%BB%851%E5%BC%A0",
+            "hot": 8830128,
+            "hot_label": "883万热度",
             "label": ""
           },
           {
             "rank": 11,
-            "title": "江西省委原常委任珠峰被查",
-            "url": "https://www.douyin.com/search/%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%8E%9F%E5%B8%B8%E5%A7%94%E4%BB%BB%E7%8F%A0%E5%B3%B0%E8%A2%AB%E6%9F%A5",
-            "hot": 8504488,
-            "hot_label": "850.4万热度",
+            "title": "王者荣耀瑶霜冬藏皮肤设计解析",
+            "url": "https://www.douyin.com/search/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80%E7%91%B6%E9%9C%9C%E5%86%AC%E8%97%8F%E7%9A%AE%E8%82%A4%E8%AE%BE%E8%AE%A1%E8%A7%A3%E6%9E%90",
+            "hot": 8801396,
+            "hot_label": "880.1万热度",
             "label": ""
           },
           {
             "rank": 12,
-            "title": "戈娅首款传说皮肤千光之诺曝光",
-            "url": "https://www.douyin.com/search/%E6%88%88%E5%A8%85%E9%A6%96%E6%AC%BE%E4%BC%A0%E8%AF%B4%E7%9A%AE%E8%82%A4%E5%8D%83%E5%85%89%E4%B9%8B%E8%AF%BA%E6%9B%9D%E5%85%89",
-            "hot": 8332640,
-            "hot_label": "833.3万热度",
+            "title": "捷龙三号海上发射任务圆满成功",
+            "url": "https://www.douyin.com/search/%E6%8D%B7%E9%BE%99%E4%B8%89%E5%8F%B7%E6%B5%B7%E4%B8%8A%E5%8F%91%E5%B0%84%E4%BB%BB%E5%8A%A1%E5%9C%86%E6%BB%A1%E6%88%90%E5%8A%9F",
+            "hot": 8735456,
+            "hot_label": "873.5万热度",
             "label": ""
           },
           {
             "rank": 13,
             "title": "“西安城墙没有老砖”不实",
             "url": "https://www.douyin.com/search/%E2%80%9C%E8%A5%BF%E5%AE%89%E5%9F%8E%E5%A2%99%E6%B2%A1%E6%9C%89%E8%80%81%E7%A0%96%E2%80%9D%E4%B8%8D%E5%AE%9E",
-            "hot": 7861598,
-            "hot_label": "786.2万热度",
+            "hot": 8325396,
+            "hot_label": "832.5万热度",
             "label": ""
           },
           {
             "rank": 14,
             "title": "黄晓明发起翻唱闹太套挑战",
             "url": "https://www.douyin.com/search/%E9%BB%84%E6%99%93%E6%98%8E%E5%8F%91%E8%B5%B7%E7%BF%BB%E5%94%B1%E9%97%B9%E5%A4%AA%E5%A5%97%E6%8C%91%E6%88%98",
-            "hot": 7766112,
-            "hot_label": "776.6万热度",
+            "hot": 8230499,
+            "hot_label": "823万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "周昊获福马女子组中国籍冠军",
-            "url": "https://www.douyin.com/search/%E5%91%A8%E6%98%8A%E8%8E%B7%E7%A6%8F%E9%A9%AC%E5%A5%B3%E5%AD%90%E7%BB%84%E4%B8%AD%E5%9B%BD%E7%B1%8D%E5%86%A0%E5%86%9B",
-            "hot": 7748517,
-            "hot_label": "774.9万热度",
+            "title": "戈娅首款传说皮肤千光之诺曝光",
+            "url": "https://www.douyin.com/search/%E6%88%88%E5%A8%85%E9%A6%96%E6%AC%BE%E4%BC%A0%E8%AF%B4%E7%9A%AE%E8%82%A4%E5%8D%83%E5%85%89%E4%B9%8B%E8%AF%BA%E6%9B%9D%E5%85%89",
+            "hot": 8021426,
+            "hot_label": "802.1万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "青稚总决赛首日伤害贡献双第一",
-            "url": "https://www.douyin.com/search/%E9%9D%92%E7%A8%9A%E6%80%BB%E5%86%B3%E8%B5%9B%E9%A6%96%E6%97%A5%E4%BC%A4%E5%AE%B3%E8%B4%A1%E7%8C%AE%E5%8F%8C%E7%AC%AC%E4%B8%80",
-            "hot": 7744018,
-            "hot_label": "774.4万热度",
+            "title": "周昊获福马女子组中国籍冠军",
+            "url": "https://www.douyin.com/search/%E5%91%A8%E6%98%8A%E8%8E%B7%E7%A6%8F%E9%A9%AC%E5%A5%B3%E5%AD%90%E7%BB%84%E4%B8%AD%E5%9B%BD%E7%B1%8D%E5%86%A0%E5%86%9B",
+            "hot": 7917767,
+            "hot_label": "791.8万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "鲁西南谢厨礼有多讲究",
-            "url": "https://www.douyin.com/search/%E9%B2%81%E8%A5%BF%E5%8D%97%E8%B0%A2%E5%8E%A8%E7%A4%BC%E6%9C%89%E5%A4%9A%E8%AE%B2%E7%A9%B6",
-            "hot": 7729562,
-            "hot_label": "773万热度",
+            "title": "青稚总决赛首日伤害贡献双第一",
+            "url": "https://www.douyin.com/search/%E9%9D%92%E7%A8%9A%E6%80%BB%E5%86%B3%E8%B5%9B%E9%A6%96%E6%97%A5%E4%BC%A4%E5%AE%B3%E8%B4%A1%E7%8C%AE%E5%8F%8C%E7%AC%AC%E4%B8%80",
+            "hot": 7765795,
+            "hot_label": "776.6万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "王者荣耀瑶霜冬藏皮肤设计解析",
-            "url": "https://www.douyin.com/search/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80%E7%91%B6%E9%9C%9C%E5%86%AC%E8%97%8F%E7%9A%AE%E8%82%A4%E8%AE%BE%E8%AE%A1%E8%A7%A3%E6%9E%90",
-            "hot": 7727633,
-            "hot_label": "772.8万热度",
+            "title": "上学丑关我放学什么事",
+            "url": "https://www.douyin.com/search/%E4%B8%8A%E5%AD%A6%E4%B8%91%E5%85%B3%E6%88%91%E6%94%BE%E5%AD%A6%E4%BB%80%E4%B9%88%E4%BA%8B",
+            "hot": 7762275,
+            "hot_label": "776.2万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "上学丑关我放学什么事",
-            "url": "https://www.douyin.com/search/%E4%B8%8A%E5%AD%A6%E4%B8%91%E5%85%B3%E6%88%91%E6%94%BE%E5%AD%A6%E4%BB%80%E4%B9%88%E4%BA%8B",
-            "hot": 7727352,
-            "hot_label": "772.7万热度",
+            "title": "2027第一签怎么这么懂我",
+            "url": "https://www.douyin.com/search/2027%E7%AC%AC%E4%B8%80%E7%AD%BE%E6%80%8E%E4%B9%88%E8%BF%99%E4%B9%88%E6%87%82%E6%88%91",
+            "hot": 7744077,
+            "hot_label": "774.4万热度",
             "label": ""
           },
           {
             "rank": 20,
-            "title": "2027第一签怎么这么懂我",
-            "url": "https://www.douyin.com/search/2027%E7%AC%AC%E4%B8%80%E7%AD%BE%E6%80%8E%E4%B9%88%E8%BF%99%E4%B9%88%E6%87%82%E6%88%91",
-            "hot": 7711723,
-            "hot_label": "771.2万热度",
+            "title": "鲁西南谢厨礼有多讲究",
+            "url": "https://www.douyin.com/search/%E9%B2%81%E8%A5%BF%E5%8D%97%E8%B0%A2%E5%8E%A8%E7%A4%BC%E6%9C%89%E5%A4%9A%E8%AE%B2%E7%A9%B6",
+            "hot": 7740975,
+            "hot_label": "774.1万热度",
             "label": ""
           }
         ],
-        "content_hash": "62590511b9f04a9c"
+        "content_hash": "76f481c393e49197"
       },
       {
         "id": "baidu",
@@ -1086,7 +1086,7 @@
   "source_status": {
     "toutiao": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1094,7 +1094,7 @@
     },
     "douyin": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1102,7 +1102,7 @@
     },
     "baidu": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1110,7 +1110,7 @@
     },
     "life": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1118,7 +1118,7 @@
     },
     "air": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1126,7 +1126,7 @@
     },
     "oil": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1134,7 +1134,7 @@
     },
     "deals": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1142,7 +1142,7 @@
     },
     "xianbao": {
       "state": "ok",
-      "last_success_at": "2026-12-28T04:13:10+08:00",
+      "last_success_at": "2026-12-28T05:13:10+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",

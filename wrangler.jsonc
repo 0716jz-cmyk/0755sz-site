@@ -1,0 +1,12 @@
+{
+  // 0755sz-site 是 Worker 静态资源项目（非 Pages），
+  // 未知路径默认返回空 404，不会自动映射 404.html。
+  // not_found_handling 设为 404-page 后，未知路径返回根目录
+  // 404.html 且状态码仍为 404。
+  "name": "0755sz-site",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

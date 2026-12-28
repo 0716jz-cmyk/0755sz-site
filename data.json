@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-29T06:13:12+08:00",
+  "updated_at": "2026-12-29T07:13:11+08:00",
   "timezone": "Asia/Shanghai",
   "note": "今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；油价自动校验追加；生活线报手动维护优先、线报酷自动补充，过期自动下架；单源失败保留旧数据并在 source_status 标记。",
   "life": {
     "city": "深圳",
     "source": "Open-Meteo",
-    "updated_at": "2026-12-29T06:13:12+08:00",
+    "updated_at": "2026-12-29T07:13:11+08:00",
     "current": {
-      "temp": 11.8,
-      "feels": 9.7,
+      "temp": 12.2,
+      "feels": 10.0,
       "condition": "阴",
       "code": 3,
-      "humidity": 61,
-      "wind_kmh": 5.7,
+      "humidity": 59,
+      "wind_kmh": 6.1,
       "wind_dir": "东北风",
       "precip_mm": 0.0,
       "is_day": 0
@@ -28,19 +28,12 @@
       "condition": "阴"
     },
     "air": {
-      "aqi": 155,
-      "pm25": 54.2,
-      "pm10": 56.1,
+      "aqi": 156,
+      "pm25": 64.3,
+      "pm10": 66.1,
       "label": "中度污染"
     },
     "hourly": [
-      {
-        "time": "2026-12-29T06:00",
-        "label": "06时",
-        "temp": 11.8,
-        "rain_prob": 0,
-        "condition": "阴"
-      },
       {
         "time": "2026-12-29T07:00",
         "label": "07时",
@@ -89,6 +82,13 @@
         "temp": 20.1,
         "rain_prob": 0,
         "condition": "阴"
+      },
+      {
+        "time": "2026-12-29T14:00",
+        "label": "14时",
+        "temp": 20.5,
+        "rain_prob": 0,
+        "condition": "多云"
       }
     ],
     "indices": [
@@ -129,349 +129,349 @@
       {
         "id": "toutiao",
         "name": "今日头条热榜",
-        "updated_at": "2026-12-29T06:13:12+08:00",
+        "updated_at": "2026-12-29T07:13:11+08:00",
         "items": [
           {
             "rank": 1,
             "title": "古巴宣布与美国断交",
             "url": "https://www.toutiao.com/trending/7724355036360314406/",
-            "hot": 49395836,
-            "hot_label": "4939.6万热度",
-            "label": ""
+            "hot": 53017785,
+            "hot_label": "5301.8万热度",
+            "label": "hot"
           },
           {
             "rank": 2,
-            "title": "中方强烈谴责美对古巴动武",
-            "url": "https://www.toutiao.com/trending/7722408732537343529/",
-            "hot": 44695201,
-            "hot_label": "4469.5万热度",
+            "title": "中方回应特朗普称台湾为中国一部分",
+            "url": "https://www.toutiao.com/trending/7723946394256261174/",
+            "hot": 47972476,
+            "hot_label": "4797.2万热度",
             "label": "hot"
           },
           {
             "rank": 3,
             "title": "提升全民科学素质实施方案来了",
             "url": "https://www.toutiao.com/article/7724277587232555561",
-            "hot": 40441890,
-            "hot_label": "4044.2万热度",
+            "hot": 43407291,
+            "hot_label": "4340.7万热度",
             "label": ""
           },
           {
             "rank": 4,
-            "title": "中方回应特朗普称台湾为中国一部分",
-            "url": "https://www.toutiao.com/trending/7723946394256261174/",
-            "hot": 36593336,
-            "hot_label": "3659.3万热度",
-            "label": ""
+            "title": "中方强烈谴责美对古巴动武",
+            "url": "https://www.toutiao.com/trending/7722408732537343529/",
+            "hot": 39276541,
+            "hot_label": "3927.7万热度",
+            "label": "hot"
           },
           {
             "rank": 5,
             "title": "DeepSeek研究员：明年AI将强到无法想象",
             "url": "https://www.toutiao.com/trending/7724325123490057770/",
-            "hot": 33111019,
-            "hot_label": "3311.1万热度",
+            "hot": 35538884,
+            "hot_label": "3553.9万热度",
             "label": ""
           },
           {
             "rank": 6,
             "title": "海南省长：必须查清谁在通风报信",
             "url": "https://www.toutiao.com/trending/7724143429021601307/",
-            "hot": 29960089,
-            "hot_label": "2996万热度",
+            "hot": 32156912,
+            "hot_label": "3215.7万热度",
             "label": ""
           },
           {
             "rank": 7,
-            "title": "伊朗谴责美国侵略古巴",
-            "url": "https://www.toutiao.com/trending/7723992678073090075/",
-            "hot": 27109010,
-            "hot_label": "2710.9万热度",
-            "label": "hot"
+            "title": "古巴国家主席：美企图消灭古巴人民",
+            "url": "https://www.toutiao.com/trending/7724492416727649855/",
+            "hot": 29096777,
+            "hot_label": "2909.7万热度",
+            "label": "new"
           },
           {
             "rank": 8,
-            "title": "比亚迪全新SUV曝光",
-            "url": "https://www.toutiao.com/trending/7723445040975004170/",
-            "hot": 24529246,
-            "hot_label": "2452.9万热度",
+            "title": "下肢变强的5个动作",
+            "url": "https://www.toutiao.com/trending/7723453991312834586/",
+            "hot": 26327853,
+            "hot_label": "2632.8万热度",
             "label": ""
           },
           {
             "rank": 9,
-            "title": "特朗普：所有人都视台湾为中国一部分",
-            "url": "https://www.toutiao.com/trending/7724158536858471972/",
-            "hot": 22194980,
-            "hot_label": "2219.5万热度",
-            "label": "hot"
+            "title": "中国高铁第一大省又易主了",
+            "url": "https://www.toutiao.com/trending/7724211699095440946/",
+            "hot": 23822426,
+            "hot_label": "2382.2万热度",
+            "label": ""
           },
           {
             "rank": 10,
-            "title": "蒙古国白灾为何逼得黄羊跨国逃命",
-            "url": "https://www.toutiao.com/trending/7724366552736206365/",
-            "hot": 20082848,
-            "hot_label": "2008.3万热度",
-            "label": ""
+            "title": "伊朗谴责美国侵略古巴",
+            "url": "https://www.toutiao.com/trending/7723992678073090075/",
+            "hot": 21555423,
+            "hot_label": "2155.5万热度",
+            "label": "hot"
           },
           {
             "rank": 11,
             "title": "“四川泸县地震致2死”不实",
             "url": "https://www.toutiao.com/trending/7722653686832549412/",
-            "hot": 18171712,
-            "hot_label": "1817.2万热度",
+            "hot": 19504153,
+            "hot_label": "1950.4万热度",
             "label": "refuteRumors"
           },
           {
             "rank": 12,
-            "title": "演员袁某某涉税违约纠纷案维持原判",
-            "url": "https://www.toutiao.com/trending/7724268908416712767/",
-            "hot": 16442445,
-            "hot_label": "1644.2万热度",
+            "title": "章子怡回应增肥变胖",
+            "url": "https://www.toutiao.com/trending/7724272825448776201/",
+            "hot": 17648087,
+            "hot_label": "1764.8万热度",
             "label": ""
           },
           {
             "rank": 13,
-            "title": "章子怡回应增肥变胖",
-            "url": "https://www.toutiao.com/trending/7724272825448776201/",
-            "hot": 14877740,
-            "hot_label": "1487.8万热度",
-            "label": ""
+            "title": "特朗普：所有人都视台湾为中国一部分",
+            "url": "https://www.toutiao.com/trending/7724158536858471972/",
+            "hot": 15968650,
+            "hot_label": "1596.9万热度",
+            "label": "hot"
           },
           {
             "rank": 14,
-            "title": "中国高铁第一大省又易主了",
-            "url": "https://www.toutiao.com/trending/7724211699095440946/",
-            "hot": 13461936,
-            "hot_label": "1346.2万热度",
+            "title": "“再给我留一套”的王局长被免职",
+            "url": "https://www.toutiao.com/trending/7724191078160535059/",
+            "hot": 14449032,
+            "hot_label": "1444.9万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "“再给我留一套”的王局长被免职",
-            "url": "https://www.toutiao.com/trending/7724191078160535059/",
-            "hot": 12180863,
-            "hot_label": "1218.1万热度",
+            "title": "蒙古国白灾为何逼得黄羊跨国逃命",
+            "url": "https://www.toutiao.com/trending/7724366552736206365/",
+            "hot": 13074024,
+            "hot_label": "1307.4万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "吃花生有啥好处",
-            "url": "https://www.toutiao.com/trending/7724168768515883044/",
-            "hot": 11021701,
-            "hot_label": "1102.2万热度",
+            "title": "比亚迪全新SUV曝光",
+            "url": "https://www.toutiao.com/trending/7723445040975004170/",
+            "hot": 11829866,
+            "hot_label": "1183万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "媒体：演员终将回归普通职业",
-            "url": "https://www.toutiao.com/trending/7724219827699614217/",
-            "hot": 9972847,
-            "hot_label": "997.3万热度",
+            "title": "吃花生有啥好处",
+            "url": "https://www.toutiao.com/trending/7724168768515883044/",
+            "hot": 10704106,
+            "hot_label": "1070.4万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "下肢变强的5个动作",
-            "url": "https://www.toutiao.com/trending/7723453991312834586/",
-            "hot": 9023805,
-            "hot_label": "902.4万热度",
+            "title": "中国汽车即将进入出清年",
+            "url": "https://www.toutiao.com/trending/7724290928029994506/",
+            "hot": 9685475,
+            "hot_label": "968.5万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "中国汽车即将进入出清年",
-            "url": "https://www.toutiao.com/trending/7724290928029994506/",
-            "hot": 8165076,
-            "hot_label": "816.5万热度",
+            "title": "媒体：演员终将回归普通职业",
+            "url": "https://www.toutiao.com/trending/7724219827699614217/",
+            "hot": 8763781,
+            "hot_label": "876.4万热度",
             "label": ""
           },
           {
             "rank": 20,
-            "title": "网红铁头敲诈勒索获刑八年",
-            "url": "https://www.toutiao.com/trending/7724256090863338011/",
-            "hot": 7388067,
-            "hot_label": "738.8万热度",
-            "label": ""
+            "title": "美股三大指数集体收跌 英伟达微涨",
+            "url": "https://www.toutiao.com/trending/7724494257393765929/",
+            "hot": 7929796,
+            "hot_label": "793万热度",
+            "label": "new"
           }
         ],
-        "content_hash": "ec462e126ae2aaad"
+        "content_hash": "532d4b1fa5cf8efc"
       },
       {
         "id": "douyin",
         "name": "抖音热点榜",
-        "updated_at": "2026-12-29T06:13:12+08:00",
+        "updated_at": "2026-12-29T07:13:11+08:00",
         "items": [
           {
             "rank": 1,
             "title": "美国打击古巴",
             "url": "https://www.douyin.com/search/%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4",
-            "hot": 11699899,
-            "hot_label": "1170万热度",
+            "hot": 11627572,
+            "hot_label": "1162.8万热度",
             "label": ""
           },
           {
             "rank": 2,
             "title": "古巴宣布与美国断交",
             "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E4%B8%8E%E7%BE%8E%E5%9B%BD%E6%96%AD%E4%BA%A4",
-            "hot": 11224333,
-            "hot_label": "1122.4万热度",
+            "hot": 11563070,
+            "hot_label": "1156.3万热度",
             "label": ""
           },
           {
             "rank": 3,
             "title": "中国制造进阶记",
             "url": "https://www.douyin.com/search/%E4%B8%AD%E5%9B%BD%E5%88%B6%E9%80%A0%E8%BF%9B%E9%98%B6%E8%AE%B0",
-            "hot": 10907692,
-            "hot_label": "1090.8万热度",
+            "hot": 11497112,
+            "hot_label": "1149.7万热度",
             "label": ""
           },
           {
             "rank": 4,
             "title": "详解美国对古巴动手的背后",
             "url": "https://www.douyin.com/search/%E8%AF%A6%E8%A7%A3%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%89%8B%E7%9A%84%E8%83%8C%E5%90%8E",
-            "hot": 10828741,
-            "hot_label": "1082.9万热度",
+            "hot": 11090242,
+            "hot_label": "1109万热度",
             "label": ""
           },
           {
             "rank": 5,
             "title": "古巴：将对美国予以军事回应",
             "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%EF%BC%9A%E5%B0%86%E5%AF%B9%E7%BE%8E%E5%9B%BD%E4%BA%88%E4%BB%A5%E5%86%9B%E4%BA%8B%E5%9B%9E%E5%BA%94",
-            "hot": 10263759,
-            "hot_label": "1026.4万热度",
+            "hot": 10335965,
+            "hot_label": "1033.6万热度",
             "label": ""
           },
           {
             "rank": 6,
             "title": "跨年夜跟着烟花环游世界",
             "url": "https://www.douyin.com/search/%E8%B7%A8%E5%B9%B4%E5%A4%9C%E8%B7%9F%E7%9D%80%E7%83%9F%E8%8A%B1%E7%8E%AF%E6%B8%B8%E4%B8%96%E7%95%8C",
-            "hot": 10184790,
-            "hot_label": "1018.5万热度",
+            "hot": 10191393,
+            "hot_label": "1019.1万热度",
             "label": ""
           },
           {
             "rank": 7,
             "title": "一口烟火味总结这一年",
             "url": "https://www.douyin.com/search/%E4%B8%80%E5%8F%A3%E7%83%9F%E7%81%AB%E5%91%B3%E6%80%BB%E7%BB%93%E8%BF%99%E4%B8%80%E5%B9%B4",
-            "hot": 9022262,
-            "hot_label": "902.2万热度",
+            "hot": 8969635,
+            "hot_label": "897万热度",
             "label": ""
           },
           {
             "rank": 8,
             "title": "古巴谴责美军袭击",
             "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%86%9B%E8%A2%AD%E5%87%BB",
-            "hot": 8548754,
-            "hot_label": "854.9万热度",
+            "hot": 8967874,
+            "hot_label": "896.8万热度",
             "label": ""
           },
           {
             "rank": 9,
-            "title": "普京称与特朗普存在化学反应",
-            "url": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E7%A7%B0%E4%B8%8E%E7%89%B9%E6%9C%97%E6%99%AE%E5%AD%98%E5%9C%A8%E5%8C%96%E5%AD%A6%E5%8F%8D%E5%BA%94",
-            "hot": 8445293,
-            "hot_label": "844.5万热度",
+            "title": "47岁大叔把砍柴拍成武侠片",
+            "url": "https://www.douyin.com/search/47%E5%B2%81%E5%A4%A7%E5%8F%94%E6%8A%8A%E7%A0%8D%E6%9F%B4%E6%8B%8D%E6%88%90%E6%AD%A6%E4%BE%A0%E7%89%87",
+            "hot": 8604256,
+            "hot_label": "860.4万热度",
             "label": ""
           },
           {
             "rank": 10,
             "title": "铁头敲诈勒索案二审维持原判",
             "url": "https://www.douyin.com/search/%E9%93%81%E5%A4%B4%E6%95%B2%E8%AF%88%E5%8B%92%E7%B4%A2%E6%A1%88%E4%BA%8C%E5%AE%A1%E7%BB%B4%E6%8C%81%E5%8E%9F%E5%88%A4",
-            "hot": 8370022,
-            "hot_label": "837万热度",
+            "hot": 8593191,
+            "hot_label": "859.3万热度",
             "label": ""
           },
           {
             "rank": 11,
-            "title": "47岁大叔把砍柴拍成武侠片",
-            "url": "https://www.douyin.com/search/47%E5%B2%81%E5%A4%A7%E5%8F%94%E6%8A%8A%E7%A0%8D%E6%9F%B4%E6%8B%8D%E6%88%90%E6%AD%A6%E4%BE%A0%E7%89%87",
-            "hot": 8145150,
-            "hot_label": "814.5万热度",
+            "title": "董宇辉的跨年仪式感是回到西安",
+            "url": "https://www.douyin.com/search/%E8%91%A3%E5%AE%87%E8%BE%89%E7%9A%84%E8%B7%A8%E5%B9%B4%E4%BB%AA%E5%BC%8F%E6%84%9F%E6%98%AF%E5%9B%9E%E5%88%B0%E8%A5%BF%E5%AE%89",
+            "hot": 8192479,
+            "hot_label": "819.2万热度",
             "label": ""
           },
           {
             "rank": 12,
             "title": "中方：强烈谴责美国打击古巴",
             "url": "https://www.douyin.com/search/%E4%B8%AD%E6%96%B9%EF%BC%9A%E5%BC%BA%E7%83%88%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4",
-            "hot": 7781642,
-            "hot_label": "778.2万热度",
+            "hot": 7771963,
+            "hot_label": "777.2万热度",
             "label": ""
           },
           {
             "rank": 13,
             "title": "美顺与长生的爱都在细节里",
             "url": "https://www.douyin.com/search/%E7%BE%8E%E9%A1%BA%E4%B8%8E%E9%95%BF%E7%94%9F%E7%9A%84%E7%88%B1%E9%83%BD%E5%9C%A8%E7%BB%86%E8%8A%82%E9%87%8C",
-            "hot": 7747179,
-            "hot_label": "774.7万热度",
+            "hot": 7756303,
+            "hot_label": "775.6万热度",
             "label": ""
           },
           {
             "rank": 14,
-            "title": "董宇辉的跨年仪式感是回到西安",
-            "url": "https://www.douyin.com/search/%E8%91%A3%E5%AE%87%E8%BE%89%E7%9A%84%E8%B7%A8%E5%B9%B4%E4%BB%AA%E5%BC%8F%E6%84%9F%E6%98%AF%E5%9B%9E%E5%88%B0%E8%A5%BF%E5%AE%89",
-            "hot": 7744957,
-            "hot_label": "774.5万热度",
+            "title": "伊朗谴责美国侵略古巴",
+            "url": "https://www.douyin.com/search/%E4%BC%8A%E6%9C%97%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E4%BE%B5%E7%95%A5%E5%8F%A4%E5%B7%B4",
+            "hot": 7749848,
+            "hot_label": "775万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "晒出你写的年终总结",
-            "url": "https://www.douyin.com/search/%E6%99%92%E5%87%BA%E4%BD%A0%E5%86%99%E7%9A%84%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93",
-            "hot": 7743696,
-            "hot_label": "774.4万热度",
+            "title": "电子版捏捏乐",
+            "url": "https://www.douyin.com/search/%E7%94%B5%E5%AD%90%E7%89%88%E6%8D%8F%E6%8D%8F%E4%B9%90",
+            "hot": 7748960,
+            "hot_label": "774.9万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "电子版捏捏乐",
-            "url": "https://www.douyin.com/search/%E7%94%B5%E5%AD%90%E7%89%88%E6%8D%8F%E6%8D%8F%E4%B9%90",
-            "hot": 7741874,
-            "hot_label": "774.2万热度",
+            "title": "晒晒我的年度妆容盘点",
+            "url": "https://www.douyin.com/search/%E6%99%92%E6%99%92%E6%88%91%E7%9A%84%E5%B9%B4%E5%BA%A6%E5%A6%86%E5%AE%B9%E7%9B%98%E7%82%B9",
+            "hot": 7735110,
+            "hot_label": "773.5万热度",
             "label": ""
           },
           {
             "rank": 17,
-            "title": "和热梗小人一起喜羊羊",
-            "url": "https://www.douyin.com/search/%E5%92%8C%E7%83%AD%E6%A2%97%E5%B0%8F%E4%BA%BA%E4%B8%80%E8%B5%B7%E5%96%9C%E7%BE%8A%E7%BE%8A",
-            "hot": 7730317,
-            "hot_label": "773万热度",
+            "title": "下周的事我们明年再聊",
+            "url": "https://www.douyin.com/search/%E4%B8%8B%E5%91%A8%E7%9A%84%E4%BA%8B%E6%88%91%E4%BB%AC%E6%98%8E%E5%B9%B4%E5%86%8D%E8%81%8A",
+            "hot": 7716743,
+            "hot_label": "771.7万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "晒晒我的年度妆容盘点",
-            "url": "https://www.douyin.com/search/%E6%99%92%E6%99%92%E6%88%91%E7%9A%84%E5%B9%B4%E5%BA%A6%E5%A6%86%E5%AE%B9%E7%9B%98%E7%82%B9",
-            "hot": 7727681,
-            "hot_label": "772.8万热度",
+            "title": "跨年专属美味请趁热签收",
+            "url": "https://www.douyin.com/search/%E8%B7%A8%E5%B9%B4%E4%B8%93%E5%B1%9E%E7%BE%8E%E5%91%B3%E8%AF%B7%E8%B6%81%E7%83%AD%E7%AD%BE%E6%94%B6",
+            "hot": 7715883,
+            "hot_label": "771.6万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "这就是我的日心说",
-            "url": "https://www.douyin.com/search/%E8%BF%99%E5%B0%B1%E6%98%AF%E6%88%91%E7%9A%84%E6%97%A5%E5%BF%83%E8%AF%B4",
-            "hot": 7723254,
-            "hot_label": "772.3万热度",
+            "title": "晒出你写的年终总结",
+            "url": "https://www.douyin.com/search/%E6%99%92%E5%87%BA%E4%BD%A0%E5%86%99%E7%9A%84%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93",
+            "hot": 7714710,
+            "hot_label": "771.5万热度",
             "label": ""
           },
           {
             "rank": 20,
-            "title": "下周的事我们明年再聊",
-            "url": "https://www.douyin.com/search/%E4%B8%8B%E5%91%A8%E7%9A%84%E4%BA%8B%E6%88%91%E4%BB%AC%E6%98%8E%E5%B9%B4%E5%86%8D%E8%81%8A",
-            "hot": 7716050,
-            "hot_label": "771.6万热度",
+            "title": "和热梗小人一起喜羊羊",
+            "url": "https://www.douyin.com/search/%E5%92%8C%E7%83%AD%E6%A2%97%E5%B0%8F%E4%BA%BA%E4%B8%80%E8%B5%B7%E5%96%9C%E7%BE%8A%E7%BE%8A",
+            "hot": 7714571,
+            "hot_label": "771.5万热度",
             "label": ""
           }
         ],
-        "content_hash": "ce5de9dfe97fd813"
+        "content_hash": "305f5e451ea78fea"
       },
       {
         "id": "baidu",
         "name": "百度热搜榜",
-        "updated_at": "2026-12-29T06:13:12+08:00",
+        "updated_at": "2026-12-29T07:13:11+08:00",
         "items": [
           {
             "rank": 1,
             "title": "古巴宣布与美国断交",
             "url": "https://www.baidu.com/s?wd=%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E4%B8%8E%E7%BE%8E%E5%9B%BD%E6%96%AD%E4%BA%A4",
-            "hot": 7808361,
+            "hot": 7808449,
             "hot_label": "780.8万热度",
             "label": "",
             "summary": "当地时间28日，古巴外交部在古巴国家饭店举行记者会。古巴外长罗德里格斯宣布与美国断绝外交关系。"
@@ -480,8 +480,8 @@
             "rank": 2,
             "title": "中方强烈谴责美国对古巴发动打击",
             "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E6%96%B9%E5%BC%BA%E7%83%88%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8F%91%E5%8A%A8%E6%89%93%E5%87%BB",
-            "hot": 7713013,
-            "hot_label": "771.3万热度",
+            "hot": 7713979,
+            "hot_label": "771.4万热度",
             "label": "",
             "summary": "12月28日，针对美军打击古巴，中方最新回应予以强烈谴责，指其严重违反国际法并侵犯古巴主权。此前，美国总统特朗普称美军已对古巴哈瓦那港发动精准打击。中方敦促美方立即停止军事行动，目前尚无中国公民伤亡报告。"
           },
@@ -489,8 +489,8 @@
             "rank": 3,
             "title": "文旅部发布元旦春节假期出游提示",
             "url": "https://www.baidu.com/s?wd=%E6%96%87%E6%97%85%E9%83%A8%E5%8F%91%E5%B8%83%E5%85%83%E6%97%A6%E6%98%A5%E8%8A%82%E5%81%87%E6%9C%9F%E5%87%BA%E6%B8%B8%E6%8F%90%E7%A4%BA",
-            "hot": 7616836,
-            "hot_label": "761.7万热度",
+            "hot": 7617685,
+            "hot_label": "761.8万热度",
             "label": "",
             "summary": "2027年元旦、春节假期即将来临，文化和旅游部发布假期出游提示，提醒广大游客做好出游准备，提前了解途经地、目的地天气及景区开放情况；提高安全意识，谨慎参与高风险项目，不前往未开发开放区域；关注出行与消防安全，全程系好安全带，倡导文明出游。"
           },
@@ -498,35 +498,35 @@
             "rank": 4,
             "title": "演员终将回归普通职业",
             "url": "https://www.baidu.com/s?wd=%E6%BC%94%E5%91%98%E7%BB%88%E5%B0%86%E5%9B%9E%E5%BD%92%E6%99%AE%E9%80%9A%E8%81%8C%E4%B8%9A",
-            "hot": 7522964,
-            "hot_label": "752.3万热度",
+            "hot": 7520235,
+            "hot_label": "752万热度",
             "label": "",
             "summary": "12月28日，“明星没工作了”等话题冲上热搜。当前影视行业进入深度调整期，不少演员尝试做外卖骑手，AI替代蔓延至知名演员。这并非突然失业，而是演员正从“明星溢价”回归“普通职业”。网友认为以前捧得太高，现在只是回归正常。"
           },
           {
             "rank": 5,
-            "title": "古巴革命领袖和国家主席均在古巴",
-            "url": "https://www.baidu.com/s?wd=%E5%8F%A4%E5%B7%B4%E9%9D%A9%E5%91%BD%E9%A2%86%E8%A2%96%E5%92%8C%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%E5%9D%87%E5%9C%A8%E5%8F%A4%E5%B7%B4",
-            "hot": 7427866,
-            "hot_label": "742.8万热度",
+            "title": "2027年日历为何与2021年一模一样",
+            "url": "https://www.baidu.com/s?wd=2027%E5%B9%B4%E6%97%A5%E5%8E%86%E4%B8%BA%E4%BD%95%E4%B8%8E2021%E5%B9%B4%E4%B8%80%E6%A8%A1%E4%B8%80%E6%A0%B7",
+            "hot": 7426643,
+            "hot_label": "742.7万热度",
             "label": "",
-            "summary": "当地时间12月28日，古巴外交部长罗德里格斯在哈瓦那举行的记者会上表示，古巴革命领袖劳尔·卡斯特罗和古巴国家主席迪亚斯-卡内尔目前均在古巴，他们将继续留在古巴，为保卫国家而战，必要时不惜牺牲生命。"
+            "summary": "元旦临近，网友发现2027年公历日历与2021年一模一样。专家对此解读：公历平年365天除以7余1天，闰年366天余2天，导致次年同日期的星期数顺延。因此，日期与星期重新对齐短则6年、长则11年就会遇到一次，这种现象非常常见。"
           },
           {
             "rank": 6,
-            "title": "唐国强请来“十三爷” 老剧超长售后",
-            "url": "https://www.baidu.com/s?wd=%E5%94%90%E5%9B%BD%E5%BC%BA%E8%AF%B7%E6%9D%A5%E2%80%9C%E5%8D%81%E4%B8%89%E7%88%B7%E2%80%9D+%E8%80%81%E5%89%A7%E8%B6%85%E9%95%BF%E5%94%AE%E5%90%8E",
-            "hot": 7333761,
-            "hot_label": "733.4万热度",
+            "title": "“这鞋子怎么看起来又冷又暖和”",
+            "url": "https://www.baidu.com/s?wd=%E2%80%9C%E8%BF%99%E9%9E%8B%E5%AD%90%E6%80%8E%E4%B9%88%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%8F%88%E5%86%B7%E5%8F%88%E6%9A%96%E5%92%8C%E2%80%9D",
+            "hot": 7331197,
+            "hot_label": "733.1万热度",
             "label": "",
-            "summary": "最近，唐国强邀请《雍正王朝》“十三爷”王辉同框怀旧，不少老剧演员开设账号分享往事。经典剧集迎来超长售后，是演员与观众温暖的双向奔赴，而套路化的怀旧消费很难打动观众，作品质量才是根本。"
+            "summary": "UGG推出融合雪地靴与高跟设计的新款短靴，售价1799元起，有不同面料版本。客服提示不适合在雪地穿着，新奇设计引发网友热议，有人调侃它兼顾了保暖与好看。"
           },
           {
             "rank": 7,
             "title": "A股尾盘又爆天量",
             "url": "https://www.baidu.com/s?wd=A%E8%82%A1%E5%B0%BE%E7%9B%98%E5%8F%88%E7%88%86%E5%A4%A9%E9%87%8F",
-            "hot": 7234909,
-            "hot_label": "723.5万热度",
+            "hot": 7231385,
+            "hot_label": "723.1万热度",
             "label": "",
             "summary": "12月28日，A股三大指数集体震荡，沪指跌0.11%，创业板指涨0.23%。尾盘资金异动，中证500ETF嘉实成交额突破70亿元，较上一交易日放量超20倍创历史纪录，创业板ETF易方达成交额达120亿元。"
           },
@@ -534,26 +534,26 @@
             "rank": 8,
             "title": "《割猪草》将登上央视跨年舞台",
             "url": "https://www.baidu.com/s?wd=%E3%80%8A%E5%89%B2%E7%8C%AA%E8%8D%89%E3%80%8B%E5%B0%86%E7%99%BB%E4%B8%8A%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E8%88%9E%E5%8F%B0",
-            "hot": 7142967,
-            "hot_label": "714.3万热度",
+            "hot": 7139663,
+            "hot_label": "714万热度",
             "label": "",
             "summary": "近日，凉山童谣《割猪草》词曲作者大秋带10名四川凉山美姑县孩子赴北京，参加央视跨年晚会录制。此前，大秋作为助学志愿者结缘大凉山，他为患病阿姐创作的《割猪草》因充满泥土气火遍全网。大秋表示，此行带孩子们看升旗、上央视，是想埋下热爱的种子。"
           },
           {
             "rank": 9,
-            "title": "“这鞋子怎么看起来又冷又暖和”",
-            "url": "https://www.baidu.com/s?wd=%E2%80%9C%E8%BF%99%E9%9E%8B%E5%AD%90%E6%80%8E%E4%B9%88%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%8F%88%E5%86%B7%E5%8F%88%E6%9A%96%E5%92%8C%E2%80%9D",
-            "hot": 7044123,
-            "hot_label": "704.4万热度",
+            "title": "唐国强请来“十三爷” 老剧超长售后",
+            "url": "https://www.baidu.com/s?wd=%E5%94%90%E5%9B%BD%E5%BC%BA%E8%AF%B7%E6%9D%A5%E2%80%9C%E5%8D%81%E4%B8%89%E7%88%B7%E2%80%9D+%E8%80%81%E5%89%A7%E8%B6%85%E9%95%BF%E5%94%AE%E5%90%8E",
+            "hot": 7042117,
+            "hot_label": "704.2万热度",
             "label": "",
-            "summary": "UGG推出融合雪地靴与高跟设计的新款短靴，售价1799元起，有不同面料版本。客服提示不适合在雪地穿着，新奇设计引发网友热议，有人调侃它兼顾了保暖与好看。"
+            "summary": "最近，唐国强邀请《雍正王朝》“十三爷”王辉同框怀旧，不少老剧演员开设账号分享往事。经典剧集迎来超长售后，是演员与观众温暖的双向奔赴，而套路化的怀旧消费很难打动观众，作品质量才是根本。"
           },
           {
             "rank": 10,
             "title": "古巴：将军事回应任何侵略",
             "url": "https://www.baidu.com/s?wd=%E5%8F%A4%E5%B7%B4%EF%BC%9A%E5%B0%86%E5%86%9B%E4%BA%8B%E5%9B%9E%E5%BA%94%E4%BB%BB%E4%BD%95%E4%BE%B5%E7%95%A5",
-            "hot": 6953263,
-            "hot_label": "695.3万热度",
+            "hot": 6951494,
+            "hot_label": "695.1万热度",
             "label": "",
             "summary": "当地时间28日，古巴革命武装力量发布公告称，古巴将军事回应任何侵略，并呼吁捍卫和平。革命武装力量处于完全战斗准备状态，随时准备击退任何侵略。"
           },
@@ -561,8 +561,8 @@
             "rank": 11,
             "title": "“四川泸县地震致2死”不实",
             "url": "https://www.baidu.com/s?wd=%E2%80%9C%E5%9B%9B%E5%B7%9D%E6%B3%B8%E5%8E%BF%E5%9C%B0%E9%9C%87%E8%87%B42%E6%AD%BB%E2%80%9D%E4%B8%8D%E5%AE%9E",
-            "hot": 6852780,
-            "hot_label": "685.3万热度",
+            "hot": 6847758,
+            "hot_label": "684.8万热度",
             "label": "",
             "summary": "近日，网传四川泸县6.0级地震、致两人死亡、6.2万户停电均为谣言，实际为4.5级地震，无人员伤亡。"
           },
@@ -570,82 +570,82 @@
             "rank": 12,
             "title": "特朗普称对古巴的打击“完全成功”",
             "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E5%AF%B9%E5%8F%A4%E5%B7%B4%E7%9A%84%E6%89%93%E5%87%BB%E2%80%9C%E5%AE%8C%E5%85%A8%E6%88%90%E5%8A%9F%E2%80%9D",
-            "hot": 6751009,
-            "hot_label": "675.1万热度",
+            "hot": 6753567,
+            "hot_label": "675.4万热度",
             "label": "",
             "summary": "当地时间12月28日，美国总统特朗普宣称，美军针对古巴的打击“完全成功”。"
           },
           {
             "rank": 13,
+            "title": "河南“蹲行医生”新诊所开业",
+            "url": "https://www.baidu.com/s?wd=%E6%B2%B3%E5%8D%97%E2%80%9C%E8%B9%B2%E8%A1%8C%E5%8C%BB%E7%94%9F%E2%80%9D%E6%96%B0%E8%AF%8A%E6%89%80%E5%BC%80%E4%B8%9A",
+            "hot": 6664126,
+            "hot_label": "666.4万热度",
+            "label": ""
+          },
+          {
+            "rank": 14,
+            "title": "黄斌疑用公司4亿买ETF亏1亿",
+            "url": "https://www.baidu.com/s?wd=%E9%BB%84%E6%96%8C%E7%96%91%E7%94%A8%E5%85%AC%E5%8F%B84%E4%BA%BF%E4%B9%B0ETF%E4%BA%8F1%E4%BA%BF",
+            "hot": 6566625,
+            "hot_label": "656.7万热度",
+            "label": ""
+          },
+          {
+            "rank": 15,
+            "title": "多地宣布结婚发钱",
+            "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%9C%B0%E5%AE%A3%E5%B8%83%E7%BB%93%E5%A9%9A%E5%8F%91%E9%92%B1",
+            "hot": 6476255,
+            "hot_label": "647.6万热度",
+            "label": "",
+            "summary": "2027年元旦，多地婚姻登记点加班服务，不少特色登记点号源紧张。如今婚姻登记已实现全国通办，多地推出新婚红包、消费券等奖励，完善婚育支持，降低婚育成本，鼓励适龄婚育。"
+          },
+          {
+            "rank": 16,
+            "title": "特朗普把台湾放括号里 民进党吓跪了",
+            "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%E6%8A%8A%E5%8F%B0%E6%B9%BE%E6%94%BE%E6%8B%AC%E5%8F%B7%E9%87%8C+%E6%B0%91%E8%BF%9B%E5%85%9A%E5%90%93%E8%B7%AA%E4%BA%86",
+            "hot": 6377787,
+            "hot_label": "637.8万热度",
+            "label": "",
+            "summary": "当地时间12月27日，特朗普发文将台湾地区标注在中国之后的括号内，此前还两次强调台湾是中国的一部分。这种表述变化，对民进党当局的冲击是实质性的，他们完全“吓跪”了。"
+          },
+          {
+            "rank": 17,
             "title": "多国公开谴责美国对古巴发动袭击",
             "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%9B%BD%E5%85%AC%E5%BC%80%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8F%91%E5%8A%A8%E8%A2%AD%E5%87%BB",
-            "hot": 6661524,
-            "hot_label": "666.2万热度",
+            "hot": 6278328,
+            "hot_label": "627.8万热度",
             "label": "",
             "summary": "12月28日，巴西、墨西哥、法国、德国等多国政府及政要相继发声，强烈谴责美国对古巴发动的军事袭击。美国总统特朗普当日下令美军对古巴进行精确打击，摧毁其无人机和导弹项目。多国指出此举公然违反国际法，呼吁立即停止军事行动，通过外交途径解决问题。"
           },
           {
-            "rank": 14,
-            "title": "2027年日历为何与2021年一模一样",
-            "url": "https://www.baidu.com/s?wd=2027%E5%B9%B4%E6%97%A5%E5%8E%86%E4%B8%BA%E4%BD%95%E4%B8%8E2021%E5%B9%B4%E4%B8%80%E6%A8%A1%E4%B8%80%E6%A0%B7",
-            "hot": 6563636,
-            "hot_label": "656.4万热度",
-            "label": "",
-            "summary": "元旦临近，网友发现2027年公历日历与2021年一模一样。专家对此解读：公历平年365天除以7余1天，闰年366天余2天，导致次年同日期的星期数顺延。因此，日期与星期重新对齐短则6年、长则11年就会遇到一次，这种现象非常常见。"
-          },
-          {
-            "rank": 15,
-            "title": "美国可能会对古巴进行更多军事打击",
-            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%BD%E5%8F%AF%E8%83%BD%E4%BC%9A%E5%AF%B9%E5%8F%A4%E5%B7%B4%E8%BF%9B%E8%A1%8C%E6%9B%B4%E5%A4%9A%E5%86%9B%E4%BA%8B%E6%89%93%E5%87%BB",
-            "hot": 6464383,
-            "hot_label": "646.4万热度",
-            "label": "",
-            "summary": "据美国媒体28日报道，美国总统特朗普说，美国“可能还会对古巴进行更多”军事打击。"
-          },
-          {
-            "rank": 16,
-            "title": "河南“蹲行医生”新诊所开业",
-            "url": "https://www.baidu.com/s?wd=%E6%B2%B3%E5%8D%97%E2%80%9C%E8%B9%B2%E8%A1%8C%E5%8C%BB%E7%94%9F%E2%80%9D%E6%96%B0%E8%AF%8A%E6%89%80%E5%BC%80%E4%B8%9A",
-            "hot": 6373579,
-            "hot_label": "637.4万热度",
-            "label": ""
-          },
-          {
-            "rank": 17,
-            "title": "黄斌疑用公司4亿买ETF亏1亿",
-            "url": "https://www.baidu.com/s?wd=%E9%BB%84%E6%96%8C%E7%96%91%E7%94%A8%E5%85%AC%E5%8F%B84%E4%BA%BF%E4%B9%B0ETF%E4%BA%8F1%E4%BA%BF",
-            "hot": 6279957,
-            "hot_label": "628万热度",
-            "label": ""
-          },
-          {
             "rank": 18,
-            "title": "男子花38元买美发卡 两小时被刷3万",
-            "url": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E8%8A%B138%E5%85%83%E4%B9%B0%E7%BE%8E%E5%8F%91%E5%8D%A1+%E4%B8%A4%E5%B0%8F%E6%97%B6%E8%A2%AB%E5%88%B73%E4%B8%87",
-            "hot": 6186881,
-            "hot_label": "618.7万热度",
-            "label": ""
+            "title": "手机厂商正重新做“宽”手机",
+            "url": "https://www.baidu.com/s?wd=%E6%89%8B%E6%9C%BA%E5%8E%82%E5%95%86%E6%AD%A3%E9%87%8D%E6%96%B0%E5%81%9A%E2%80%9C%E5%AE%BD%E2%80%9D%E6%89%8B%E6%9C%BA",
+            "hot": 6192818,
+            "hot_label": "619.3万热度",
+            "label": "",
+            "summary": "2027年开年，手机行业将迎来一轮阔屏新品竞争。1月4日，荣耀将发布荣耀X90 Pro Max，新机采用7英寸、18.8∶9比例的大阔屏，并搭载13500mAh电池。紧随其后，华为nova 17系列将于1月5日发布，其中nova 17 View也将采用阔直板设计。"
           },
           {
             "rank": 19,
-            "title": "古巴居民：玻璃被震碎",
-            "url": "https://www.baidu.com/s?wd=%E5%8F%A4%E5%B7%B4%E5%B1%85%E6%B0%91%EF%BC%9A%E7%8E%BB%E7%92%83%E8%A2%AB%E9%9C%87%E7%A2%8E",
-            "hot": 6092168,
-            "hot_label": "609.2万热度",
-            "label": "",
-            "summary": "当地时间12月28日凌晨，接连响起的爆炸声打破了古巴首都哈瓦那的宁静。附近居民表示，自己在睡梦中被爆炸声惊醒，屋里的玻璃都被震碎。"
+            "title": "男子花38元买美发卡 两小时被刷3万",
+            "url": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E8%8A%B138%E5%85%83%E4%B9%B0%E7%BE%8E%E5%8F%91%E5%8D%A1+%E4%B8%A4%E5%B0%8F%E6%97%B6%E8%A2%AB%E5%88%B73%E4%B8%87",
+            "hot": 6080918,
+            "hot_label": "608.1万热度",
+            "label": ""
           },
           {
             "rank": 20,
-            "title": "AI攻破银企直连 有企业现千万级损失",
-            "url": "https://www.baidu.com/s?wd=AI%E6%94%BB%E7%A0%B4%E9%93%B6%E4%BC%81%E7%9B%B4%E8%BF%9E+%E6%9C%89%E4%BC%81%E4%B8%9A%E7%8E%B0%E5%8D%83%E4%B8%87%E7%BA%A7%E6%8D%9F%E5%A4%B1",
-            "hot": 5999312,
-            "hot_label": "599.9万热度",
+            "title": "“考公第一股”走到退市边缘",
+            "url": "https://www.baidu.com/s?wd=%E2%80%9C%E8%80%83%E5%85%AC%E7%AC%AC%E4%B8%80%E8%82%A1%E2%80%9D%E8%B5%B0%E5%88%B0%E9%80%80%E5%B8%82%E8%BE%B9%E7%BC%98",
+            "hot": 5991516,
+            "hot_label": "599.2万热度",
             "label": "",
-            "summary": "AI攻击压低门槛，银企直连通道出现资金被盗风险，已有企业遭遇千万级损失。用友、金蝶、多家银行陆续发布风险提示，企业紧急关闭直连、增加人工复核，安全预算也加速向资金防护倾斜。"
+            "summary": "12月28日，中公教育股价跌破1元/股，已连续四个交易日跌停，面临交易类强制退市风险。此前，该“考公第一股”因“不过包退”协议班扩张，近期陷入退费难、业绩下滑及控股股东股份遭司法冻结等困境。公司称管理层周末持续开会研讨应对。"
           }
         ],
-        "content_hash": "d9b7da0e899cd049"
+        "content_hash": "e1ef531ec90e35d6"
       }
     ]
   },
@@ -794,6 +794,40 @@
       "urgent": false
     },
     {
+      "title": "支付宝红包 现在有水 复制用支付宝打开",
+      "category": "bank",
+      "category_label": "银行立减",
+      "value": "",
+      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+      "note": "",
+      "url": "https://new.xianbao.fun/kuan/7911751.html",
+      "deadline": null,
+      "deadline_label": "以原文为准",
+      "urgent": false,
+      "checked_at": "2026-12-29",
+      "source": "xianbao",
+      "source_label": "线报酷 · 自动",
+      "published_at": "2026-12-28T23:00:36Z",
+      "fetched_at": "2026-12-29T07:13:11+08:00"
+    },
+    {
+      "title": "支妇宝1~6元通用红包",
+      "category": "bank",
+      "category_label": "银行立减",
+      "value": "",
+      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+      "note": "",
+      "url": "https://new.xianbao.fun/xiaodigu/7911699.html",
+      "deadline": null,
+      "deadline_label": "以原文为准",
+      "urgent": false,
+      "checked_at": "2026-12-29",
+      "source": "xianbao",
+      "source_label": "线报酷 · 自动",
+      "published_at": "2026-12-28T22:11:02Z",
+      "fetched_at": "2026-12-29T07:13:11+08:00"
+    },
+    {
       "title": "建行高端卡“臻享惠”",
       "category": "bank",
       "category_label": "银行立减",
@@ -893,40 +927,6 @@
       "source": "xianbao",
       "source_label": "线报酷 · 自动",
       "published_at": "2026-12-28T16:58:00Z",
-      "fetched_at": "2026-12-29T01:13:19+08:00"
-    },
-    {
-      "title": "今天赚麻了 有没有吃宵夜的200红包先到先得",
-      "category": "bank",
-      "category_label": "银行立减",
-      "value": "",
-      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
-      "note": "",
-      "url": "https://new.xianbao.fun/kuan/7911108.html",
-      "deadline": null,
-      "deadline_label": "以原文为准",
-      "urgent": false,
-      "checked_at": "2026-12-29",
-      "source": "xianbao",
-      "source_label": "线报酷 · 自动",
-      "published_at": "2026-12-28T16:54:51Z",
-      "fetched_at": "2026-12-29T01:13:19+08:00"
-    },
-    {
-      "title": "交行来晚的别去了没水了 dy集卡试试",
-      "category": "bank",
-      "category_label": "银行立减",
-      "value": "",
-      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
-      "note": "",
-      "url": "https://new.xianbao.fun/weibo/7911008.html",
-      "deadline": null,
-      "deadline_label": "以原文为准",
-      "urgent": false,
-      "checked_at": "2026-12-29",
-      "source": "xianbao",
-      "source_label": "线报酷 · 自动",
-      "published_at": "2026-12-28T16:42:09Z",
       "fetched_at": "2026-12-29T01:13:19+08:00"
     }
   ],
@@ -1084,7 +1084,7 @@
   "source_status": {
     "toutiao": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1092,7 +1092,7 @@
     },
     "douyin": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1100,7 +1100,7 @@
     },
     "baidu": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1108,7 +1108,7 @@
     },
     "life": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1116,7 +1116,7 @@
     },
     "air": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1124,7 +1124,7 @@
     },
     "oil": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1132,7 +1132,7 @@
     },
     "deals": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1140,7 +1140,7 @@
     },
     "xianbao": {
       "state": "ok",
-      "last_success_at": "2026-12-29T06:13:12+08:00",
+      "last_success_at": "2026-12-29T07:13:11+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",

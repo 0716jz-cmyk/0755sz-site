@@ -1,85 +1,78 @@
 {
-  "updated_at": "2027-01-02T08:13:05+08:00",
+  "updated_at": "2027-01-02T09:13:05+08:00",
   "timezone": "Asia/Shanghai",
   "note": "今日生活（深圳天气与生活指数）、三大热榜（头条/抖音/百度）每小时更新；油价自动校验追加；生活线报手动维护优先、线报酷自动补充，过期自动下架；单源失败保留旧数据并在 source_status 标记。",
   "life": {
     "city": "深圳",
     "source": "Open-Meteo",
-    "updated_at": "2027-01-02T08:13:05+08:00",
+    "updated_at": "2027-01-02T09:13:05+08:00",
     "current": {
-      "temp": 11.7,
-      "feels": 8.6,
+      "temp": 12.3,
+      "feels": 9.2,
       "condition": "阴",
       "code": 3,
-      "humidity": 57,
-      "wind_kmh": 10.7,
+      "humidity": 59,
+      "wind_kmh": 11.7,
       "wind_dir": "东北风",
       "precip_mm": 0.0,
       "is_day": 1
     },
     "today": {
-      "max": 16.7,
-      "min": 11.3,
+      "max": 16.9,
+      "min": 11.4,
       "rain_prob": 2,
       "uv": 2.9,
       "sunrise": "07:03",
       "sunset": "17:51",
-      "wind_max": 13.8,
+      "wind_max": 14.5,
       "condition": "阴"
     },
     "air": {
       "aqi": 153,
-      "pm25": 58.7,
-      "pm10": 59.8,
+      "pm25": 62.6,
+      "pm10": 63.8,
       "label": "中度污染"
     },
     "hourly": [
       {
-        "time": "2027-01-02T08:00",
-        "label": "08时",
-        "temp": 11.7,
-        "rain_prob": 0,
-        "condition": "阴"
-      },
-      {
         "time": "2027-01-02T09:00",
         "label": "09时",
-        "temp": 12.5,
+        "temp": 12.3,
         "rain_prob": 0,
         "condition": "阴"
       },
       {
         "time": "2027-01-02T10:00",
         "label": "10时",
-        "temp": 13.3,
+        "temp": 12.8,
         "rain_prob": 0,
         "condition": "阴"
       },
       {
         "time": "2027-01-02T11:00",
         "label": "11时",
-        "temp": 14.3,
+        "temp": 13.6,
         "rain_prob": 0,
         "condition": "阴"
       },
       {
         "time": "2027-01-02T12:00",
         "label": "12时",
-        "temp": 14.8,
+        "temp": 14.4,
         "rain_prob": 1,
         "condition": "阴"
       },
       {
         "time": "2027-01-02T13:00",
         "label": "13时",
-        "temp": 15.4,
+        "temp": 15.2,
         "rain_prob": 2,
         "condition": "多云"
       },
       {
         "time": "2027-01-02T14:00",
         "label": "14时",
-        "temp": 16.5,
+        "temp": 16.2,
         "rain_prob": 2,
         "condition": "阴"
       },
@@ -89,6 +82,13 @@
         "temp": 16.7,
         "rain_prob": 2,
         "condition": "阴"
+      },
+      {
+        "time": "2027-01-02T16:00",
+        "label": "16时",
+        "temp": 16.8,
+        "rain_prob": 1,
+        "condition": "晴"
       }
     ],
     "indices": [
@@ -129,430 +129,430 @@
       {
         "id": "toutiao",
         "name": "今日头条热榜",
-        "updated_at": "2027-01-02T08:13:05+08:00",
+        "updated_at": "2027-01-02T09:13:05+08:00",
         "items": [
           {
             "rank": 1,
-            "title": "伊朗首都德黑兰发生爆炸",
-            "url": "https://www.toutiao.com/trending/7725976967383617064/",
-            "hot": 13274476,
-            "hot_label": "1327.4万热度",
+            "title": "伊朗称美以袭击招致毁灭性回应",
+            "url": "https://www.toutiao.com/trending/7725991932534459923/",
+            "hot": 13397566,
+            "hot_label": "1339.8万热度",
             "label": "hot"
           },
           {
             "rank": 2,
             "title": "129万抗癌针纳入医保后降价超100万",
             "url": "https://www.toutiao.com/trending/7724663208174321702/",
-            "hot": 12011243,
-            "hot_label": "1201.1万热度",
+            "hot": 12122619,
+            "hot_label": "1212.3万热度",
             "label": ""
           },
           {
             "rank": 3,
             "title": "满怀热爱期许 追逐荣光梦想",
             "url": "https://www.toutiao.com/article/7725513008860660224",
-            "hot": 10868222,
-            "hot_label": "1086.8万热度",
+            "hot": 10968999,
+            "hot_label": "1096.9万热度",
             "label": ""
           },
           {
             "rank": 4,
             "title": "特朗普下令对伊朗发动大规模空袭",
             "url": "https://www.toutiao.com/trending/7725976840468172342/",
-            "hot": 9833974,
-            "hot_label": "983.4万热度",
+            "hot": 9925161,
+            "hot_label": "992.5万热度",
             "label": "hot"
           },
           {
             "rank": 5,
-            "title": "古巴：遭美军空袭企业装备仅用于防御",
-            "url": "https://www.toutiao.com/trending/7725898795608097290/",
-            "hot": 8898147,
-            "hot_label": "889.8万热度",
-            "label": "new"
+            "title": "国足终于不是养老院了",
+            "url": "https://www.toutiao.com/trending/7725446201822756905/",
+            "hot": 8980657,
+            "hot_label": "898.1万热度",
+            "label": ""
           },
           {
             "rank": 6,
-            "title": "国补为何撤了燃油车",
-            "url": "https://www.toutiao.com/trending/7725865296656862774/",
-            "hot": 8051377,
-            "hot_label": "805.1万热度",
-            "label": "new"
+            "title": "跨年晚会纯AI零真人",
+            "url": "https://www.toutiao.com/trending/7725476269525303336/",
+            "hot": 8126034,
+            "hot_label": "812.6万热度",
+            "label": ""
           },
           {
             "rank": 7,
-            "title": "伊朗称已向敌方发射导弹",
-            "url": "https://www.toutiao.com/trending/7725981305724210729/",
-            "hot": 7285187,
-            "hot_label": "728.5万热度",
+            "title": "伊朗最高领袖地堡遭袭",
+            "url": "https://www.toutiao.com/trending/7726003268156919311/",
+            "hot": 7352740,
+            "hot_label": "735.3万热度",
             "label": "hot"
           },
           {
             "rank": 8,
-            "title": "跨年晚会纯AI零真人",
-            "url": "https://www.toutiao.com/trending/7725476269525303336/",
-            "hot": 6591910,
-            "hot_label": "659.2万热度",
+            "title": "专家：台湾地区绝无“单独海域主权”",
+            "url": "https://www.toutiao.com/trending/7725656338183062025/",
+            "hot": 6653034,
+            "hot_label": "665.3万热度",
             "label": ""
           },
           {
             "rank": 9,
-            "title": "专家：台湾地区绝无“单独海域主权”",
-            "url": "https://www.toutiao.com/trending/7725656338183062025/",
-            "hot": 5964606,
-            "hot_label": "596.5万热度",
-            "label": "new"
+            "title": "中国大使点明美企图重演洗衣粉事件",
+            "url": "https://www.toutiao.com/trending/7725430593525219347/",
+            "hot": 6019914,
+            "hot_label": "602万热度",
+            "label": ""
           },
           {
             "rank": 10,
-            "title": "特朗普发文确认袭击伊朗",
-            "url": "https://www.toutiao.com/trending/7725984749264571945/",
-            "hot": 5396999,
-            "hot_label": "539.7万热度",
+            "title": "伊朗首都德黑兰发生爆炸",
+            "url": "https://www.toutiao.com/trending/7725976967383617064/",
+            "hot": 5447044,
+            "hot_label": "544.7万热度",
             "label": "hot"
           },
           {
             "rank": 11,
             "title": "新年启新程 开篇先清朗",
             "url": "https://www.toutiao.com/trending/7725454156101697599/",
-            "hot": 4883407,
-            "hot_label": "488.3万热度",
+            "hot": 4928689,
+            "hot_label": "492.9万热度",
             "label": "refuteRumors"
           },
           {
             "rank": 12,
-            "title": "不倒翁小姐姐50万年薪入职新景区",
-            "url": "https://www.toutiao.com/trending/7725793401866895899/",
-            "hot": 4418689,
-            "hot_label": "441.9万热度",
-            "label": ""
+            "title": "沈腾贾玲把岳云鹏的发际线泼出黑汤",
+            "url": "https://www.toutiao.com/trending/7725837230749483546/",
+            "hot": 4459662,
+            "hot_label": "446万热度",
+            "label": "new"
           },
           {
             "rank": 13,
-            "title": "以色列试图刺杀伊朗最高领袖",
-            "url": "https://www.toutiao.com/trending/7725045094209896477/",
-            "hot": 3998195,
-            "hot_label": "399.8万热度",
-            "label": "hot"
+            "title": "直击美以重启伊朗战争最新进展",
+            "url": "https://webcast-open.douyin.com/open/media_live/282773369501",
+            "hot": 4035269,
+            "hot_label": "403.5万热度",
+            "label": "new"
           },
           {
             "rank": 14,
-            "title": "邓超拄拐现身上海",
-            "url": "https://www.toutiao.com/trending/7725737262768275995/",
-            "hot": 3617716,
-            "hot_label": "361.8万热度",
+            "title": "不倒翁小姐姐50万年薪入职新景区",
+            "url": "https://www.toutiao.com/trending/7725793401866895899/",
+            "hot": 3651262,
+            "hot_label": "365.1万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "沈腾贾玲时隔四年再合体",
-            "url": "https://www.toutiao.com/trending/7725625831104463411/",
-            "hot": 3273445,
-            "hot_label": "327.3万热度",
+            "title": "邓超拄拐现身上海",
+            "url": "https://www.toutiao.com/trending/7725737262768275995/",
+            "hot": 3303799,
+            "hot_label": "330.4万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "美以行动代号“真正同盟”",
-            "url": "https://www.toutiao.com/trending/7725986354462461491/",
-            "hot": 2961936,
-            "hot_label": "296.2万热度",
+            "title": "以色列试图刺杀伊朗最高领袖",
+            "url": "https://www.toutiao.com/trending/7725045094209896477/",
+            "hot": 2989401,
+            "hot_label": "298.9万热度",
             "label": "hot"
           },
           {
             "rank": 17,
-            "title": "国足终于不是养老院了",
-            "url": "https://www.toutiao.com/trending/7725446201822756905/",
-            "hot": 2680070,
-            "hot_label": "268万热度",
+            "title": "被警方悬赏10万的伤人致死男子已投案",
+            "url": "https://www.toutiao.com/trending/7725977812502318642/",
+            "hot": 2704922,
+            "hot_label": "270.5万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "中国最高薪本科专业已易主",
-            "url": "https://www.toutiao.com/trending/7724208309066023462/",
-            "hot": 2425028,
-            "hot_label": "242.5万热度",
-            "label": ""
+            "title": "陈都灵拍戏遭线下抵制 工作室回应",
+            "url": "https://www.toutiao.com/trending/7725851645862822451/",
+            "hot": 2447514,
+            "hot_label": "244.8万热度",
+            "label": "new"
           },
           {
             "rank": 19,
-            "title": "伊朗多地传出爆炸声",
-            "url": "https://www.toutiao.com/trending/7725674847182782525/",
-            "hot": 2194256,
-            "hot_label": "219.4万热度",
+            "title": "美官员：对伊新一轮打击将持续数天",
+            "url": "https://www.toutiao.com/trending/7725992306217586237/",
+            "hot": 2214602,
+            "hot_label": "221.5万热度",
             "label": "hot"
           },
           {
             "rank": 20,
-            "title": "126岁长寿奶奶作息表",
-            "url": "https://www.toutiao.com/trending/7725733562629177865/",
-            "hot": 1985445,
-            "hot_label": "198.5万热度",
-            "label": ""
+            "title": "胡彦斌常州一夜嗨唱四小时",
+            "url": "https://www.toutiao.com/trending/7725661914609353242/",
+            "hot": 2003855,
+            "hot_label": "200.4万热度",
+            "label": "new"
           }
         ],
-        "content_hash": "408f00d4c5702a2d"
+        "content_hash": "b99334db980a1db9"
       },
       {
         "id": "douyin",
         "name": "抖音热点榜",
-        "updated_at": "2027-01-02T08:13:05+08:00",
+        "updated_at": "2027-01-02T09:13:05+08:00",
         "items": [
           {
             "rank": 1,
-            "title": "军人家属证正式启用",
-            "url": "https://www.douyin.com/search/%E5%86%9B%E4%BA%BA%E5%AE%B6%E5%B1%9E%E8%AF%81%E6%AD%A3%E5%BC%8F%E5%90%AF%E7%94%A8",
-            "hot": 12106385,
-            "hot_label": "1210.6万热度",
+            "title": "美国对伊朗发动大规模空袭",
+            "url": "https://www.douyin.com/search/%E7%BE%8E%E5%9B%BD%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%8F%91%E5%8A%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E7%A9%BA%E8%A2%AD",
+            "hot": 12115189,
+            "hot_label": "1211.5万热度",
             "label": ""
           },
           {
             "rank": 2,
-            "title": "2027向好吃的方向发展",
-            "url": "https://www.douyin.com/search/2027%E5%90%91%E5%A5%BD%E5%90%83%E7%9A%84%E6%96%B9%E5%90%91%E5%8F%91%E5%B1%95",
-            "hot": 12101293,
-            "hot_label": "1210.1万热度",
+            "title": "军人家属证正式启用",
+            "url": "https://www.douyin.com/search/%E5%86%9B%E4%BA%BA%E5%AE%B6%E5%B1%9E%E8%AF%81%E6%AD%A3%E5%BC%8F%E5%90%AF%E7%94%A8",
+            "hot": 11870197,
+            "hot_label": "1187万热度",
             "label": ""
           },
           {
             "rank": 3,
             "title": "足迹2026",
             "url": "https://www.douyin.com/search/%E8%B6%B3%E8%BF%B92026",
-            "hot": 12084088,
-            "hot_label": "1208.4万热度",
+            "hot": 11474965,
+            "hot_label": "1147.5万热度",
             "label": ""
           },
           {
             "rank": 4,
-            "title": "美国对伊朗发动大规模空袭",
-            "url": "https://www.douyin.com/search/%E7%BE%8E%E5%9B%BD%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%8F%91%E5%8A%A8%E5%A4%A7%E8%A7%84%E6%A8%A1%E7%A9%BA%E8%A2%AD",
-            "hot": 11973106,
-            "hot_label": "1197.3万热度",
+            "title": "交换新年旅行愿望清单",
+            "url": "https://www.douyin.com/search/%E4%BA%A4%E6%8D%A2%E6%96%B0%E5%B9%B4%E6%97%85%E8%A1%8C%E6%84%BF%E6%9C%9B%E6%B8%85%E5%8D%95",
+            "hot": 11470598,
+            "hot_label": "1147.1万热度",
             "label": ""
           },
           {
             "rank": 5,
-            "title": "2027年的第一条祝福",
-            "url": "https://www.douyin.com/search/2027%E5%B9%B4%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%A1%E7%A5%9D%E7%A6%8F",
-            "hot": 11307478,
-            "hot_label": "1130.7万热度",
+            "title": "利雅得胜利0:1不敌利雅得新月",
+            "url": "https://www.douyin.com/search/%E5%88%A9%E9%9B%85%E5%BE%97%E8%83%9C%E5%88%A90%3A1%E4%B8%8D%E6%95%8C%E5%88%A9%E9%9B%85%E5%BE%97%E6%96%B0%E6%9C%88",
+            "hot": 10776474,
+            "hot_label": "1077.6万热度",
             "label": ""
           },
           {
             "rank": 6,
             "title": "伊朗多地传出爆炸声",
             "url": "https://www.douyin.com/search/%E4%BC%8A%E6%9C%97%E5%A4%9A%E5%9C%B0%E4%BC%A0%E5%87%BA%E7%88%86%E7%82%B8%E5%A3%B0",
-            "hot": 11203061,
-            "hot_label": "1120.3万热度",
+            "hot": 10541725,
+            "hot_label": "1054.2万热度",
             "label": ""
           },
           {
             "rank": 7,
-            "title": "恭喜你刷到我2027第一条抖音",
-            "url": "https://www.douyin.com/search/%E6%81%AD%E5%96%9C%E4%BD%A0%E5%88%B7%E5%88%B0%E6%88%912027%E7%AC%AC%E4%B8%80%E6%9D%A1%E6%8A%96%E9%9F%B3",
-            "hot": 9438230,
-            "hot_label": "943.8万热度",
+            "title": "2027向好吃的方向发展",
+            "url": "https://www.douyin.com/search/2027%E5%90%91%E5%A5%BD%E5%90%83%E7%9A%84%E6%96%B9%E5%90%91%E5%8F%91%E5%B1%95",
+            "hot": 9342883,
+            "hot_label": "934.3万热度",
             "label": ""
           },
           {
             "rank": 8,
-            "title": "写给你的新年信",
-            "url": "https://www.douyin.com/search/%E5%86%99%E7%BB%99%E4%BD%A0%E7%9A%84%E6%96%B0%E5%B9%B4%E4%BF%A1",
-            "hot": 9341456,
-            "hot_label": "934.1万热度",
+            "title": "2027年的第一条祝福",
+            "url": "https://www.douyin.com/search/2027%E5%B9%B4%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%A1%E7%A5%9D%E7%A6%8F",
+            "hot": 9268672,
+            "hot_label": "926.9万热度",
             "label": ""
           },
           {
             "rank": 9,
-            "title": "地球村的不扫兴接力跨年",
-            "url": "https://www.douyin.com/search/%E5%9C%B0%E7%90%83%E6%9D%91%E7%9A%84%E4%B8%8D%E6%89%AB%E5%85%B4%E6%8E%A5%E5%8A%9B%E8%B7%A8%E5%B9%B4",
-            "hot": 9206854,
-            "hot_label": "920.7万热度",
+            "title": "恭喜你刷到我2027第一条抖音",
+            "url": "https://www.douyin.com/search/%E6%81%AD%E5%96%9C%E4%BD%A0%E5%88%B7%E5%88%B0%E6%88%912027%E7%AC%AC%E4%B8%80%E6%9D%A1%E6%8A%96%E9%9F%B3",
+            "hot": 9179921,
+            "hot_label": "918万热度",
             "label": ""
           },
           {
             "rank": 10,
             "title": "外媒：以色列试图刺杀伊最高领袖",
             "url": "https://www.douyin.com/search/%E5%A4%96%E5%AA%92%EF%BC%9A%E4%BB%A5%E8%89%B2%E5%88%97%E8%AF%95%E5%9B%BE%E5%88%BA%E6%9D%80%E4%BC%8A%E6%9C%80%E9%AB%98%E9%A2%86%E8%A2%96",
-            "hot": 9171195,
-            "hot_label": "917.1万热度",
+            "hot": 9095591,
+            "hot_label": "909.6万热度",
             "label": ""
           },
           {
             "rank": 11,
-            "title": "交换新年旅行愿望清单",
-            "url": "https://www.douyin.com/search/%E4%BA%A4%E6%8D%A2%E6%96%B0%E5%B9%B4%E6%97%85%E8%A1%8C%E6%84%BF%E6%9C%9B%E6%B8%85%E5%8D%95",
-            "hot": 9170180,
-            "hot_label": "917万热度",
+            "title": "2027去迎接应该你的更好的明天",
+            "url": "https://www.douyin.com/search/2027%E5%8E%BB%E8%BF%8E%E6%8E%A5%E5%BA%94%E8%AF%A5%E4%BD%A0%E7%9A%84%E6%9B%B4%E5%A5%BD%E7%9A%84%E6%98%8E%E5%A4%A9",
+            "hot": 9045698,
+            "hot_label": "904.6万热度",
             "label": ""
           },
           {
             "rank": 12,
-            "title": "一卷千里江山共祝山河长安",
-            "url": "https://www.douyin.com/search/%E4%B8%80%E5%8D%B7%E5%8D%83%E9%87%8C%E6%B1%9F%E5%B1%B1%E5%85%B1%E7%A5%9D%E5%B1%B1%E6%B2%B3%E9%95%BF%E5%AE%89",
-            "hot": 9160893,
-            "hot_label": "916.1万热度",
+            "title": "写给你的新年信",
+            "url": "https://www.douyin.com/search/%E5%86%99%E7%BB%99%E4%BD%A0%E7%9A%84%E6%96%B0%E5%B9%B4%E4%BF%A1",
+            "hot": 8450919,
+            "hot_label": "845.1万热度",
             "label": ""
           },
           {
             "rank": 13,
             "title": "新年启新程 开篇先清朗",
             "url": "https://www.douyin.com/search/%E6%96%B0%E5%B9%B4%E5%90%AF%E6%96%B0%E7%A8%8B%20%E5%BC%80%E7%AF%87%E5%85%88%E6%B8%85%E6%9C%97",
-            "hot": 8849611,
-            "hot_label": "885万热度",
+            "hot": 7879828,
+            "hot_label": "788万热度",
             "label": ""
           },
           {
             "rank": 14,
             "title": "我们生活在南京挺好看的",
             "url": "https://www.douyin.com/search/%E6%88%91%E4%BB%AC%E7%94%9F%E6%B4%BB%E5%9C%A8%E5%8D%97%E4%BA%AC%E6%8C%BA%E5%A5%BD%E7%9C%8B%E7%9A%84",
-            "hot": 8743314,
-            "hot_label": "874.3万热度",
+            "hot": 7829637,
+            "hot_label": "783万热度",
             "label": ""
           },
           {
             "rank": 15,
-            "title": "北京首钢95:78上海久事",
-            "url": "https://www.douyin.com/search/%E5%8C%97%E4%BA%AC%E9%A6%96%E9%92%A295%3A78%E4%B8%8A%E6%B5%B7%E4%B9%85%E4%BA%8B",
-            "hot": 8726156,
-            "hot_label": "872.6万热度",
+            "title": "新年给大家跳一个Good News",
+            "url": "https://www.douyin.com/search/%E6%96%B0%E5%B9%B4%E7%BB%99%E5%A4%A7%E5%AE%B6%E8%B7%B3%E4%B8%80%E4%B8%AAGood%20News",
+            "hot": 7795998,
+            "hot_label": "779.6万热度",
             "label": ""
           },
           {
             "rank": 16,
-            "title": "新年给大家跳一个Good News",
-            "url": "https://www.douyin.com/search/%E6%96%B0%E5%B9%B4%E7%BB%99%E5%A4%A7%E5%AE%B6%E8%B7%B3%E4%B8%80%E4%B8%AAGood%20News",
-            "hot": 8720212,
-            "hot_label": "872万热度",
+            "title": "张泉灵对话天蚕土豆",
+            "url": "https://www.douyin.com/search/%E5%BC%A0%E6%B3%89%E7%81%B5%E5%AF%B9%E8%AF%9D%E5%A4%A9%E8%9A%95%E5%9C%9F%E8%B1%86",
+            "hot": 7784026,
+            "hot_label": "778.4万热度",
             "label": ""
           },
           {
             "rank": 17,
             "title": "安徽卫视跨年全员AI",
             "url": "https://www.douyin.com/search/%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E5%85%A8%E5%91%98AI",
-            "hot": 8281602,
-            "hot_label": "828.2万热度",
+            "hot": 7769617,
+            "hot_label": "777万热度",
             "label": ""
           },
           {
             "rank": 18,
-            "title": "火旺李志请神嘞名场面",
-            "url": "https://www.douyin.com/search/%E7%81%AB%E6%97%BA%E6%9D%8E%E5%BF%97%E8%AF%B7%E7%A5%9E%E5%98%9E%E5%90%8D%E5%9C%BA%E9%9D%A2",
-            "hot": 7826181,
-            "hot_label": "782.6万热度",
+            "title": "一卷千里江山共祝山河长安",
+            "url": "https://www.douyin.com/search/%E4%B8%80%E5%8D%B7%E5%8D%83%E9%87%8C%E6%B1%9F%E5%B1%B1%E5%85%B1%E7%A5%9D%E5%B1%B1%E6%B2%B3%E9%95%BF%E5%AE%89",
+            "hot": 7767163,
+            "hot_label": "776.7万热度",
             "label": ""
           },
           {
             "rank": 19,
-            "title": "张泉灵对话天蚕土豆",
-            "url": "https://www.douyin.com/search/%E5%BC%A0%E6%B3%89%E7%81%B5%E5%AF%B9%E8%AF%9D%E5%A4%A9%E8%9A%95%E5%9C%9F%E8%B1%86",
-            "hot": 7800395,
-            "hot_label": "780万热度",
+            "title": "羊年当然要做小羊美甲",
+            "url": "https://www.douyin.com/search/%E7%BE%8A%E5%B9%B4%E5%BD%93%E7%84%B6%E8%A6%81%E5%81%9A%E5%B0%8F%E7%BE%8A%E7%BE%8E%E7%94%B2",
+            "hot": 7758172,
+            "hot_label": "775.8万热度",
             "label": ""
           },
           {
             "rank": 20,
             "title": "全员进入紧身牛仔裤时代",
             "url": "https://www.douyin.com/search/%E5%85%A8%E5%91%98%E8%BF%9B%E5%85%A5%E7%B4%A7%E8%BA%AB%E7%89%9B%E4%BB%94%E8%A3%A4%E6%97%B6%E4%BB%A3",
-            "hot": 7774338,
-            "hot_label": "777.4万热度",
+            "hot": 7755980,
+            "hot_label": "775.6万热度",
             "label": ""
           }
         ],
-        "content_hash": "541433d9d0098317"
+        "content_hash": "b1752ccda00e8489"
       },
       {
         "id": "baidu",
         "name": "百度热搜榜",
-        "updated_at": "2027-01-02T08:13:05+08:00",
+        "updated_at": "2027-01-02T09:13:05+08:00",
         "items": [
           {
             "rank": 1,
             "title": "美国对伊朗发动新一轮大规模空袭",
             "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%BD%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%8F%91%E5%8A%A8%E6%96%B0%E4%B8%80%E8%BD%AE%E5%A4%A7%E8%A7%84%E6%A8%A1%E7%A9%BA%E8%A2%AD",
-            "hot": 7808965,
-            "hot_label": "780.9万热度",
+            "hot": 7809520,
+            "hot_label": "781万热度",
             "label": ""
           },
           {
             "rank": 2,
-            "title": "以色列试图刺杀伊朗最高领袖",
-            "url": "https://www.baidu.com/s?wd=%E4%BB%A5%E8%89%B2%E5%88%97%E8%AF%95%E5%9B%BE%E5%88%BA%E6%9D%80%E4%BC%8A%E6%9C%97%E6%9C%80%E9%AB%98%E9%A2%86%E8%A2%96",
-            "hot": 7713587,
-            "hot_label": "771.4万热度",
+            "title": "伊朗最高领袖位于马什哈德的地堡遭袭",
+            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E6%9C%80%E9%AB%98%E9%A2%86%E8%A2%96%E4%BD%8D%E4%BA%8E%E9%A9%AC%E4%BB%80%E5%93%88%E5%BE%B7%E7%9A%84%E5%9C%B0%E5%A0%A1%E9%81%AD%E8%A2%AD",
+            "hot": 7713128,
+            "hot_label": "771.3万热度",
             "label": "",
-            "summary": "当地时间2日凌晨，据以色列12频道援引消息人士报道，以色列试图刺杀伊朗最高领袖穆杰塔巴·哈梅内伊。"
+            "summary": "美国《纽约时报》1月1日报道称，伊朗最高领袖穆杰塔巴位于马什哈德的地堡遭到打击。伊斯兰革命卫队总司令瓦希迪当时与穆杰塔巴在一起。"
           },
           {
             "rank": 3,
             "title": "每一步都凝结着大家辛勤的付出",
             "url": "https://www.baidu.com/s?wd=%E6%AF%8F%E4%B8%80%E6%AD%A5%E9%83%BD%E5%87%9D%E7%BB%93%E7%9D%80%E5%A4%A7%E5%AE%B6%E8%BE%9B%E5%8B%A4%E7%9A%84%E4%BB%98%E5%87%BA",
-            "hot": 7616193,
-            "hot_label": "761.6万热度",
+            "hot": 7617450,
+            "hot_label": "761.7万热度",
             "label": "",
             "summary": "“新征程上的每一步，都凝结着大家辛勤的付出，积聚着奋发向上的力量，也成就着每个人的荣光和梦想。”习近平主席在二〇二七年新年贺词中，深情回顾过去一年锚定目标、稳扎稳打的不平凡历程，深情点赞“千万奋斗者的奉献”。殷切话语，道出中国发展进步的内在逻辑，带给人们砥砺奋进的信心和力量。"
           },
           {
             "rank": 4,
-            "title": "美以对伊朗境内多个目标发动袭击",
-            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E4%BB%A5%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%A2%83%E5%86%85%E5%A4%9A%E4%B8%AA%E7%9B%AE%E6%A0%87%E5%8F%91%E5%8A%A8%E8%A2%AD%E5%87%BB",
-            "hot": 7522362,
-            "hot_label": "752.2万热度",
+            "title": "伊朗军方：已开始反击美以军事袭击",
+            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E5%86%9B%E6%96%B9%EF%BC%9A%E5%B7%B2%E5%BC%80%E5%A7%8B%E5%8F%8D%E5%87%BB%E7%BE%8E%E4%BB%A5%E5%86%9B%E4%BA%8B%E8%A2%AD%E5%87%BB",
+            "hot": 7520709,
+            "hot_label": "752.1万热度",
+            "label": "",
+            "summary": "当地时间1月2日，伊朗武装部队称已开始反击美以军事袭击，警告侵略者将承受严重后果。伊朗德黑兰等多地启动防空系统并传出爆炸声，全国医疗机构及救援力量进入戒备状态。"
+          },
+          {
+            "rank": 5,
+            "title": "美以袭击目标包括多名伊朗高官住宅",
+            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E4%BB%A5%E8%A2%AD%E5%87%BB%E7%9B%AE%E6%A0%87%E5%8C%85%E6%8B%AC%E5%A4%9A%E5%90%8D%E4%BC%8A%E6%9C%97%E9%AB%98%E5%AE%98%E4%BD%8F%E5%AE%85",
+            "hot": 7428252,
+            "hot_label": "742.8万热度",
+            "label": "",
+            "summary": "美国《纽约时报》1月1日援引两名伊朗官员和一名革命卫队成员消息报道称，美以对伊朗袭击目标包括第一副总统穆罕默德·礼萨·阿雷夫、议长卡利巴夫以及司法部长和内政部长等高官的住宅。"
+          },
+          {
+            "rank": 6,
+            "title": "沈腾贾玲一出现瞬间破防",
+            "url": "https://www.baidu.com/s?wd=%E6%B2%88%E8%85%BE%E8%B4%BE%E7%8E%B2%E4%B8%80%E5%87%BA%E7%8E%B0%E7%9E%AC%E9%97%B4%E7%A0%B4%E9%98%B2",
+            "hot": 7329475,
+            "hot_label": "732.9万热度",
+            "label": "",
+            "summary": "1月1日，贾玲发文感慨《王牌对王牌》已陪伴观众十个年头。此前，第十季预告发布，沈腾、贾玲、关晓彤、宋亚轩等惊喜现身。沈腾贾玲舞台重逢默契依旧，台下掌声与热泪交织，观众直呼熟悉的感觉又回来了。"
+          },
+          {
+            "rank": 7,
+            "title": "直击美以对伊朗联合军事行动",
+            "url": "https://www.baidu.com/s?wd=%E7%9B%B4%E5%87%BB%E7%BE%8E%E4%BB%A5%E5%AF%B9%E4%BC%8A%E6%9C%97%E8%81%94%E5%90%88%E5%86%9B%E4%BA%8B%E8%A1%8C%E5%8A%A8",
+            "hot": 7238183,
+            "hot_label": "723.8万热度",
             "label": "",
             "summary": "据美国方面1月1日消息，美国和以色列官员称，美以军队当天对伊朗境内多个目标发动了袭击。"
           },
           {
-            "rank": 5,
-            "title": "伊朗武装部队已向敌方目标发射导弹",
-            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E6%AD%A6%E8%A3%85%E9%83%A8%E9%98%9F%E5%B7%B2%E5%90%91%E6%95%8C%E6%96%B9%E7%9B%AE%E6%A0%87%E5%8F%91%E5%B0%84%E5%AF%BC%E5%BC%B9",
-            "hot": 7424425,
-            "hot_label": "742.4万热度",
-            "label": "",
-            "summary": "当地时间1月2日，伊朗国家电视台称伊朗武装部队已向敌方目标发射导弹。"
-          },
-          {
-            "rank": 6,
-            "title": "漠河-44.2℃极寒天气现云海奇观",
-            "url": "https://www.baidu.com/s?wd=%E6%BC%A0%E6%B2%B3-44.2%E2%84%83%E6%9E%81%E5%AF%92%E5%A4%A9%E6%B0%94%E7%8E%B0%E4%BA%91%E6%B5%B7%E5%A5%87%E8%A7%82",
-            "hot": 7329789,
-            "hot_label": "733万热度",
-            "label": "",
-            "summary": "1月1日早晨7时55分，黑龙江漠河阿木尔林业局气温骤降至-44.2℃。极寒天气下空气水汽迅速凝华，形成壮观的“冰雾”与“云海”景观。该奇观造就了独特冰雪风光，吸引大量游客与摄影爱好者前往体验。"
-          },
-          {
-            "rank": 7,
-            "title": "伊朗宣布关闭领空",
-            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E5%AE%A3%E5%B8%83%E5%85%B3%E9%97%AD%E9%A2%86%E7%A9%BA",
-            "hot": 7234742,
-            "hot_label": "723.5万热度",
-            "label": "",
-            "summary": "当地时间2日，伊朗宣布关闭该国领空至2日8时。"
-          },
-          {
             "rank": 8,
-            "title": "“不倒翁小姐姐”正式演出 年薪50万",
-            "url": "https://www.baidu.com/s?wd=%E2%80%9C%E4%B8%8D%E5%80%92%E7%BF%81%E5%B0%8F%E5%A7%90%E5%A7%90%E2%80%9D%E6%AD%A3%E5%BC%8F%E6%BC%94%E5%87%BA+%E5%B9%B4%E8%96%AA50%E4%B8%87",
-            "hot": 7139509,
-            "hot_label": "714万热度",
+            "title": "车厘子为啥变难吃了",
+            "url": "https://www.baidu.com/s?wd=%E8%BD%A6%E5%8E%98%E5%AD%90%E4%B8%BA%E5%95%A5%E5%8F%98%E9%9A%BE%E5%90%83%E4%BA%86",
+            "hot": 7142123,
+            "hot_label": "714.2万热度",
             "label": "",
-            "summary": "1月1日，陕西渭南富平县中华郡景区确认，皮卡晨已于2026年12月底正式在该景区演出，以“嫦娥”形象与游客互动。景区确认其获50万元年薪入职。此前，皮卡晨于2019年在西安大唐不夜城表演“不倒翁”走红，2026年3月宣布离职。"
+            "summary": "近日，“100元能买5斤车厘子”“车厘子自由了但不好吃了”等话题引发讨论。专业人士认为，车厘子价格降了，很多人买到的果子却不够甜、不够脆，甚至像在“开盲盒”，这是产量、品质和天气等多种因素叠加的结果。整体看，2026年车厘子已无翻盘机会。"
           },
           {
             "rank": 9,
-            "title": "沈腾贾玲把岳云鹏的发际线泼出黑汤",
-            "url": "https://www.baidu.com/s?wd=%E6%B2%88%E8%85%BE%E8%B4%BE%E7%8E%B2%E6%8A%8A%E5%B2%B3%E4%BA%91%E9%B9%8F%E7%9A%84%E5%8F%91%E9%99%85%E7%BA%BF%E6%B3%BC%E5%87%BA%E9%BB%91%E6%B1%A4",
-            "hot": 7043058,
-            "hot_label": "704.3万热度",
+            "title": "元旦假期强冷空气南下 北方剧烈降温",
+            "url": "https://www.baidu.com/s?wd=%E5%85%83%E6%97%A6%E5%81%87%E6%9C%9F%E5%BC%BA%E5%86%B7%E7%A9%BA%E6%B0%94%E5%8D%97%E4%B8%8B+%E5%8C%97%E6%96%B9%E5%89%A7%E7%83%88%E9%99%8D%E6%B8%A9",
+            "hot": 7046959,
+            "hot_label": "704.7万热度",
             "label": "",
-            "summary": "在综艺节目《王牌对王牌》的游戏互动中，沈腾贾玲把岳云鹏的发际线泼出黑汤，搞笑场面引发全场爆笑。"
+            "summary": "1月1日至2日，寒潮将继续影响我国，南方大部迎明显降温，大部地区将转为偏冷；北方的最低气温也会进一步下降，寒意十分突出。此外，未来三天中东部大部以晴朗干燥为主，不过今明两天西南地区有明显雨雪，需注意防范。"
           },
           {
             "rank": 10,
             "title": "哈兰德：听说你们春节放9天假有点嫉妒",
             "url": "https://www.baidu.com/s?wd=%E5%93%88%E5%85%B0%E5%BE%B7%EF%BC%9A%E5%90%AC%E8%AF%B4%E4%BD%A0%E4%BB%AC%E6%98%A5%E8%8A%82%E6%94%BE9%E5%A4%A9%E5%81%87%E6%9C%89%E7%82%B9%E5%AB%89%E5%A6%92",
-            "hot": 6948818,
-            "hot_label": "694.9万热度",
+            "hot": 6952784,
+            "hot_label": "695.3万热度",
             "label": "",
             "summary": "当地时间1月1日，挪威球星哈兰德在社交媒体向中国球迷送上祝福。他在视频中说：“我的中国朋友们，大家新年快乐！我听说你们马上要过春节了，祝大家吃、喝、玩得开心……听说你们有9天的假期，哇，我有点嫉妒了，我也想过春节！”"
           },
@@ -560,8 +560,8 @@
             "rank": 11,
             "title": "新年启新程 开篇先清朗",
             "url": "https://www.baidu.com/s?wd=%E6%96%B0%E5%B9%B4%E5%90%AF%E6%96%B0%E7%A8%8B+%E5%BC%80%E7%AF%87%E5%85%88%E6%B8%85%E6%9C%97",
-            "hot": 6847849,
-            "hot_label": "684.8万热度",
+            "hot": 6851111,
+            "hot_label": "685.1万热度",
             "label": "",
             "summary": "2026网络空间热闹的同时，部分虚假信息也伺机冒头。伪造车企召回短信骗局、P图编造骑手封号热搜、社保断缴清零……这些谣言容易误导大家、牵动情绪。京小清、京小澄提示：再逼真的图文，也要核实信息源头。"
           },
@@ -569,85 +569,85 @@
             "rank": 12,
             "title": "特朗普证实袭击伊朗：规模实属罕见",
             "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%81%E5%AE%9E%E8%A2%AD%E5%87%BB%E4%BC%8A%E6%9C%97%EF%BC%9A%E8%A7%84%E6%A8%A1%E5%AE%9E%E5%B1%9E%E7%BD%95%E8%A7%81",
-            "hot": 6762783,
-            "hot_label": "676.3万热度",
+            "hot": 6751250,
+            "hot_label": "675.1万热度",
             "label": "",
             "summary": "当地时间1月1日，特朗普决定恢复对伊军事打击，美以军队对伊朗境内多目标发动袭击。美国总统特朗普声明称，美国动用导弹、航空力量和无人机，对伊朗发动了袭击，其规模在现代军事史上实属罕见。"
           },
           {
             "rank": 13,
-            "title": "以色列特拉维夫多处传出爆炸声",
-            "url": "https://www.baidu.com/s?wd=%E4%BB%A5%E8%89%B2%E5%88%97%E7%89%B9%E6%8B%89%E7%BB%B4%E5%A4%AB%E5%A4%9A%E5%A4%84%E4%BC%A0%E5%87%BA%E7%88%86%E7%82%B8%E5%A3%B0",
-            "hot": 6663883,
-            "hot_label": "666.4万热度",
+            "title": "美以对伊朗境内多个目标发动袭击",
+            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E4%BB%A5%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%A2%83%E5%86%85%E5%A4%9A%E4%B8%AA%E7%9B%AE%E6%A0%87%E5%8F%91%E5%8A%A8%E8%A2%AD%E5%87%BB",
+            "hot": 6659015,
+            "hot_label": "665.9万热度",
             "label": "",
-            "summary": "当地时间2日，以色列特拉维夫响起防空警报，多处传出爆炸声。"
+            "summary": "据美国方面1月1日消息，美国和以色列官员称，美以军队当天对伊朗境内多个目标发动了袭击。"
           },
           {
             "rank": 14,
-            "title": "羊蹄美甲爆火 但指甲可能“吃不消”",
-            "url": "https://www.baidu.com/s?wd=%E7%BE%8A%E8%B9%84%E7%BE%8E%E7%94%B2%E7%88%86%E7%81%AB+%E4%BD%86%E6%8C%87%E7%94%B2%E5%8F%AF%E8%83%BD%E2%80%9C%E5%90%83%E4%B8%8D%E6%B6%88%E2%80%9D",
-            "hot": 6567180,
-            "hot_label": "656.7万热度",
+            "title": "伊朗武装部队已向敌方目标发射导弹",
+            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E6%AD%A6%E8%A3%85%E9%83%A8%E9%98%9F%E5%B7%B2%E5%90%91%E6%95%8C%E6%96%B9%E7%9B%AE%E6%A0%87%E5%8F%91%E5%B0%84%E5%AF%BC%E5%BC%B9",
+            "hot": 6563082,
+            "hot_label": "656.3万热度",
             "label": "",
-            "summary": "近日，“羊蹄美甲”在社交平台受到关注。北京同仁医院医师陈雪指出，该美甲需反复刷胶和机械打磨，长期贴附可能改变甲板弧度导致甲分离，空隙易藏匿细菌真菌甚至致指甲变绿。她建议指甲需留出恢复期，敏感者不宜尝试。"
+            "summary": "当地时间1月2日，伊朗国家电视台称伊朗武装部队已向敌方目标发射导弹。"
           },
           {
             "rank": 15,
-            "title": "沈腾贾玲一出现瞬间破防",
-            "url": "https://www.baidu.com/s?wd=%E6%B2%88%E8%85%BE%E8%B4%BE%E7%8E%B2%E4%B8%80%E5%87%BA%E7%8E%B0%E7%9E%AC%E9%97%B4%E7%A0%B4%E9%98%B2",
-            "hot": 6472435,
-            "hot_label": "647.2万热度",
+            "title": "元旦假期多个热门景点“首日即高峰”",
+            "url": "https://www.baidu.com/s?wd=%E5%85%83%E6%97%A6%E5%81%87%E6%9C%9F%E5%A4%9A%E4%B8%AA%E7%83%AD%E9%97%A8%E6%99%AF%E7%82%B9%E2%80%9C%E9%A6%96%E6%97%A5%E5%8D%B3%E9%AB%98%E5%B3%B0%E2%80%9D",
+            "hot": 6475437,
+            "hot_label": "647.5万热度",
             "label": "",
-            "summary": "1月1日，贾玲发文感慨《王牌对王牌》已陪伴观众十个年头。此前，第十季预告发布，沈腾、贾玲、关晓彤、宋亚轩等惊喜现身。沈腾贾玲舞台重逢默契依旧，台下掌声与热泪交织，观众直呼熟悉的感觉又回来了。"
+            "summary": "全国多数热门景区的元旦假期客流高峰集中在假期第一天，主要景区超过一半的客流集中在1月1日，呈现“首日即高峰”。多家在线旅游平台的数据显示，今年元旦首日，山岳景区最受欢迎，登高祈福的游客扎堆山顶。"
           },
           {
             "rank": 16,
-            "title": "中方：深切哀悼 将向秘鲁提供紧急援助",
-            "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E6%96%B9%EF%BC%9A%E6%B7%B1%E5%88%87%E5%93%80%E6%82%BC+%E5%B0%86%E5%90%91%E7%A7%98%E9%B2%81%E6%8F%90%E4%BE%9B%E7%B4%A7%E6%80%A5%E6%8F%B4%E5%8A%A9",
-            "hot": 6375631,
-            "hot_label": "637.6万热度",
+            "title": "美以对伊朗军事行动预计持续3至7天",
+            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E4%BB%A5%E5%AF%B9%E4%BC%8A%E6%9C%97%E5%86%9B%E4%BA%8B%E8%A1%8C%E5%8A%A8%E9%A2%84%E8%AE%A1%E6%8C%81%E7%BB%AD3%E8%87%B37%E5%A4%A9",
+            "hot": 6378146,
+            "hot_label": "637.8万热度",
             "label": "",
-            "summary": "12月31日，外交部发言人毛宁表示，中方对秘鲁泥石流遇难者表示深切哀悼，中国政府将向秘方提供紧急救灾物资援助。此前，受超强厄尔尼诺现象影响，秘鲁南部普诺大区突发特大泥石流灾害，已致至少73人遇难、60人失踪。"
+            "summary": "当地时间1月1日，美媒援引五名知情人士的话报道称，美国和以色列此次对伊朗发动的联合军事行动预计将持续数日。一名熟悉行动计划的以色列消息人士称，此次军事行动预计将持续3至7天。目前，美国官方暂未证实此消息。"
           },
           {
             "rank": 17,
-            "title": "伊朗首都德黑兰发生爆炸",
-            "url": "https://www.baidu.com/s?wd=%E4%BC%8A%E6%9C%97%E9%A6%96%E9%83%BD%E5%BE%B7%E9%BB%91%E5%85%B0%E5%8F%91%E7%94%9F%E7%88%86%E7%82%B8",
-            "hot": 6284723,
-            "hot_label": "628.5万热度",
+            "title": "美议员称将提交针对特朗普的弹劾条款",
+            "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E8%AE%AE%E5%91%98%E7%A7%B0%E5%B0%86%E6%8F%90%E4%BA%A4%E9%92%88%E5%AF%B9%E7%89%B9%E6%9C%97%E6%99%AE%E7%9A%84%E5%BC%B9%E5%8A%BE%E6%9D%A1%E6%AC%BE",
+            "hot": 6282489,
+            "hot_label": "628.2万热度",
             "label": "",
-            "summary": "当地时间1月2日凌晨，伊朗首都德黑兰传出若干爆炸声。"
+            "summary": "美国众议员康纳1日在社交媒体发文说，正与众议员安杰拉·冈萨雷斯-托雷斯合作，后者将于1月3日提交针对美国总统特朗普的弹劾条款。"
           },
           {
             "rank": 18,
-            "title": "安徽卫视跨年主持人演员观众都是AI",
-            "url": "https://www.baidu.com/s?wd=%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E4%B8%BB%E6%8C%81%E4%BA%BA%E6%BC%94%E5%91%98%E8%A7%82%E4%BC%97%E9%83%BD%E6%98%AFAI",
-            "hot": 6187330,
-            "hot_label": "618.7万热度",
+            "title": "“不倒翁小姐姐”正式演出 年薪50万",
+            "url": "https://www.baidu.com/s?wd=%E2%80%9C%E4%B8%8D%E5%80%92%E7%BF%81%E5%B0%8F%E5%A7%90%E5%A7%90%E2%80%9D%E6%AD%A3%E5%BC%8F%E6%BC%94%E5%87%BA+%E5%B9%B4%E8%96%AA50%E4%B8%87",
+            "hot": 6188450,
+            "hot_label": "618.8万热度",
             "label": "",
-            "summary": "1月1日上午，记者确认安徽卫视跨年晚会大量使用AI形象。2026年12月31日晚，该晚会播出引发热议，实为转播爱奇艺制作的AI晚会。晚会已注明由AI生成制作，艺人AI形象及声音均获合规授权。网友感叹“像看了部AI短剧”。"
+            "summary": "1月1日，陕西渭南富平县中华郡景区确认，皮卡晨已于2026年12月底正式在该景区演出，以“嫦娥”形象与游客互动。景区确认其获50万元年薪入职。此前，皮卡晨于2019年在西安大唐不夜城表演“不倒翁”走红，2026年3月宣布离职。"
           },
           {
             "rank": 19,
-            "title": "以色列全国转入必要活动状态",
-            "url": "https://www.baidu.com/s?wd=%E4%BB%A5%E8%89%B2%E5%88%97%E5%85%A8%E5%9B%BD%E8%BD%AC%E5%85%A5%E5%BF%85%E8%A6%81%E6%B4%BB%E5%8A%A8%E7%8A%B6%E6%80%81",
-            "hot": 6087988,
-            "hot_label": "608.8万热度",
+            "title": "以色列试图刺杀伊朗最高领袖",
+            "url": "https://www.baidu.com/s?wd=%E4%BB%A5%E8%89%B2%E5%88%97%E8%AF%95%E5%9B%BE%E5%88%BA%E6%9D%80%E4%BC%8A%E6%9C%97%E6%9C%80%E9%AB%98%E9%A2%86%E8%A2%96",
+            "hot": 6079225,
+            "hot_label": "607.9万热度",
             "label": "",
-            "summary": "当地时间2日凌晨，以色列国防军发表声明说，经局势评估，以军决定调整后方司令部的防御政策，全国所有地区由“全面活动状态”调整为“必要活动状态”。"
+            "summary": "当地时间2日凌晨，据以色列12频道援引消息人士报道，以色列试图刺杀伊朗最高领袖穆杰塔巴·哈梅内伊。"
           },
           {
             "rank": 20,
-            "title": "贺兰山“睡佛”现日照金山",
-            "url": "https://www.baidu.com/s?wd=%E8%B4%BA%E5%85%B0%E5%B1%B1%E2%80%9C%E7%9D%A1%E4%BD%9B%E2%80%9D%E7%8E%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1",
-            "hot": 5982417,
-            "hot_label": "598.2万热度",
+            "title": "漠河-44.2℃极寒天气现云海奇观",
+            "url": "https://www.baidu.com/s?wd=%E6%BC%A0%E6%B2%B3-44.2%E2%84%83%E6%9E%81%E5%AF%92%E5%A4%A9%E6%B0%94%E7%8E%B0%E4%BA%91%E6%B5%B7%E5%A5%87%E8%A7%82",
+            "hot": 5984094,
+            "hot_label": "598.4万热度",
             "label": "",
-            "summary": "1月1日，新年首个日出：雪后宁夏贺兰山“睡佛”现日照金山。"
+            "summary": "1月1日早晨7时55分，黑龙江漠河阿木尔林业局气温骤降至-44.2℃。极寒天气下空气水汽迅速凝华，形成壮观的“冰雾”与“云海”景观。该奇观造就了独特冰雪风光，吸引大量游客与摄影爱好者前往体验。"
           }
         ],
-        "content_hash": "0daff05c382e90c4"
+        "content_hash": "e3b17e7ca44e660c"
       }
     ]
   },
@@ -744,6 +744,57 @@
       "urgent": false
     },
     {
+      "title": "招行小红包",
+      "category": "bank",
+      "category_label": "银行立减",
+      "value": "",
+      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+      "note": "",
+      "url": "https://new.xianbao.fun/zuankeba/7955723.html",
+      "deadline": null,
+      "deadline_label": "以原文为准",
+      "urgent": false,
+      "checked_at": "2027-01-02",
+      "source": "xianbao",
+      "source_label": "线报酷 · 自动",
+      "published_at": "2027-01-02T00:58:00Z",
+      "fetched_at": "2027-01-02T09:13:05+08:00"
+    },
+    {
+      "title": "元启新春 团圆纳福，立减金，定位四川参加",
+      "category": "bank",
+      "category_label": "银行立减",
+      "value": "",
+      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+      "note": "",
+      "url": "https://new.xianbao.fun/zuankeba/7955554.html",
+      "deadline": null,
+      "deadline_label": "以原文为准",
+      "urgent": false,
+      "checked_at": "2027-01-02",
+      "source": "xianbao",
+      "source_label": "线报酷 · 自动",
+      "published_at": "2027-01-02T00:33:00Z",
+      "fetched_at": "2027-01-02T09:13:05+08:00"
+    },
+    {
+      "title": "中行 切深圳",
+      "category": "bank",
+      "category_label": "银行立减",
+      "value": "",
+      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
+      "note": "",
+      "url": "https://new.xianbao.fun/xiaodigu/7955495.html",
+      "deadline": null,
+      "deadline_label": "以原文为准",
+      "urgent": false,
+      "checked_at": "2027-01-02",
+      "source": "xianbao",
+      "source_label": "线报酷 · 自动",
+      "published_at": "2027-01-02T00:20:35Z",
+      "fetched_at": "2027-01-02T09:13:05+08:00"
+    },
+    {
       "title": "我说一下教程 工行appZ.x电子银行",
       "category": "bank",
       "category_label": "银行立减",
@@ -826,57 +877,6 @@
       "source": "xianbao",
       "source_label": "线报酷 · 自动",
       "published_at": "2027-01-01T18:01:47Z",
-      "fetched_at": "2027-01-02T02:13:05+08:00"
-    },
-    {
-      "title": "浦发银行上海交通卡充值满减",
-      "category": "bank",
-      "category_label": "银行立减",
-      "value": "",
-      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
-      "note": "",
-      "url": "https://new.xianbao.fun/haodan/7954974.html",
-      "deadline": null,
-      "deadline_label": "以原文为准",
-      "urgent": false,
-      "checked_at": "2027-01-02",
-      "source": "xianbao",
-      "source_label": "线报酷 · 自动",
-      "published_at": "2027-01-01T18:01:47Z",
-      "fetched_at": "2027-01-02T02:13:05+08:00"
-    },
-    {
-      "title": "工行借记卡抽支付宝红包",
-      "category": "bank",
-      "category_label": "银行立减",
-      "value": "",
-      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
-      "note": "",
-      "url": "https://new.xianbao.fun/haodan/7954973.html",
-      "deadline": null,
-      "deadline_label": "以原文为准",
-      "urgent": false,
-      "checked_at": "2027-01-02",
-      "source": "xianbao",
-      "source_label": "线报酷 · 自动",
-      "published_at": "2027-01-01T18:01:47Z",
-      "fetched_at": "2027-01-02T02:13:05+08:00"
-    },
-    {
-      "title": "民生信用卡加油充电权益",
-      "category": "fuel",
-      "category_label": "加油出行",
-      "value": "",
-      "summary": "线报酷自动抓取，规则与截止时间以原文为准。",
-      "note": "",
-      "url": "https://new.xianbao.fun/haodan/7954972.html",
-      "deadline": null,
-      "deadline_label": "以原文为准",
-      "urgent": false,
-      "checked_at": "2027-01-02",
-      "source": "xianbao",
-      "source_label": "线报酷 · 自动",
-      "published_at": "2027-01-01T18:01:23Z",
       "fetched_at": "2027-01-02T02:13:05+08:00"
     }
   ],
@@ -1034,7 +1034,7 @@
   "source_status": {
     "toutiao": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1042,7 +1042,7 @@
     },
     "douyin": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1050,7 +1050,7 @@
     },
     "baidu": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "primary",
@@ -1058,7 +1058,7 @@
     },
     "life": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1066,7 +1066,7 @@
     },
     "air": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1074,7 +1074,7 @@
     },
     "oil": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1082,7 +1082,7 @@
     },
     "deals": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
@@ -1090,7 +1090,7 @@
     },
     "xianbao": {
       "state": "ok",
-      "last_success_at": "2027-01-02T08:13:05+08:00",
+      "last_success_at": "2027-01-02T09:13:05+08:00",
       "consecutive_failures": 0,
       "last_error": "",
       "source": "",
